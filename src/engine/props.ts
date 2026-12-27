@@ -16,7 +16,10 @@ export const PROPS: Record<Layer['type'], Prop[]> = {
   shape: [opacity, P('km', 'Radius', 1, 3000, 1, 200, 'Shape', { unit: 'km' }), P('w', 'Width', 0, 1900, 1, 300, 'Shape', { unit: 'px' }), P('h', 'Height', 0, 1900, 1, 160, 'Shape', { unit: 'px' }), P('stroke', 'Outline', 0, 30, .5, 4, 'Look', { unit: 'px' }), P('fill', 'Fill', 0, 1, .01, .2, 'Look', { pct: true, hard: true }), ...place, color],
   look: [opacity, P('relief', 'Relief', 0, 4, .1, 1.4, 'Look', { unit: '×' }), P('borders', 'Borders', 0, 1, .01, .2, 'Look', { pct: true, hard: true }), P('clouds', 'Clouds', 0, 1, .01, .5, 'Look', { pct: true, hard: true }), P('atmosphere', 'Air glow', 0, 1.5, .01, 1, 'Look', { pct: true }), P('vignette', 'Vignette', 0, 1, .01, .25, 'Look', { pct: true, hard: true }), P('brightness', 'Brightness', .2, 2, .01, 1, 'Look', { pct: true }), P('contrast', 'Contrast', .2, 2, .01, 1, 'Look', { pct: true }), P('saturation', 'Saturation', 0, 2, .01, 1, 'Look', { pct: true }), P('sepia', 'Warm old film', 0, 1, .01, 0, 'Look', { pct: true, hard: true })],
   effect: [opacity, P('amount', 'Amount', 0, 1, .01, .5, 'Look', { pct: true, hard: true }), color],
-  image: [opacity, P('size', 'Width', 40, 1600, 5, 320, 'Look', { unit: 'px' }), ...place, color],
+  panel: [opacity, P('x', 'Across', -1, 1, .005, 0, 'Position'), P('y', 'Down', -1, 1, .005, 0, 'Position'), P('w', 'Width', 120, 1800, 5, 460, 'Shape', { unit: 'px' }), P('size', 'Text size', 12, 160, 1, 34, 'Look', { unit: 'px' }), color],
+  links: [opacity, P('width', 'Width', 1, 60, .5, 11, 'Look', { unit: 'px' }), P('bend', 'Bend', -1, 1, .01, .16, 'Shape', { pct: true }), P('flow', 'Flow', 0, 4, .05, 0, 'Look', { pct: true }), color],
+  data: [opacity, P('moment', 'Moment in the data', 0, 1, .001, 1, 'Shape', { pct: true, hard: true }), P('radius', 'Size', 5, 2000, 5, 90, 'Shape'), color],
+  image: [P('full', 'Fill the frame', 0, 1, .01, 0, 'Shape', { pct: true, hard: true }), opacity, P('size', 'Width', 40, 1600, 5, 320, 'Look', { unit: 'px' }), ...place, color],
 };
 const STRENGTH = P('', 'Strength', 0, 2, .01, 1, 'Look', { pct: true });
 /** A property by its name. `fx:<id>:power` is the strength of one animation on the element. */

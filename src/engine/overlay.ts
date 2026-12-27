@@ -10,6 +10,9 @@ import { active, area, fxV, hasFx, phaseOf, pose, roundOf, springy, warp, type P
 import { NOLINE, camel, dhow, kasbah, seal, wayOver, wayUnder, type Way } from './way';
 import { TYPE, counted, typed, type Setter } from './type';
 import { resolve } from './props';
+import { era, eraMix } from './era';
+import { STORY, story, textKit } from './story';
+import { footage } from './footage';
 import './motion';   // tells the camera how to run its movements
 
 export const FONT: Record<TextStyle['font'], { name: string; css: string; stretch: CanvasFontStretch }> = {
@@ -19,20 +22,18 @@ export const FONT: Record<TextStyle['font'], { name: string; css: string; stretc
   kufi: { name: 'Noto Kufi Arabic', css: '"Noto Kufi Arabic Variable"', stretch: 'normal' },
 };
 const FALLBACK = ', "Noto Kufi Arabic Variable", "Noto Sans Tifinagh", system-ui, sans-serif';
-/** The year of the moment being drawn, when its scene has one. */
-export const era: { year: number | null } = { year: null };
-export const yearAt = (s: { dur: number; year?: { from: number; to: number } }, t: number) => s.year ? Math.round(s.year.from + (s.year.to - s.year.from) * clamp(t / Math.max(.01, s.dur - .6), 0, 1)) : null;
+export { era, yearAt } from './era';
 export interface Phase { on: boolean; i: number; o: number; a: number; s: number; local: number }
 export function phase(l: Layer, t: number): Phase {
   const local = t - lifeStart(l), on = !l.hidden && t >= l.start - 1e-6 && t < l.start + l.dur && (!l.era || era.year === null || era.year >= l.era[0] && era.year <= l.era[1]);
   const i = l.inAnim === 'none' || l.inDur <= 0 ? 1 : clamp(local / l.inDur, 0, 1), left = lifeDur(l) - local, o = l.outAnim === 'none' || l.outDur <= 0 ? 1 : clamp(left / l.outDur, 0, 1);
-  const soft = 1 - (1 - i) ** 3, a = (l.inAnim === 'draw' ? Math.min(1, i * 4) : soft) * o * (l.opacity ?? 1);
-  return { on, i, o, a, local, s: (l.inAnim === 'scale' ? back(i) : 1) * (l.outAnim === 'scale' ? .6 + .4 * o : 1) };
+  const m = eraMix(l.when), soft = 1 - (1 - i) ** 3, a = m.a * (l.inAnim === 'draw' ? Math.min(1, i * 4) : soft) * o * (l.opacity ?? 1);
+  return { on: on && m.a > 0, i, o, a, local, s: (l.inAnim === 'scale' ? back(i) : 1) * (l.outAnim === 'scale' ? .6 + .4 * o : 1) };
 }
 const back = (x: number) => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2;
 const images = new Map<string, HTMLImageElement>();
 export function image(src: string) { let i = images.get(src); if (!i) { i = new Image(); i.src = src; images.set(src, i); } return i; }
-export const imagesReady = (ls: Layer[]) => Promise.all(ls.flatMap(l => { const u = l.type === 'image' ? l.src : l.type === 'route' ? l.icon : ''; return u ? [image(u).decode().then(() => true, () => false)] : []; }));
+export const imagesReady = (ls: Layer[]) => Promise.all(ls.flatMap(l => { const u = l.type === 'image' && !l.clip ? l.src : l.type === 'route' ? l.icon : ''; return u ? [image(u).decode().then(() => true, () => false)] : []; }));
 /** Elements that are switched on. One soloed element hides the others. */
 export const visible = (ls: Layer[]) => { const solo = ls.some(l => l.solo); return ls.filter(l => !l.hidden && (!solo || l.solo)); };
 const rgba = (hex: string, a: number) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
@@ -46,11 +47,13 @@ export function draw(c: DrawCtx, layers: Layer[]) {
   g.save(); g.translate(w / 2, h / 2); g.scale(S, S); g.lineCap = g.lineJoin = 'round';
   const now = visible(layers).filter(l => (!c.only || c.only(l)) && c.t >= l.start - 1e-6 && c.t < l.start + l.dur).map(l => resolve(l, c.t)).reverse();   // the top row of the timeline is drawn last
   const told = new Set(now.filter(l => l.type === 'label' && l.lead && phase(l, c.t).on).map(l => (l as any).text.trim().toLowerCase())); now.forEach((l, i) => { if (l.type === 'label' && era.year !== null && l.text.includes('{year}')) now[i] = { ...l, text: l.text.replaceAll('{year}', String(era.year)) }; else if (told.size && l.type === 'marker' && told.has(l.text.trim().toLowerCase())) now[i] = { ...l, text: '' }; else if (told.size && l.type === 'route' && l.stops && l.pts.some(p => told.has(p.name.trim().toLowerCase()))) now[i] = { ...l, pts: l.pts.map(p => told.has(p.name.trim().toLowerCase()) ? { ...p, name: '' } : p) }; });
+  if (c.look?.ink) now.forEach((l, i) => { if (l.type === 'label' && l.color.toLowerCase() === '#ffffff') now[i] = { ...l, color: c.look!.ink! }; });
   if (c.look?.deco) sheetUnder(g, c.cam, P, w / S, 1080, c.look); areas(c, P, now, S);
   if (c.look?.deco) sheetOver(g, c.cam, w / S, 1080, c.look);
+  const kit = textKit(g, { text, setFont, rtl, dot }, c, P, w / S, m); story(kit, now, 'map');
   for (const l of now) if (l.type === 'route') route(c, P, l, phase(l, c.t), m);
   for (const l of now) {
-    if (l.type === 'route' || l.type === 'highlight' || l.type === 'look' || l.type === 'effect' || l.type === 'image' && l.bounds) continue;
+    if (l.type === 'route' || l.type === 'highlight' || l.type === 'look' || l.type === 'effect' || l.type === 'image' && l.bounds || l.type === 'panel' || l.type === 'links' || l.type === 'data') continue;
     const p = phase(l, c.t); if (!p.on) continue; const z = pose(l, c.t);
     if (l.type === 'shape' && l.form === 'circle') { g.save(); g.globalAlpha = p.a * (z?.a ?? 1); circle(c, P, l, p.s * (z?.s ?? 1) * (l.scale ?? 1) * (l.inAnim === 'draw' ? p.i : 1)); g.restore(); continue; }
     const q = P(l.lng, l.lat, c.elev(l.lng, l.lat)); if (!q || q.vis <= 0) continue;
@@ -63,10 +66,10 @@ export function draw(c: DrawCtx, layers: Layer[]) {
       const lock = z?.extra.find(e => e.f.k === 'lock'), call = z?.extra.find(e => e.f.k === 'callout'), pen = z?.extra.find(e => e.f.k === 'sketch' || e.f.k === 'press'); if (l.shape === 'kasbah') kasbah(g, l.size / 62, pen?.u ?? p.i, '#3a2413', l.color); else if (l.shape === 'rose') rose(g, l.size * .5, pen?.u ?? p.i, 0, '#3a2413', l.color, '#f3e6c6'); else if (l.shape === 'seal') seal(g, l.size * .5, 1, pen?.x ?? p.i, l.color); else if (l.shape === 'ink') inkDot(g, l.size, pen?.u ?? p.i, l.color); else marker(g, l.shape, l.size, l.color, p, l.dur - p.local); if (lock) brackets(g, l.size, lock.f, lock.u, l.color);
       if (l.text) {
         const k = z ? (l.inAnim === 'none' ? 1 : p.i) : clamp((p.local - Math.min(.35, l.inDur * .5)) / Math.max(.25, l.inDur), 0, 1);
-        if (call) callout(g, call.f, call.u, l.text, '', l.style, c.lightMap ? '#33230f' : '#ffffff', c.lightMap); else {
+        if (call) callout(g, call.f, call.u, l.text, '', l.style, c.lightMap ? (c.look?.ink ?? '#33230f') : '#ffffff', c.lightMap); else {
           g.globalAlpha = p.o * (l.opacity ?? 1) * q.vis * (z?.a ?? 1) * (l.inAnim === 'none' ? 1 : 1 - (1 - k) ** 3);
           const gap = l.shape === 'kasbah' || l.shape === 'rose' || l.shape === 'seal' ? l.size * .62 : l.shape === 'pin' ? l.size * .55 + 8 : l.size * .5 + 10;
-          text(g, l.text, '', l.style, l.inAnim === 'none' ? 1 : k, 'rise', c.lightMap, gap + (l.inAnim === 'none' ? 0 : ((1 - k) ** 2) * -10), l.shape === 'pin' ? -l.size * 1.05 : 0, 'left', c.lightMap && l.style.look === 'plain' ? '#33230f' : '#ffffff', z); }
+          text(g, l.text, '', l.style, l.inAnim === 'none' ? 1 : k, 'rise', c.lightMap, gap + (l.inAnim === 'none' ? 0 : ((1 - k) ** 2) * -10), l.shape === 'pin' ? -l.size * 1.05 : 0, 'left', c.lightMap && l.style.look === 'plain' ? (c.look?.ink ?? '#33230f') : '#ffffff', z); }
       }
     } else if (l.type === 'label') {
       const third = z?.extra.find(e => e.f.k === 'third'), call = z?.extra.find(e => e.f.k === 'callout'), way = z?.extra.find(e => TYPE.has(e.f.k) && e.f.k !== 'count' && e.f.k !== 'gleam') ?? z?.extra.find(e => TYPE.has(e.f.k)), num = way && way.f.k !== 'count' ? z?.extra.find(e => e.f.k === 'count') : undefined, lie = z?.extra.find(e => e.f.k === 'surface'); g.scale(p.s, p.s); if (lie) lay(c, P, g, l, lie.f, S * m); if (num) l.text = counted(l.text, num.f, num.u);
@@ -74,17 +77,25 @@ export function draw(c: DrawCtx, layers: Layer[]) {
       else if (way) typed(g, { str: l.text, sub: l.sub, st: l.style, color: l.color, accent: way.f.color ?? '#F5C542' }, setter(l.style, l.color, c.lightMap), way.f, way.u, way.x ?? 1, way.f.side === 'loop' ? way.n : null, c.t);
       else text(g, l.text, l.sub, l.style, p.i, l.inAnim, c.lightMap, 0, l.inAnim === 'rise' ? (1 - p.i) ** 3 * 26 : 0, 'center', l.color, z);
     } else if (l.type === 'shape') flat(g, l, l.inAnim === 'draw' ? p.i : 1); else {
-      const im = image(l.src), W = l.size, H = W / l.ratio, s = l.inAnim === 'scale' ? p.s : 1, y = -34 + (l.inAnim === "rise" ? ((1 - p.i) ** 3) * 26 : 0);
-      g.scale(s, s); g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, y); g.stroke(); dot(g, 0, 0, 5, l.color);
-      g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 30 * S; g.shadowOffsetY = 10 * S; g.fillStyle = '#fff'; rr(g, -W / 2 - 5, y - H - 10, W + 10, H + 10, 5); g.fill(); g.restore();
-      if (im.complete && im.naturalWidth) g.drawImage(im, -W / 2, y - H - 5, W, H);
-      if (l.caption) text(g, l.caption, '', { font: 'archivo', size: 24, weight: 600, tracking: 0, caps: false, look: 'plain' }, 1, 'none', c.lightMap, 0, y - H - 34, 'center', '#ffffff');
+      picture(c, g, l, p, q, w / S, m, S);
     }
     g.restore();
   }
-  g.restore(); for (const l of now) if (l.type === 'effect') { const p = phase(l, c.t); if (p.on) effect(g, w, h, l, p, c.t); }
+  story(kit, now, 'frame'); g.restore(); for (const l of now) if (l.type === 'effect') { const p = phase(l, c.t); if (p.on) effect(g, w, h, l, p, c.t); }
 }
 
+/** A picture standing over its place. It can grow until it is the whole frame, which is how a map gives way to an archive photo or to footage. */
+function picture(c: DrawCtx, g: G, l: Extract<Layer, { type: 'image' }>, p: Phase, q: { x: number; y: number }, FW: number, m: number, S: number) {
+  const mv = l.clip ? footage.frame(l, c.t) : null, im = mv ?? image(l.src || EMPTY), ready = mv ? true : (im as HTMLImageElement).complete && (im as HTMLImageElement).naturalWidth > 0 && !!l.src, f = clamp(l.full ?? 0, 0, 1), e = f * f * (3 - 2 * f), W0 = l.size, H0 = W0 / l.ratio, s = l.inAnim === 'scale' ? p.s : 1, y = -34 + (l.inAnim === 'rise' ? ((1 - p.i) ** 3) * 26 : 0), kind = l.frame ?? 'card', base = kind === 'polaroid' ? W0 * .16 : kind === 'archive' ? 14 : 0;
+  g.scale(s, s); if (e < 1 && kind !== 'plain') { g.save(); g.globalAlpha *= 1 - e; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, y); g.stroke(); dot(g, 0, 0, 5, l.color); g.restore(); }
+  // the frame of the picture in units of the card, from the place on the map to the middle of the screen
+  const cx = -(q.x / m + (l.dx ?? 0)), cy = -(q.y / m + (l.dy ?? 0)), far = Math.max(FW / m, 1080 / m * l.ratio), W = W0 + (far - W0) * e, H = W / l.ratio, X = cx * e, Y = (y - H0 / 2 - 5 - base) * (1 - e) + cy * e, pad = kind === 'polaroid' ? 14 : kind === 'archive' ? 18 : 5, col = kind === 'archive' ? '#e9dcc0' : '#fff';
+  if (kind !== 'plain' && e < 1) { g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 30 * S; g.shadowOffsetY = 10 * S; g.fillStyle = col; rr(g, X - W / 2 - pad, Y - H / 2 - pad, W + pad * 2, H + pad * 2 + base, kind === 'card' ? 5 : 2); g.fill(); g.restore(); }
+  if (ready) { g.save(); g.beginPath(); g.rect(X - W / 2, Y - H / 2, W, H); g.clip(); g.drawImage(im, X - W / 2, Y - H / 2, W, H); if (kind === 'archive' && e < 1) { g.globalAlpha *= .32 * (1 - e); g.fillStyle = '#a5793f'; g.globalCompositeOperation = 'multiply'; g.fillRect(X - W / 2, Y - H / 2, W, H); } g.restore(); }
+  else { g.save(); g.fillStyle = '#1c2a3a'; g.fillRect(X - W / 2, Y - H / 2, W, H); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; g.setLineDash([12, 9]); g.strokeRect(X - W / 2 + 12, Y - H / 2 + 12, W - 24, H - 24); g.setLineDash([]); g.beginPath(); g.moveTo(X - W * .09, Y + H * .03); g.lineTo(X - W * .02, Y - H * .09); g.lineTo(X + W * .03, Y - H * .02); g.lineTo(X + W * .055, Y - H * .05); g.lineTo(X + W * .1, Y + H * .03); g.closePath(); g.stroke(); text(g, l.wants ?? 'Placeholder: add your picture', '', { font: 'archivo', size: Math.max(17, W * .042), weight: 600, tracking: 0, caps: false, look: 'plain' }, 1, 'none', false, X, Y + H * .16, 'center', '#ffffff'); g.restore(); }
+  if (l.caption) { const under = kind === 'polaroid' && e < .5; g.globalAlpha *= under ? 1 - e * 2 : 1; text(g, l.caption, '', { font: kind === 'archive' ? 'caslon' : 'archivo', size: 24 + 14 * e, weight: 600, tracking: 0, caps: false, look: 'plain' }, 1, 'none', c.lightMap && e < .5, X, under ? Y + H / 2 + pad + base * .45 : e > .5 ? cy + 1080 / m / 2 - 90 : Y - H / 2 - pad - 24, 'center', under ? '#26201a' : '#ffffff'); }
+}
+const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 /** Sets text the way the rest of the film does. Far above the picture stands for: only the second line. */
 const setter = (st: TextStyle, color: string, lightMap: boolean): Setter => ({ font: setFont, rtl, text: (g, str, sub, y) => { if (y > -1e8) { text(g, str, sub, st, 1, 'none', lightMap, 0, y, 'center', color); return; } const s = st.size * .42, H = st.size * 1.12 * str.split('\n').length + s * 1.5; text(g, sub, '', { ...st, size: s, weight: 500, tracking: .04, caps: false }, 1, 'none', lightMap, 0, H / 2 - s * .7, 'center', color); } });
 /** Lays the drawing plane on the ground around a place, so a text turns, tilts and grows with the map. */

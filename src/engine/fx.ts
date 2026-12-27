@@ -2,6 +2,7 @@
 import type { Ease, Fx, FxSide, HighlightLayer, Layer, RouteLayer, Transport } from './types';
 import { clamp, lifeDur, lifeStart, uid } from './types';
 import { bezier, copyEase, ease, segCurve } from './anim';
+import { eraFx } from './era';
 import { arrival, travelMode } from './routes';
 
 export type Cat = 'camera' | 'route' | 'flight' | 'border' | 'fill' | 'focus' | 'history' | 'highlight' | 'text' | 'marker' | 'transition';
@@ -211,7 +212,7 @@ export function pose(l: Layer, t: number): Pose | null {
 export interface Area { fill: number; line: number; draw: number; glow: number; glowW: number; glowC?: string; dim: number | null; up: number; wide: number; edge: number; paint: { f: Fx; u: number; n: number | null }[]; scale: number; /** Borders drawn over the map. */ own: Run[]; /** What happens to the map around it. */ rest: Run[]; /** The map's own border steps aside. */ hide: boolean }
 export interface Run { f: Fx; u: number; n: number | null; x: number }
 export function area(l: HighlightLayer, t: number): Area | null {
-  const fx = active(l); if (!fx.length) return null; const p: Area = { fill: 1, line: 1, draw: 1, glow: 0, glowW: 0, dim: null, up: 0, wide: 1, edge: 0, paint: [], scale: 1, own: [], rest: [], hide: false };
+  const fx = active(l), dated = eraFx(l); if (!fx.length && !dated) return null; const p: Area = { fill: 1, line: 1, draw: 1, glow: 0, glowW: 0, dim: null, up: 0, wide: 1, edge: 0, paint: [], scale: 1, own: [], rest: [], hide: false };
   for (const f of fx) {
     const e = f.side === 'loop' ? 1 : phaseOf(f, l, t), x = f.side === 'loop' ? 1 : phaseOf(f, l, t, true), k = f.power, n = f.side === 'loop' ? roundOf(f, l, t) : null, v = (id: string) => fxV(f, id);
     switch (f.k) {
@@ -225,7 +226,7 @@ export function area(l: HighlightLayer, t: number): Area | null {
       default: { const part = fxKind(f.k).part, run = { f, u: e, n, x }; if (part === 'border' || part === 'runner' || part === 'echo') { p.own.push(run); if (part === 'border') p.hide = true; } else if (part === 'rest') p.rest.push(run); else p.paint.push({ f, u: e, n }); }
     }
   }
-  return p;
+  if (dated) p.paint.push({ f: dated.f, u: dated.u, n: null }); return p;
 }
 /** A speed ramp and a spring at the start change how far along the way the traveller is. */
 export function warp(l: RouteLayer, f: number, t: number): number {

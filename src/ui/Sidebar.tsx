@@ -1,6 +1,6 @@
 import { deco } from '../engine/paper';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Aperture, Circle, Crosshair, FileDown, Globe2, Image as Img, Layers, MapPin, Mountain, Minus, MoveRight, PenLine, Search, Square, Trash2, Type, Upload, Waves, Waypoints, X, Pencil } from 'lucide-react';
+import { Aperture, BookOpen, Circle, Crosshair, Download, FileDown, Globe2, Image as Img, Layers, MapPin, Mountain, Minus, MoveRight, PenLine, Search, Spline, Square, Trash2, Type, Upload, Waves, Waypoints, X, Pencil } from 'lucide-react';
 import { fitZoom } from '../engine/camera';
 import { net } from '../engine/pack';
 import * as D from '../engine/defaults';
@@ -12,6 +12,8 @@ import { uid } from '../engine/types';
 import { Group, Slider, Seg, Toggle, Pick } from './bits';
 import { JourneyTab } from './Journey';
 import { Library } from './Library';
+import { addClip, drawFree, saveGeo } from './Story';
+import { StoryTab } from './Story';
 import { addEffect, addLayer, addLook, addPlace, addShape, aspect, curCam, curScene, edit, editScene, flyView, get, set, toast, useStore, type Tab, drawArea, audition } from './store';
 
 const ICON: Record<PlaceType, any> = { country: Globe2, region: Layers, land: Mountain, range: Mountain, sea: Waves, peak: Mountain, city: MapPin, continent: Globe2, province: Layers, river: Waves, lake: Waves };
@@ -29,13 +31,13 @@ export function PlaceSearch({ onPick, types, value, placeholder = 'Search a coun
 }
 /** Reads "30.42, -9.60" as a place of its own. */
 export function coords(q: string): Place | null { const m = q.trim().match(/^(-?\d{1,2}(?:\.\d+)?)\s*°?\s*([NS])?\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*°?\s*([EW])?$/i); if (!m) return null; const lat = +m[1] * (/s/i.test(m[2] ?? '') ? -1 : 1), lng = +m[3] * (/w/i.test(m[4] ?? '') ? -1 : 1); if (Math.abs(lat) > 85 || Math.abs(lng) > 180) return null; const name = `${lat.toFixed(4)}, ${lng.toFixed(4)}`; return { type: 'city', id: '', name, names: [name], parent: 'Exact position', lng, lat, w: 0 }; }
-const TABS: [Tab, string, any][] = [['places', 'Places', MapPin], ['journey', 'Journey', Waypoints], ['moves', 'Motion', Aperture], ['elements', 'Elements', PenLine], ['style', 'Map', Layers]];
+const TABS: [Tab, string, any][] = [['places', 'Places', MapPin], ['journey', 'Journey', Waypoints], ['moves', 'Motion', Aperture], ['story', 'Story', BookOpen], ['elements', 'Elements', PenLine], ['style', 'Map', Layers]];
 export function Sidebar() {
   const tab = useStore(s => s.tab);
   return <aside className="panel side" aria-label="Library">
     <PlaceSearch id="find" onPick={p => addPlace(p)} />
     <nav role="tablist">{TABS.map(([id, n, I]) => <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => set({ tab: id })}><I size={17} strokeWidth={1.7} /><span>{n}</span></button>)}</nav>
-    <div className="scroll">{tab === 'places' ? <Places /> : tab === 'journey' ? <JourneyTab /> : tab === 'moves' ? <Library /> : tab === 'elements' ? <Elements /> : <Styles />}</div>
+    <div className="scroll">{tab === 'places' ? <Places /> : tab === 'journey' ? <JourneyTab /> : tab === 'moves' ? <Library /> : tab === 'story' ? <StoryTab /> : tab === 'elements' ? <Elements /> : <Styles />}</div>
   </aside>;
 }
 function Places() {
@@ -44,7 +46,7 @@ function Places() {
   const look = (l: any) => { set({ sel: { kind: 'layer', id: l.id } }); if (l.lng !== undefined) flyView({ lng: l.lng, lat: l.lat }); };
   return <>
     <p className="lead">Type a country and it lights up. Type a city and a point pulses there.</p>
-    {!!layers.length && <><h3>In this scene</h3><ul className="list">{layers.map(l => <li key={l.id}><button className={sel.kind === 'layer' && sel.id === l.id ? 'on' : ''} onClick={() => look(l)}><i style={{ background: l.color }} /><b>{l.name}</b><small>{({ highlight: 'Area', marker: 'Point', label: 'Label', route: 'Route', image: 'Image', shape: 'Shape', look: 'Map', effect: 'Effect' } as const)[l.type]}</small></button></li>)}</ul></>}
+    {!!layers.length && <><h3>In this scene</h3><ul className="list">{layers.map(l => <li key={l.id}><button className={sel.kind === 'layer' && sel.id === l.id ? 'on' : ''} onClick={() => look(l)}><i style={{ background: l.color }} /><b>{l.name}</b><small>{({ highlight: 'Area', marker: 'Point', label: 'Label', route: 'Route', image: 'Image', shape: 'Shape', look: 'Map', effect: 'Effect', panel: 'Panel', links: 'Connections', data: 'Data' } as const)[l.type]}</small></button></li>)}</ul></>}
     <h3>{layers.length ? 'Add another' : 'Try one'}</h3><div className="chips">{quick.map(p => <button key={p.id} onClick={() => addPlace(p)}>{p.name}</button>)}</div>
     {target && <p className="note">Camera moves will aim at {target.name}.</p>}
   </>;
@@ -70,9 +72,9 @@ function Elements() {
     <h3>Map, air and light over time</h3><div className="chips"><button onClick={() => addLook('map')}>Map settings</button><button onClick={() => addLook('air')}>Atmosphere</button><button onClick={() => addLook('light')}>Light</button></div>
     <h3>Effects on the picture</h3><div className="chips">{([['bars', 'Cinema bars'], ['vignette', 'Vignette'], ['tint', 'Colour tint'], ['flash', 'Flash'], ['blur', 'Blur'], ['grain', 'Film grain']] as const).map(([k, n]) => <button key={k} onClick={() => addEffect(k)}>{n}</button>)}</div>
     <h3>Area from a file</h3><button className="quiet" onClick={() => file.current!.click()}><Upload size={14} /> Import a GeoJSON boundary</button><input ref={file} type="file" accept=".geojson,.json" hidden onChange={e => { const f = e.target.files?.[0]; if (f) readArea(f); e.target.value = ''; }} />
-    <button className="quiet" onClick={drawArea}><Pencil size={14} /> Draw an area on the map</button>
+    <button className="quiet" onClick={drawArea}><Pencil size={14} /> Draw an area, corner by corner</button><button className="quiet" onClick={() => drawFree('area')}><Pencil size={14} /> Draw an area by hand</button><button className="quiet" onClick={() => drawFree('line')}><Spline size={14} /> Draw a line by hand</button><button className="quiet" onClick={() => saveGeo()}><Download size={14} /> Save the scene's areas as GeoJSON</button>
     <p className="note">Any province, park or district you have the outline of. It lights up like a country.</p>
-    <h3>Image</h3><button className="quiet" onClick={() => pic.current!.click()}><Img size={14} /> Add a photo or thumbnail</button><input ref={pic} type="file" accept="image/*" hidden onChange={e => { const f = e.target.files?.[0]; if (f) readImage(f); e.target.value = ''; }} />
+    <h3>Image</h3><button className="quiet" onClick={() => pic.current!.click()}><Img size={14} /> Add a photo or a video</button><input ref={pic} type="file" accept="image/*,video/*" hidden onChange={e => { const f = e.target.files?.[0]; if (f && f.type.startsWith('video')) addClip(f); else if (f) readImage(f); e.target.value = ''; }} />
   </>;
 }
 function Styles() {
@@ -82,7 +84,7 @@ function Styles() {
   const save = async (nm: string, data: Look) => { await savePreset({ id: uid(), name: nm, kind: 'style', data }); await load(); setName(''); toast(`${nm} saved. It is available in every project.`); };
   const read = async (f: File) => { try { const j = JSON.parse(await f.text()); if (j?.kind !== 'amadal-style' || !STYLES.some(s => s.id === j.look?.style)) throw 0; await save(String(j.name || 'Imported style').slice(0, 60), { ...D.look(), ...j.look }); } catch { toast('That file is not an Amadal style.'); } };
   return <>
-    <div className="styles">{PRESETS.map(s => <button key={s.id} className={now === s.id ? 'on' : ''} aria-pressed={now === s.id} onClick={() => audition(s.name, () => editScene(x => { x.look = withPreset(x.look, s.id); }))}><img src={`./styles/${s.id}.webp`} alt="" loading="lazy" onError={e => { (e.target as HTMLElement).style.visibility = 'hidden'; }} /><b>{s.name}</b><small>{s.note}</small></button>)}</div>
+    {(['Modern', 'Historical', 'Documentary', 'More'] as const).map(gr => <div key={gr}><h3>{gr}</h3><div className="styles">{PRESETS.filter(s => s.group === gr).map(s => <button key={s.id} className={now === s.id ? 'on' : ''} aria-pressed={now === s.id} onClick={() => audition(s.name, () => editScene(x => { x.look = withPreset(x.look, s.id); }))}><img src={`./styles/${s.id}.webp`} alt="" loading="lazy" onError={e => { (e.target as HTMLElement).style.visibility = 'hidden'; }} /><b>{s.name}</b><small>{s.note}</small></button>)}</div></div>)}
     {!!mine.length && <><h3>Your styles</h3><ul className="list">{mine.map(p => <li key={p.id}><button onClick={() => editScene(s => { s.look = structuredClone(p.data); })}><b>{p.name}</b></button><button className="ico" aria-label={`Save ${p.name} as a file`} title="Save as a file" onClick={() => download(slug(p.name) + '.amadal-style.json', new Blob([JSON.stringify({ kind: 'amadal-style', name: p.name, look: p.data }, null, 1)], { type: 'application/json' })).catch(e => toast(e.message))}><FileDown size={13} /></button><button className="ico" aria-label={`Delete ${p.name}`} onClick={() => deletePreset(p.id).then(load)}><Trash2 size={13} /></button></li>)}</ul></>}
     {many && <button className="quiet" onClick={() => { const v = structuredClone(curScene().look); edit(p => { p.scenes.forEach(s => { s.look = structuredClone(v); }); }); toast('Every scene now uses this look.'); }}>Use this look in every scene</button>}
     <Group title="Sheet and paper" open={!!look.flat}><Toggle label="Flat map" note="A sheet instead of the round Earth" v={!!look.flat} on={v => lk(l => { l.flat = v || undefined; })} />{look.deco ? <><Pick label="Frame" v={look.deco.frame} opts={[['none', 'None'], ['atlas', 'Atlas'], ['manuscript', 'Arabic manuscript'], ['zellige', 'Zellige']]} on={v => lk(l => { l.deco!.frame = v as any; })} /><Slider label="Paper grain" v={look.deco.grain} min={0} max={1.5} on={v => lk(l => { l.deco!.grain = v; }, 'dg')} /><Slider label="Drawn mountains" v={look.deco.hills} min={0} max={1.5} on={v => lk(l => { l.deco!.hills = v; }, 'dh')} /><Slider label="Drawn dunes" v={look.deco.dunes} min={0} max={1.5} on={v => lk(l => { l.deco!.dunes = v; }, 'dd')} /><Toggle label="Compass" v={look.deco.compass} on={v => lk(l => { l.deco!.compass = v; })} />{(['ink', 'accent'] as const).map(k => <label key={k} className="row"><span>{k === 'ink' ? 'Ink' : 'Accent'}</span><i className="sp" /><input type="color" aria-label={k} value={look.deco![k]} onChange={e => lk(l => { l.deco![k] = e.target.value; }, 'dc' + k)} /></label>)}<button className="quiet" onClick={() => lk(l => { delete l.deco; })}>Remove the paper</button></> : <button className="quiet" onClick={() => lk(l => { l.deco = deco(); })}>Add paper, frame and compass</button>}</Group>

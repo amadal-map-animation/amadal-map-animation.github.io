@@ -11,11 +11,12 @@ import { reach, stretchLayer, stretchMove, trimLayer, trimMove } from '../engine
 import { CHANNEL_NAME, channels, clamp, uid, type Channel, type Fx, type Key, type Layer, type MotionClip, type Project, type Scene } from '../engine/types';
 import { Lozenge, clock, drag, useSize } from './bits';
 import { Graph } from './Graph';
+import { EraFlags } from './Story';
 import { SOUND_H, SoundRows } from './Sounds';
 import { setDur } from './Inspector';
 import { addKey, addMark, choose, chosen, cloneScene, copyAny, curScene, cutRange, delGroup, delKeys, delScene, dropLayer, dupScene, duplicate, easyEase, edit, editFx, editMove, editScene, filmDur, flag, get, goScene, groupLayers, moveScene, pickAll, play, remove, reverseSel, runMove, seek, seekFilm, set, shiftLayer, splitHere, splitScene, startOf, stepKey, stretchSel, tint, toKeys, toggleKey, toggleProp, trackOf, useStore, usePreset, type KeySel } from './store';
 
-export const TYPE_COLOR: Record<Layer['type'], string> = { highlight: '#5FC2A8', route: '#F5C542', marker: '#FF8A3D', label: '#8FB8DA', image: '#C79BD8', shape: '#E58A7B', look: '#7FA5E8', effect: '#B9C2CC' };
+export const TYPE_COLOR: Record<Layer['type'], string> = { highlight: '#5FC2A8', route: '#F5C542', marker: '#FF8A3D', label: '#8FB8DA', image: '#C79BD8', shape: '#E58A7B', look: '#7FA5E8', effect: '#B9C2CC', panel: '#E8D9A8', links: '#F08C6C', data: '#6CC3D5' };
 const MOVE_COLOR = '#74B4DD', TINTS = ['#E5533D', '#FF8A3D', '#F5C542', '#5FC2A8', '#4389B9', '#8E7BE0', '#C79BD8'];
 type K = { t: number; ks: KeySel[] };
 interface Row { id: string; k: 'comp' | 'scene' | 'cam' | 'chan' | 'move' | 'adj' | 'group' | 'layer' | 'prop' | 'fx'; sc: Scene; off: number; name: string; y: number; h: number; deep: number; own?: string; ch?: string; layers?: Layer[]; moves?: MotionClip[]; fx?: Fx; span?: [number, number]; comp?: string; group?: string }
@@ -116,6 +117,7 @@ export function Timeline() {
           {ticks.map(t => <i key={t} style={{ left: LABEL + X(t) }}>{step < .5 ? clock(t, fps).slice(3) : t >= 60 ? clock(t, fps).slice(0, 5) : +t.toFixed(2)}</i>)}
           {s.range && <span className="range" style={{ left: LABEL + X(off + s.range[0]), width: X(s.range[1] - s.range[0]) }} title="Work area. Drag its ends, press X to clear." onPointerDown={e => { e.stopPropagation(); const [a, b] = s.range!; drag(e, dx => { const d = clamp(snap(dx / pps), -a, sc.dur - b); set({ range: [a + d, b + d] }); }); }}><b className="gl" onPointerDown={e => { e.stopPropagation(); const [a, b] = s.range!; drag(e, dx => set({ range: [clamp(near(off + a + dx / pps) - off, 0, b - .1), b] })); }} /><b className="gr" onPointerDown={e => { e.stopPropagation(); const [a, b] = s.range!; drag(e, dx => set({ range: [a, clamp(near(off + b + dx / pps) - off, a + .1, sc.dur)] })); }} /></span>}
           {marks.map(({ x, m, at }) => <button key={x.id + m.t} className="tmark" style={{ left: LABEL + X(at) }} title={`Marker ${m.name}. Click to go there, double-click to name it, Shift and click to remove.`} aria-label={`Marker ${m.name}`} onPointerDown={e => { e.stopPropagation(); enter(x); if (e.shiftKey) editScene(q => { q.marks = q.marks!.filter(z => z.t !== m.t); }); else seek(m.t); }} onDoubleClick={() => setNaming('mark' + m.t)}>{naming === 'mark' + m.t ? <input autoFocus className="rename" style={{ width: 90 }} defaultValue={m.name} onPointerDown={e => e.stopPropagation()} onBlur={e => { const v = e.target.value.trim(); setNaming(''); if (v) editScene(q => { q.marks!.find(z => z.t === m.t)!.name = v; }); }} onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') e.currentTarget.blur(); }} /> : m.name}</button>)}
+          {(film ? s.project.scenes : [sc]).map(x => <EraFlags key={x.id} id={x.id} x={t => LABEL + X((film ? startOf(s.project, x.id) : 0) + t)} />)}
           {!film && <button className="endh" style={{ left: LABEL + X(sc.dur) }} title="Drag to change the scene length" aria-label="Scene end" onPointerDown={e => { e.stopPropagation(); const d0 = sc.dur, k = pps; drag(e, dx => setDur(clamp(snap(d0 + dx / k), .5, 600))); }} />}</div>
         {film && s.project.scenes.slice(1).map(x => <i key={x.id} className="cutline" style={{ left: LABEL + X(startOf(s.project, x.id)), height: high + 22 }} />)}
         {inView.map(row)}

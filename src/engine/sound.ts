@@ -7,9 +7,9 @@ export const RATE = 48000;
 export interface SoundFile { id: string; name: string; type: string; data: ArrayBuffer; len: number }
 let db: Promise<IDBDatabase> | null = null;
 const open = () => db ??= new Promise<IDBDatabase>((ok, no) => { const r = indexedDB.open('amadal-assets', 1); r.onupgradeneeded = () => { r.result.createObjectStore('sounds', { keyPath: 'id' }); }; r.onsuccess = () => { const d = r.result; d.onclose = () => { db = null; }; d.onversionchange = () => { d.close(); db = null; }; ok(d); }; r.onerror = () => { db = null; no(r.error); }; });
-const put = async (f: SoundFile) => { const d = await open(); await new Promise<void>((ok, no) => { const t = d.transaction('sounds', 'readwrite', { durability: 'strict' }); t.objectStore('sounds').put(f); t.oncomplete = () => ok(); t.onabort = t.onerror = () => no(t.error); }); };
+export const putFile = async (f: SoundFile) => { const d = await open(); await new Promise<void>((ok, no) => { const t = d.transaction('sounds', 'readwrite', { durability: 'strict' }); t.objectStore('sounds').put(f); t.oncomplete = () => ok(); t.onabort = t.onerror = () => no(t.error); }); };
 export const getSound = async (id: string): Promise<SoundFile | undefined> => { const d = await open(); return new Promise((ok, no) => { const r = d.transaction('sounds').objectStore('sounds').get(id); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); };
-const print = async (b: ArrayBuffer) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 16).map(x => x.toString(16).padStart(2, '0')).join('');
+export const print = async (b: ArrayBuffer) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].slice(0, 16).map(x => x.toString(16).padStart(2, '0')).join('');
 
 let ctx: AudioContext | null = null;
 export const context = () => ctx ??= new AudioContext({ sampleRate: RATE });
@@ -19,7 +19,7 @@ export function samples(id: string): Promise<AudioBuffer> { let p = decoded.get(
 /** Reads a sound file, stores it and gives back a clip for the timeline. */
 export async function addSoundFile(f: File, start = 0): Promise<SoundClip> {
   const data = await f.arrayBuffer(), id = await print(data); let b: AudioBuffer; try { b = await new OfflineAudioContext(2, 1, RATE).decodeAudioData(data.slice(0)); } catch { throw new Error(`${f.name} is not a sound this browser can read. MP3, WAV, M4A and OGG work.`); }
-  await put({ id, name: f.name, type: f.type, data, len: b.duration }); decoded.set(id, Promise.resolve(b)); return { id: uid(), name: f.name.replace(/\.[^.]+$/, ''), file: id, len: b.duration, start, dur: b.duration, src: 0, gain: 1, fadeIn: 0, fadeOut: 0 };
+  await putFile({ id, name: f.name, type: f.type, data, len: b.duration }); decoded.set(id, Promise.resolve(b)); return { id: uid(), name: f.name.replace(/\.[^.]+$/, ''), file: id, len: b.duration, start, dur: b.duration, src: 0, gain: 1, fadeIn: 0, fadeOut: 0 };
 }
 const shapes = new Map<string, Promise<Float32Array>>(), STEP = 480;
 /** Loudest value in every hundredth of a second, for drawing the wave. */
@@ -51,10 +51,12 @@ export function follow(p: Project, t: number) {
 
 // ---------- project files carry their sounds with them
 const b64 = (b: ArrayBuffer) => { const u = new Uint8Array(b); let s = ''; for (let i = 0; i < u.length; i += 30000) s += String.fromCharCode(...u.subarray(i, i + 30000)); return btoa(s); };
+/** Video files the scenes show. */
+const footageOf = (p: Project) => p.scenes.flatMap(s => s.layers.flatMap(l => l.type === 'image' && l.clip ? [l.clip.file] : []));
 export async function toFile(p: Project): Promise<string> {
-  const ids = [...new Set((p.sounds ?? []).map(c => c.file))]; if (!ids.length) return JSON.stringify(p); const files: Record<string, unknown> = {};
-  for (const id of ids) { const f = await getSound(id); if (!f) throw new Error('A sound of this project is not in this browser, so the backup would be incomplete. Add it again or remove it.'); files[id] = { name: f.name, type: f.type, len: f.len, data: b64(f.data) }; } return JSON.stringify({ ...p, files });
+  const ids = [...new Set([...(p.sounds ?? []).map(c => c.file), ...footageOf(p)])]; if (!ids.length) return JSON.stringify(p); const files: Record<string, unknown> = {};
+  for (const id of ids) { const f = await getSound(id); if (!f) throw new Error('A sound or video of this project is not in this browser, so the backup would be incomplete. Add it again or remove it.'); files[id] = { name: f.name, type: f.type, len: f.len, data: b64(f.data) }; } return JSON.stringify({ ...p, files });
 }
 export async function fromFile(text: string): Promise<Project> {
-  const p = parseProject(text) as Project & { files?: Record<string, any> }, files = p.files; delete p.files; if (files && typeof files === 'object') for (const c of p.sounds ?? []) { const f = files[c.file]; if (!f || await getSound(c.file).catch(() => null)) continue; const u = Uint8Array.from(atob(f.data), x => x.charCodeAt(0)); if (await print(u.buffer) !== c.file) throw new Error('damaged'); await put({ id: c.file, name: String(f.name), type: String(f.type), data: u.buffer, len: +f.len }); } return p;
+  const p = parseProject(text) as Project & { files?: Record<string, any> }, files = p.files; delete p.files; if (files && typeof files === 'object') for (const c of [...(p.sounds ?? []), ...footageOf(p).map(file => ({ file }))]) { const f = files[c.file]; if (!f || await getSound(c.file).catch(() => null)) continue; const u = Uint8Array.from(atob(f.data), x => x.charCodeAt(0)); if (await print(u.buffer) !== c.file) throw new Error('damaged'); await putFile({ id: c.file, name: String(f.name), type: String(f.type), data: u.buffer, len: +f.len }); } return p;
 }

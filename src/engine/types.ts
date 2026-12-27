@@ -40,7 +40,7 @@ export interface Look {
   /** Which ready-made style this came from, for the picker. */
   preset?: string; grade?: Grade; colors?: Partial<Record<MapColor, string>>; labels?: Labels; roads?: number;
   style: StyleId; borders: number; relief: number; clouds: number; atmosphere: number;
-  stars: boolean; sun: boolean; /** The Earth as a ball, or as a sheet lying flat. Left out, it is a ball. */ flat?: boolean; /** What an illustrator adds to a paper map. */ deco?: import('./paper').Deco; vignette: number; buildings: boolean;
+  stars: boolean; sun: boolean; /** The Earth as a ball, or as a sheet lying flat. Left out, it is a ball. */ flat?: boolean; /** What an illustrator adds to a paper map. */ deco?: import('./paper').Deco; vignette: number; buildings: boolean; /** Colour of plain text on this map. White text takes it, a colour you chose yourself stays. */ ink?: string;
 }
 
 // ---------- movements and effects: small descriptions, worked out live, so they stay editable
@@ -69,7 +69,7 @@ interface LayerBase {
   color: string; hidden?: boolean; place?: string;
   locked?: boolean; solo?: boolean; group?: string; /** Colour label on the timeline. */ tint?: string; /** Pieces cut from one element share a row. */ row?: string;
   /** Seconds of the element hidden before this piece starts, and after it ends. A cut only changes these, never the animation. */ cutIn?: number; cutOut?: number;
-  fx?: Fx[]; /** Years in which it is shown, when the scene has a running year. */ era?: [number, number];
+  fx?: Fx[]; /** Years in which it is shown, when the scene has a running year. */ era?: [number, number]; /** The dates of the scene's own date track in which it is shown. */ when?: string[];
   opacity?: number; scale?: number; rot?: number; dx?: number; dy?: number; ax?: number; ay?: number;
   /** Keyframes by property, in scene time. A property without keys keeps its plain value. */
   anim?: Record<string, Track>;
@@ -101,14 +101,28 @@ export interface RouteLayer extends LayerBase {
   head: Head; stops: boolean; ghost: boolean; style: TextStyle; icon?: string;
   progress?: number; glow?: number; dashShift?: number; headScale?: number; headRot?: number; headFade?: number; headShadow?: boolean; /** Share of the way that stays drawn behind the traveller. 0 keeps all of it. */ trail?: number;
 }
-export interface ImageLayer extends LayerBase { type: 'image'; lng: number; lat: number; src: string; ratio: number; size: number; caption: string; /** Laid on the ground between these edges: west, south, east, north. */ bounds?: [number, number, number, number] }
+export interface ImageLayer extends LayerBase { type: 'image'; lng: number; lat: number; src: string; ratio: number; size: number; caption: string; /** Laid on the ground between these edges: west, south, east, north. */ bounds?: [number, number, number, number];
+  /** Moving footage instead of a still. The file is kept in this browser like a sound. */ clip?: { file: string; len: number; src: number; name: string }; /** 0 a card on the map, 1 the whole picture. */ full?: number; frame?: 'card' | 'polaroid' | 'archive' | 'plain'; /** Says what is missing while no picture is chosen. */ wants?: string }
+// ---------- telling a story: dates, panels, links and data
+/** How sure a date is. It is always shown to the maker, and on screen when the date panel says so. */
+export type Sure = 'sourced' | 'approx' | 'example';
+/** One moment of history on a scene's date track. `at` is when it begins on screen, so the tempo is free of the calendar. */
+export interface Era { id: string; label: string; at: number; /** The number a running year counts through. */ year?: number; /** How the map gets here from the date before. */ blend: 'cut' | 'cross' | 'wipe' | 'ink'; bdur: number; title?: string; note?: string; source?: string; sure?: Sure }
+export interface PanelItem { color: string; label: string; mark: 'fill' | 'hatch' | 'line' | 'dash' | 'dot'; when?: string[] }
+/** Something set in the frame instead of on the map: a date, a legend, a card, a front page. */
+export interface PanelLayer extends LayerBase { type: 'panel'; kind: 'date' | 'legend' | 'card' | 'news' | 'steps' | 'rank' | 'counter' | 'scale'; /** Place in the frame, from -1 to 1 each way. */ x: number; y: number; w: number; title: string; text: string; foot: string; items?: PanelItem[]; /** The place a line leads to. */ to?: LngLat; /** Data it shows. */ data?: string; tone: 'auto' | 'dark' | 'light' | 'paper' | 'clear'; font: FontId; size: number }
+export interface Link { a: LngLat; b: LngLat; label?: string; v?: number; color?: string; when?: string[]; bend?: number }
+/** Connections and broad movements between places. They are drawn, not routed. */
+export interface LinksLayer extends LayerBase { type: 'links'; links: Link[]; form: 'arrow' | 'arc' | 'dots' | 'thread' | 'sea' | 'ink'; width: number; bend: number; flow: number; style: TextStyle }
+export interface Row { name: string; place?: string; lng?: number; lat?: number; /** One value for each of the layer's dates. Null is missing, never zero. */ v: (number | null)[]; to?: { name: string; lng: number; lat: number } }
+export interface DataLayer extends LayerBase { type: 'data'; mode: 'areas' | 'heat' | 'columns' | 'bubbles' | 'share' | 'flow'; rows: Row[]; times: string[]; measure: string; unit: string; source: string; ramp: string[]; /** Fixed ends of the scale. */ from?: number; to?: number; log?: boolean; radius: number; /** Which date is shown, 0 the first and 1 the last. Left out, it runs through them. */ moment?: number; names: boolean; values: boolean; legend: boolean; /** Made-up numbers, always marked as such on screen. */ example?: boolean }
 /** A drawn shape: a circle measured on the ground, or a flat shape in the frame. */
 export interface ShapeLayer extends LayerBase { type: 'shape'; lng: number; lat: number; form: 'circle' | 'rect' | 'line' | 'arrow'; km: number; w: number; h: number; stroke: number; fill: number }
 /** Changes the map, the air or the light for a while. */
 export interface LookLayer extends LayerBase { type: 'look'; part: 'map' | 'air' | 'light'; preset?: string; relief?: number; borders?: number; clouds?: number; atmosphere?: number; vignette?: number; brightness?: number; contrast?: number; saturation?: number; sepia?: number }
 /** Something over the whole picture. */
 export interface EffectLayer extends LayerBase { type: 'effect'; kind: 'bars' | 'tint' | 'flash' | 'blur' | 'grain' | 'vignette'; amount: number }
-export type Layer = HighlightLayer | MarkerLayer | LabelLayer | RouteLayer | ImageLayer | ShapeLayer | LookLayer | EffectLayer;
+export type Layer = HighlightLayer | MarkerLayer | LabelLayer | RouteLayer | ImageLayer | ShapeLayer | LookLayer | EffectLayer | PanelLayer | LinksLayer | DataLayer;
 
 export type TransitionKind = 'cut' | 'move' | 'dissolve' | 'dip' | 'zoom' | 'match' | 'pan' | 'orbit' | 'whip' | 'blur' | 'geo' | 'mask' | 'white' | 'earth' | 'through' | 'doc' | 'inkspread' | 'fold' | 'page' | 'flyby';
 export interface Scene {
@@ -116,7 +130,7 @@ export interface Scene {
   /** How the film arrives in this scene from the one before. */
   trans: { kind: TransitionKind; dur: number; dir?: number; power?: number };
   /** Camera movements stacked on the camera, in any order. */ moves?: MotionClip[];
-  /** The named part of the film this scene belongs to. */ comp?: string; /** A year that runs while the scene plays. */ year?: { from: number; to: number; show?: boolean };
+  /** The named part of the film this scene belongs to. */ comp?: string; /** A year that runs while the scene plays. */ year?: { from: number; to: number; show?: boolean }; /** The date track. */ eras?: Era[];
   thumb?: string; marks?: { t: number; name: string }[]; groups?: { id: string; name: string; shut?: boolean }[];
 }
 /** A piece of sound on the film. Times are seconds of the whole film, not of a scene. The sound itself is kept once, under `file`. */

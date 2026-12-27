@@ -26,7 +26,7 @@ export function scanMask(g: G, f: Fx, u: number, mid: number[], half: number[], 
   const a = ((f.dir ?? 0) + (f.rev ? 180 : 0)) * Math.PI / 180, c = Math.cos(a), s = -Math.sin(a), R = (Math.abs(c) * half[0] + Math.abs(s) * half[1]) * 1.03, S = W + H, tail = R * 2 * fxV(f, 'tail'), e = -R + (2 * R + tail) * u, px = k / (512 * 2 ** zoom); g.save(); g.translate(mid[0], mid[1]); g.transform(c, s, -s, c, 0, 0); g.fillStyle = '#000';
   // lines that still stand apart just behind the strip
   const gap = Math.max(5, 9 * px); g.globalCompositeOperation = 'destination-out'; const N = Math.ceil(tail / gap) + 1; for (let i = 0; i < N; i++) { const d = i * gap, q = clamp(d / tail, 0, 1), at = Math.floor((e - d) / gap) * gap; g.globalAlpha = (1 - q) ** .7; g.fillRect(at, -S, gap * (1 - q * .9) * .72, S * 2); } g.globalAlpha = 1; g.fillRect(e, -S, S * 2 + W, S * 2);
-  g.globalCompositeOperation = 'source-atop'; const col = f.color ?? '#bff6ff', [r, q, b] = rgb(col), gl = g.createLinearGradient(e - R * .22, 0, e, 0), z = Math.min(1, f.power); gl.addColorStop(0, `rgba(${r},${q},${b},0)`); gl.addColorStop(.8, `rgba(${r},${q},${b},${.45 * z})`); gl.addColorStop(1, `rgba(255,255,255,${z})`); g.fillStyle = gl; g.fillRect(e - R * .22, -S, R * .22, S * 2); g.restore();
+  g.globalCompositeOperation = 'source-atop'; const col = f.color ?? '#35d0f0', [r, q, b] = rgb(col), gl = g.createLinearGradient(e - R * .22, 0, e, 0), z = Math.min(1, f.power); gl.addColorStop(0, `rgba(${r},${q},${b},0)`); gl.addColorStop(.8, `rgba(${r},${q},${b},${.45 * z})`); gl.addColorStop(1, `rgba(255,255,255,${z})`); g.fillStyle = gl; g.fillRect(e - R * .22, -S, R * .22, S * 2); g.restore();
 }
 
 // ---------- watercolour: uneven pigment, paper grain and a dark drying edge
