@@ -16,7 +16,7 @@ export function setEra(s: Scene, t: number) { era.year = yearAt(s, t); era.list 
 export function eraMix(when: string[] | undefined): { a: number; mask?: { u: number; how: 'wipe' | 'ink'; out: boolean } } {
   if (!when?.length || era.now < 0) return { a: 1 }; const e = era.list[era.now], p = era.list[era.now - 1], on = when.includes(e.id), was = !!p && when.includes(p.id); if (on && (was || !p || era.u >= 1)) return { a: 1 }; if (!on && (!was || era.u >= 1)) return { a: 0 };
   if (e.blend === 'cross') return { a: on ? era.u : 1 - era.u };
-  if (e.blend === 'ink' && !on) return { a: 1 - clamp((era.u - .85) / .15, 0, 1) };   // ink runs over the land before it, which leaves only once it is covered
+  if (e.blend === 'ink' && !on) return { a: 1 - smooth(clamp((era.u - .1) / .75, 0, 1)) };   // ink runs over the land before it, which pales as it is covered, so that the two never add up to a dark patch
   return { a: on ? 1 : era.u > .999 ? 0 : 1, mask: { u: on ? era.u : 1 - era.u, how: e.blend as 'wipe' | 'ink', out: !on } };
 }
 /** The reveal a date change puts on an area, on top of its own animations. */
