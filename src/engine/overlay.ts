@@ -50,7 +50,7 @@ export function draw(c: DrawCtx, layers: Layer[]) {
   if (c.look?.ink) now.forEach((l, i) => { if (l.type === 'label' && l.color.toLowerCase() === '#ffffff') now[i] = { ...l, color: c.look!.ink! }; });
   if (c.look?.deco) sheetUnder(g, c.cam, P, w / S, 1080, c.look); areas(c, P, now, S);
   if (c.look?.deco) sheetOver(g, c.cam, w / S, 1080, c.look);
-  const kit = textKit(g, { text, setFont, rtl, dot }, c, P, w / S, m); story(kit, now, 'map');
+  const kit = textKit(g, { text, setFont, rtl, dot }, c, P, w / S, m); story(kit, now, 'map', layers);
   for (const l of now) if (l.type === 'route') route(c, P, l, phase(l, c.t), m);
   for (const l of now) {
     if (l.type === 'route' || l.type === 'highlight' || l.type === 'look' || l.type === 'effect' || l.type === 'image' && l.bounds || l.type === 'panel' || l.type === 'links' || l.type === 'data') continue;
@@ -81,7 +81,7 @@ export function draw(c: DrawCtx, layers: Layer[]) {
     }
     g.restore();
   }
-  story(kit, now, 'frame'); g.restore(); for (const l of now) if (l.type === 'effect') { const p = phase(l, c.t); if (p.on) effect(g, w, h, l, p, c.t); }
+  story(kit, now, 'frame', layers); g.restore(); for (const l of now) if (l.type === 'effect') { const p = phase(l, c.t); if (p.on) effect(g, w, h, l, p, c.t); }
 }
 
 /** A picture standing over its place. It can grow until it is the whole frame, which is how a map gives way to an archive photo or to footage. */

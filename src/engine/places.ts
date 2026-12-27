@@ -85,5 +85,5 @@ export async function shape(id: string, b: Boundary): Promise<Feature | null> {
 }
 /** The regions inside a country, for lighting them up one after another. */
 export async function regionsOf(id: string): Promise<Feature[]> {
-  if (byId.get(id)?.type !== 'country') return []; const t = await getTopo('regions.topo.json'), o: any = Object.values(t.objects)[0]; return o.geometries.filter((g: any) => String(g.properties?.id).startsWith(id + '-')).map((g: any) => feature(t, g) as unknown as Feature);
+  if (byId.get(id)?.type !== 'country') return []; const t = await getTopo('regions.topo.json'), o: any = Object.values(t.objects)[0]; return o.geometries.filter((g: any) => String(g.properties?.id).startsWith((id === 'MAR' ? 'MA' : id) + '-')).map((g: any) => feature(t, g) as unknown as Feature);
 }

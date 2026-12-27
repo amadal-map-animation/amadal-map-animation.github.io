@@ -19,7 +19,9 @@ import { PRESETS, withPreset } from '../engine/style';
 import { zipSink } from '../engine/zip';
 import * as store from './store';
 import { follow, hush } from '../engine/sound';
-import { asked, findRoute } from '../engine/routing';
+import { asked, findRoute, signature } from '../engine/routing';
+import { journeyCamera, legPoints } from '../engine/journey';
+import type { Scene } from '../engine/types';
 import { channels } from '../engine/types';
 
 const ExportDialog = lazy(() => import('./Export').then(m => ({ default: m.ExportDialog })));
@@ -113,5 +115,8 @@ export function App() {
 Object.assign(window, { amadal: { get, set, live, search, place, fitZoom, flyView, curCam, curScene, settleView, goScene, asked, findRoute, store, zipSink, TEMPLATES, PRESETS, withPreset, D } });
 // the export code only loads when it is needed
 (window as any).amadal.fx = () => import('../engine/fx');
+(window as any).amadal.catalog = () => import('../engine/catalog');
+/** Finds every road of a scene that is not in the editor and says what could not be found. */
+(window as any).amadal.roads = async (sc: Scene, a: number) => { const miss: string[] = []; sc.layers = structuredClone(sc.layers); for (const l of sc.layers) if (l.type === 'route' && l.legs) { for (const [i, g] of l.legs.entries()) { if (g.src !== 'roads') continue; const points = legPoints(l, i); try { const r = await findRoute({ by: g.by, points }, new AbortController().signal, () => {}); Object.assign(g, { path: r.path, meters: r.meters, seconds: r.seconds, ferry: r.ferry, provider: r.provider, sig: signature(g.by, points) }); } catch (e: any) { miss.push(`${l.pts[i].name} to ${l.pts[i + 1].name}, ${e.message}`); } } if (sc.cam.auto === l.id) journeyCamera(sc, l, a); } return miss.join('; '); };
 (window as any).amadal.stage = () => import('../engine/stage').then(m => m.Stage);
 for (const n of ['exportFilm', 'exportStill', 'outSize', 'checkFilm', 'bestFormat'] as const) (window as any).amadal[n] = (...a: any[]) => import('../engine/exporter').then(m => (m[n] as any)(...a));
