@@ -1,17 +1,17 @@
 /* Pictures an area can be filled with: its flag, real imagery and height. They are fetched once, and when something is not there the reason is kept for the editor instead of a made-up replacement. */
+import { asset } from './asset';
 import { satTile, demTile, loadRegions, net } from './pack';
 import { hdTile } from './imagery';
 import { clamp } from './types';
 
 /** What could not be shown, by element, in plain words. */
 export const trouble = { of: new Map<string, string>(), heard: new Set<() => void>(), say(id: string, why: string | null) { if ((this.of.get(id) ?? null) === why) return; if (why) this.of.set(id, why); else this.of.delete(id); this.heard.forEach(f => f()); } };
-const base = () => new URL('./flags/', document.baseURI).href;
 let list: Promise<Record<string, string>> | null = null;
-export const flags = () => list ??= fetch(base() + 'index.json').then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => { list = null; return {}; });
+export const flags = () => list ??= asset('flags/index.json').then(u => fetch(u)).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => { list = null; return {}; });
 const pics = new Map<string, Promise<HTMLImageElement | null>>();
 const picture = (src: string) => { let p = pics.get(src); if (!p) { p = new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { pics.delete(src); ok(null); }; i.src = src; }); pics.set(src, p); } return p; };
 /** The flag of a country, or the picture chosen for this area. Null when there is none. */
-export async function flagOf(place: string, src?: string): Promise<HTMLImageElement | null> { if (src) return picture(src); const f = (await flags())[place]; return f ? picture(base() + f + '.svg') : null; }
+export async function flagOf(place: string, src?: string): Promise<HTMLImageElement | null> { if (src) return picture(src); const f = (await flags())[place]; return f ? picture(await asset(`flags/${f}.svg`)) : null; }
 
 export interface Sheet { c: HTMLCanvasElement; /** 'sharp' when every online picture came, 'built-in' when only the offline map was used. */ from: 'sharp' | 'built-in' }
 /** Real imagery between the edges of a map picture. `x0`, `y0` and `k` are the picture's own measures: world fractions and pixels per world. */

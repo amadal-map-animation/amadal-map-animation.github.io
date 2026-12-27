@@ -1,3 +1,4 @@
+import { asset, assetNow } from '../engine/asset';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { bezier } from '../engine/camera';
 import { segCurve } from '../engine/anim';
@@ -72,3 +73,6 @@ export function useSize<T extends HTMLElement>() {
   return [attach.current, s] as const;
 }
 export const clock = (t: number, fps: number) => { const f = Math.round(t * fps), s = Math.floor(f / fps); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}:${String(f % fps).padStart(2, '0')}`; };
+/** A picture that ships with the app. It keeps its place empty when it is missing. */
+export function Pic({ path, ...o }: { path: string } & React.ImgHTMLAttributes<HTMLImageElement>) { const src = useAsset(path); return <img src={src} alt="" loading="lazy" decoding="async" onError={e => { (e.target as HTMLElement).style.visibility = 'hidden'; }} {...o} />; }
+export function useAsset(path: string) { const [src, set] = useState(assetNow(path)); useEffect(() => { let on = true; if (!assetNow(path)) asset(path).then(u => on && set(u), () => {}); else set(assetNow(path)); return () => { on = false; }; }, [path]); return src; }

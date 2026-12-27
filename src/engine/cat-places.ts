@@ -106,7 +106,7 @@ export const LIGHTS: Light[] = [
   { id: 'c-hand', nm: 'Hand drawn', nt: 'An uneven pen line, thicker where it presses', words: 'sketch pen illustration رسم يدوي', style: 'atlas', fx: ['b-ink', 'f-hatch'], set: { color: '#2b2016', fill: .25, line: 4, glow: 0 }, shot: 'still', text: { color: '#2b2016', style: serif(78) }, then: (_, h) => { h.fx!.filter(f => f.k === 'hatch').forEach(f => { f.at = 2.2; }); } },
   { id: 'c-glass', nm: 'Glass highlight', nt: 'A clear pane with a quiet light moving across', words: 'glass transparent crystal زجاج', style: 'glass', fx: ['o-glass'], set: { fill: .1, line: 2, color: '#ffffff', glow: .1 }, shot: 'turn' },
   { id: 'c-contour', nm: 'Contour reveal', nt: 'Height bands build up from the valleys to the summits', words: 'topographic elevation layers كنتور', style: 'topographic', fx: ['f-bands'], set: { fill: .9, line: 2, color: '#6b3f1d', glow: 0 }, shot: 'tilt', text: { color: '#2b2016' } },
-  { id: 'c-negative', nm: 'Negative space', nt: 'Everything around fades away until only the shape is left', words: 'isolate empty silhouette فراغ', style: 'satellite', fx: ['o-negative'], set: { fill: 0, line: 0, glow: 0 }, shot: 'push', text: { dy: 390, color: '#ffffff' } },
+  { id: 'c-negative', nm: 'Negative space', nt: 'Everything around fades away until only the shape is left', words: 'isolate empty silhouette فراغ', style: 'satellite', fx: ['o-negative'], set: { fill: 0, line: 0, glow: 0 }, shot: 'push', text: { dy: 390, color: '#1b2430' } },
 ];
 export const COUNTRY: Template[] = LIGHTS.map(light);
 export { T, one, two, shape, key, still, wrap, PAPER };

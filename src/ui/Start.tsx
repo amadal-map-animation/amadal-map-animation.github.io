@@ -5,23 +5,24 @@ import { carryTo, heart } from '../engine/mine';
 import type { Place } from '../engine/places';
 import { deletePreset, deleteProject, download, listCopies, listPresets, listProjects, parseProject, savePreset, slug, type Copy, type Preset } from '../engine/storage';
 import { uid, type Project, type Scene } from '../engine/types';
-import { Mark, Wordmark } from './bits';
+import { Mark, Pic, Wordmark, useAsset } from './bits';
 import { PlaceSearch } from './Sidebar';
 import { fromFile } from '../engine/sound';
 import { addScene, aspect, cloneScene, get, openFile, openProject, set, toast, useStore } from './store';
 
 /** Named here so that the films themselves load only when one is opened. */
-const EXAMPLES = [['almohads', 'The Almohads', 'History on paper, 26 s'], ['vietnam', 'Châu Phong, Vietnam', 'Search and reveal, 14 s'], ['gibraltar', 'The Strait of Gibraltar', 'A width and its trade, 10 s'], ['table', 'From a table to a map', 'Made-up numbers, 10 s'], ['states', 'An empire, 1100 to 1250', 'Illustrative borders, 12 s']] as const;
+const EXAMPLES = [['almohads', 'The Almohads', 'History on paper, 26 s'], ['vietnam', 'Châu Phong, Vietnam', 'Search and reveal, 14 s'], ['gibraltar', 'The Strait of Gibraltar', 'A width and its trade, 10 s'], ['table', 'From a table to a map', 'Made-up numbers, 10 s'], ['states', 'An empire, 1100 to 1250', 'Illustrative borders, 13 s']] as const;
 const KEY = 'amadal.templates', FIRST = 'country', load = (): { fav: string[]; recent: string[] } => { try { return { fav: [], recent: [], ...JSON.parse(localStorage.getItem(KEY) ?? '{}') }; } catch { return { fav: [], recent: [] }; } }, still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** One of your own scenes, offered like any other template. It asks for a place and is carried there. */
 const own = (p: Preset): Template & { mine: Preset } => ({ id: 'mine:' + p.id, name: p.name, note: `Yours, built around ${p.data.from.name}`, col: 'free', words: '', ask: [{ label: 'Where this time?', def: p.data.from.name, at: p.data.from }], mine: p, make: ([to]) => { const s = cloneScene(p.data.scene); return to === p.data.from ? s : carryTo(s, p.data.from, to); } });
 /** Keeps the scene as a template of your own. */
 export async function saveTemplate(sc: Scene) { const scene = structuredClone(sc); await savePreset({ id: uid() + uid(), name: sc.name, kind: 'scene', data: { scene, from: heart(sc) } }); toast(`${sc.name} saved as a template. It is under Yours when you add a scene.`); }
+function Film({ path }: { path: string }) { const src = useAsset(path); return src ? <video src={src} autoPlay={!still()} controls={still()} muted loop playsInline onError={e => { (e.target as HTMLElement).style.display = 'none'; }} /> : null; }
 /** One card. Its film loads only when you rest on it, and only one plays at a time. */
 function Card({ t, on, play, setPlay, fav, star, choose, drop }: { t: Template & { mine?: Preset }; on: boolean; play: boolean; setPlay: (id: string) => void; fav: boolean; star: () => void; choose: () => void; drop?: () => void }) {
   const wait = useRef(0), over = () => { clearTimeout(wait.current); wait.current = window.setTimeout(() => setPlay(t.id), 140); }, out = () => { clearTimeout(wait.current); setPlay(''); }; useEffect(() => () => clearTimeout(wait.current), []);
   return <div className={'tcard' + (on ? ' on' : '')} onPointerEnter={e => e.pointerType === 'mouse' && over()} onPointerLeave={e => e.pointerType === 'mouse' && out()}>
-    <button className="tgo" aria-pressed={on} title={t.note} onClick={choose} onFocus={e => e.currentTarget.matches(':focus-visible') && over()} onBlur={out}><span className="pv">{t.mine ? t.mine.data.scene.thumb && <img src={t.mine.data.scene.thumb} alt="" /> : <img src={`./previews/${t.id}.webp`} alt="" loading="lazy" decoding="async" width={320} height={180} />}{play && !t.mine && <video src={`./previews/${t.id}.mp4`} autoPlay={!still()} controls={still()} muted loop playsInline onError={e => { (e.target as HTMLElement).style.display = 'none'; }} />}</span><b>{t.name}</b><small>{t.note}</small></button>
+    <button className="tgo" aria-pressed={on} title={t.note} onClick={choose} onFocus={e => e.currentTarget.matches(':focus-visible') && over()} onBlur={out}><span className="pv">{t.mine ? t.mine.data.scene.thumb && <img src={t.mine.data.scene.thumb} alt="" /> : <Pic path={`previews/${t.id}.webp`} width={320} height={180} />}{play && !t.mine && <Film path={`previews/${t.id}.mp4`} />}</span><b>{t.name}</b><small>{t.note}</small></button>
     {!t.mine && <button className="tplay" aria-label={play ? `Stop the preview of ${t.name}` : `Preview ${t.name}`} onClick={() => setPlay(play ? '' : t.id)}>{play ? <Pause size={13} /> : <Play size={13} />}</button>}
     {drop ? <button className="lstar" aria-label={`Delete ${t.name}`} title="Delete" onClick={drop}><Trash2 size={13} /></button> : <button className={'lstar' + (fav ? ' on' : '')} aria-pressed={fav} aria-label={`Favourite ${t.name}`} onClick={star}><Star size={14} fill={fav ? 'currentColor' : 'none'} /></button>}</div>;
 }

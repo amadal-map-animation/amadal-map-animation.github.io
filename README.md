@@ -24,7 +24,7 @@ npm run build:text # same app for hosts that refuse .bin files, in dist-text/
 - **Timeline** for one scene or the whole film: razor, trim, ripple delete, copy, group, lock, solo, markers, work area, snapping, and a row for every property. A cut piece looks exactly as it did before the cut.
 - **20 camera movements as clips** that overlap on one camera, so a deep zoom, an orbit and a chase make one continuous shot.
 - **95 motion presets** for camera, routes, areas, text, points and transitions. They stack, and your own can be saved, exported and used in other projects.
-- 14 templates, 12 map styles with your own colours, camera lock on a moving element.
+- 102 templates in seven collections with short previews, search in English and Arabic, favourites and templates of your own. 32 map styles, kept apart from the animations, with your own colours. Dates that change a map, areas and lines you draw, tables from a CSV file, footage and text panels. Camera lock on a moving element.
 - **Quick and Advanced** views of one project.
 - **Export** at 720p to 4K, 24 to 60 fps, in 16:9, 9:16, 1:1, 4:5, 21:9 or your own size: MP4, WebM, WebM and PNG with a clear background, or every kind of element as its own layer for Premiere Pro and After Effects.
 - Projects save in the browser and as `.amadal` files. Version 1 and 2 projects open, and a copy is kept before they are first changed.
