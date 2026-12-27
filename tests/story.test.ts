@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import '../src/engine/overlay';
 import { angle } from '../src/engine/camera';
+import { existsSync } from 'node:fs';
 import { CATALOG, COLLECTIONS, FREE, MOVED, byDefault, find, template } from '../src/engine/catalog';
 import { guess, num, read, table, wide } from '../src/engine/csv';
 import * as D from '../src/engine/defaults';
@@ -23,6 +24,7 @@ describe('catalogue', () => {
   it('gives every template its own id, name and note, and starts it with places that exist', () => { for (const k of ['id', 'name', 'note'] as const) expect(new Set(CATALOG.map(t => t[k])).size, k).toBe(CATALOG.length); for (const t of CATALOG) { if (t.many) for (const n of t.many) expect(byDefault(n, t.types ?? ['city']), `${t.id} ${n}`).toBeTruthy(); for (const a of t.ask) expect(a.at ?? byDefault(a.def, a.types), `${t.id} ${a.def}`).toBeTruthy(); } });
   it('keeps the ids of earlier versions', () => { for (const id of ['earth', 'terrain', 'road', 'route', 'street', 'multi', 'country', 'docu', 'history', 'free', ...Object.keys(MOVED)]) expect(template(id), id).toBeTruthy(); });
   it('finds templates by name, by another word and in Arabic', () => { expect(find('border').some(t => t.id === 'h-borders')).toBe(true); expect(find('osint')[0].id).toBe('d-satellite'); expect(find('قافلة')[0].id).toBe('history'); expect(find('zzzz')).toEqual([]); });
+  it('has a preview film and a picture for every template', () => { for (const t of CATALOG) for (const x of ['mp4', 'webp']) expect(existsSync(`public/previews/${t.id}.${x}`), `${t.id}.${x}`).toBe(true); });
   it('gives the twenty highlights twenty different sets of effects', () => { const sets = CATALOG.filter(t => t.col === 'country'); expect(sets.length).toBe(20); });
   it('says so when something in it is not a fact', () => { for (const t of CATALOG.filter(t => ['history', 'geo', 'data'].includes(t.col) && !['h-cities', 'h-discovery'].includes(t.id))) expect(t.honest, t.id).toBeTruthy(); });
 });
