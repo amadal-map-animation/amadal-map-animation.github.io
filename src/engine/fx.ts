@@ -345,7 +345,7 @@ export const PRESETS: Preset[] = [
   P('text', 't-blur', 'Blur reveal', 'Comes into focus', () => [F('blurin')]),
   P('text', 't-pop', 'Elastic pop', 'Springs open', () => [F('spring')]),
   P('text', 't-third', 'Documentary lower third', 'A bar grows, name and second line slide out of it', () => [F('third')], l => { l.style.look = 'plain'; l.style.tracking = Math.min(l.style.tracking, .02); }),
-  P('text', 't-callout', 'Geographic callout', 'A line runs from the place to the text', () => [F('callout')], l => { l.style.look = 'plain'; }),
+  P('text', 't-callout', 'Geographic callout', 'A line runs from the place to the text', () => [F('callout')], l => { l.style.look = 'plain'; l.style.size = Math.min(l.style.size, 84); }),
 
   P('text', 't-lines', 'Line by line', 'Every line rises out of its own edge', () => [F('lines')]),
   P('text', 't-flip', 'Standing letters', 'Letters tilt up from flat to upright', () => [F('flip')]),
