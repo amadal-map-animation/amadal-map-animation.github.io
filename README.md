@@ -1,6 +1,6 @@
 # Amadal Maps Animation
 
-Make every journey cinematic. A free map animation studio that runs in the browser and renders on your own computer. No account, no API key, no subscription.
+Every map tells a story. A free map animation studio that runs in the browser and renders on your own computer. No account, no API key, no subscription.
 
 ## Run it
 

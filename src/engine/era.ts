@@ -15,7 +15,9 @@ export function setEra(s: Scene, t: number) { era.year = yearAt(s, t); era.list 
 /** How much of something that belongs to certain dates is there right now, and whether a mask uncovers it. */
 export function eraMix(when: string[] | undefined): { a: number; mask?: { u: number; how: 'wipe' | 'ink'; out: boolean } } {
   if (!when?.length || era.now < 0) return { a: 1 }; const e = era.list[era.now], p = era.list[era.now - 1], on = when.includes(e.id), was = !!p && when.includes(p.id); if (on && (was || !p || era.u >= 1)) return { a: 1 }; if (!on && (!was || era.u >= 1)) return { a: 0 };
-  if (e.blend === 'cross') return { a: on ? era.u : 1 - era.u }; return { a: on ? 1 : era.u > .999 ? 0 : 1, mask: { u: on ? era.u : 1 - era.u, how: e.blend as 'wipe' | 'ink', out: !on } };
+  if (e.blend === 'cross') return { a: on ? era.u : 1 - era.u };
+  if (e.blend === 'ink' && !on) return { a: 1 - clamp((era.u - .85) / .15, 0, 1) };   // ink runs over the land before it, which leaves only once it is covered
+  return { a: on ? 1 : era.u > .999 ? 0 : 1, mask: { u: on ? era.u : 1 - era.u, how: e.blend as 'wipe' | 'ink', out: !on } };
 }
 /** The reveal a date change puts on an area, on top of its own animations. */
 export function eraFx(l: Layer): { f: Fx; u: number } | null { const m = eraMix(l.when).mask; return m ? { f: { id: 'era-' + l.id + (m.out ? 'o' : ''), k: m.how === 'ink' ? 'ink' : 'wipe', name: 'Date', side: 'in', at: 0, dur: 1, power: 1, dir: m.out ? 180 : 0, v: (l as any).from ? { lng: (l as any).from[0], lat: (l as any).from[1] } : undefined }, u: m.u } : null; }

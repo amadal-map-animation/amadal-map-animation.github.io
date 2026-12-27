@@ -7,7 +7,7 @@ import { clamp, lifeDur, lifeStart } from './types';
 import { DEG, RE, attach, flatProjector, heading, projector, radiusPx, type Projector } from './camera';
 import { ahead, arcHeight, arrival, locate, lod, along, progressAt, routeAt, routePath, type Part } from './routes';
 import { active, area, fxV, hasFx, phaseOf, pose, roundOf, springy, warp, type Pose } from './fx';
-import { NOLINE, camel, dhow, kasbah, seal, wayOver, wayUnder, type Way } from './way';
+import { NOLINE, camel, dhow, kasbah, minaret, seal, wayOver, wayUnder, type Way } from './way';
 import { TYPE, counted, typed, type Setter } from './type';
 import { resolve } from './props';
 import { era, eraMix } from './era';
@@ -63,18 +63,18 @@ export function draw(c: DrawCtx, layers: Layer[]) {
     const [bw, bh] = l.ax || l.ay || z?.masks.length ? extent(g, l) : [0, 0]; if (bw && (l.ax || l.ay)) g.translate(-(l.ax ?? 0) * bw / 2, -(l.ay ?? 0) * bh / 2);
     if (z?.masks.length) for (const k of z.masks) cover(g, k, bw, bh, l);
     if (l.type === 'marker') {
-      const lock = z?.extra.find(e => e.f.k === 'lock'), call = z?.extra.find(e => e.f.k === 'callout'), pen = z?.extra.find(e => e.f.k === 'sketch' || e.f.k === 'press'); if (l.shape === 'kasbah') kasbah(g, l.size / 62, pen?.u ?? p.i, '#3a2413', l.color); else if (l.shape === 'rose') rose(g, l.size * .5, pen?.u ?? p.i, 0, '#3a2413', l.color, '#f3e6c6'); else if (l.shape === 'seal') seal(g, l.size * .5, 1, pen?.x ?? p.i, l.color); else if (l.shape === 'ink') inkDot(g, l.size, pen?.u ?? p.i, l.color); else marker(g, l.shape, l.size, l.color, p, l.dur - p.local); if (lock) brackets(g, l.size, lock.f, lock.u, l.color);
+      const lock = z?.extra.find(e => e.f.k === 'lock'), call = z?.extra.find(e => e.f.k === 'callout'), pen = z?.extra.find(e => e.f.k === 'sketch' || e.f.k === 'press'); if (l.shape === 'kasbah') kasbah(g, l.size / 62, pen?.u ?? p.i, '#3a2413', l.color); else if (l.shape === 'minaret') minaret(g, l.size / 62, pen?.u ?? p.i, '#3a2413', l.color); else if (l.shape === 'rose') rose(g, l.size * .5, pen?.u ?? p.i, 0, '#3a2413', l.color, '#f3e6c6'); else if (l.shape === 'seal') seal(g, l.size * .5, 1, pen?.x ?? p.i, l.color); else if (l.shape === 'ink') inkDot(g, l.size, pen?.u ?? p.i, l.color); else marker(g, l.shape, l.size, l.color, p, l.dur - p.local); if (lock) brackets(g, l.size, lock.f, lock.u, l.color);
       if (l.text) {
         const k = z ? (l.inAnim === 'none' ? 1 : p.i) : clamp((p.local - Math.min(.35, l.inDur * .5)) / Math.max(.25, l.inDur), 0, 1);
         if (call) callout(g, call.f, call.u, l.text, '', l.style, c.lightMap ? (c.look?.ink ?? '#33230f') : '#ffffff', c.lightMap); else {
           g.globalAlpha = p.o * (l.opacity ?? 1) * q.vis * (z?.a ?? 1) * (l.inAnim === 'none' ? 1 : 1 - (1 - k) ** 3);
-          const gap = l.shape === 'kasbah' || l.shape === 'rose' || l.shape === 'seal' ? l.size * .62 : l.shape === 'pin' ? l.size * .55 + 8 : l.size * .5 + 10;
+          const gap = l.shape === 'kasbah' || l.shape === 'minaret' || l.shape === 'rose' || l.shape === 'seal' ? l.size * .62 : l.shape === 'pin' ? l.size * .55 + 8 : l.size * .5 + 10;
           text(g, l.text, '', l.style, l.inAnim === 'none' ? 1 : k, 'rise', c.lightMap, gap + (l.inAnim === 'none' ? 0 : ((1 - k) ** 2) * -10), l.shape === 'pin' ? -l.size * 1.05 : 0, 'left', c.lightMap && l.style.look === 'plain' ? (c.look?.ink ?? '#33230f') : '#ffffff', z); }
       }
     } else if (l.type === 'label') {
       const third = z?.extra.find(e => e.f.k === 'third'), call = z?.extra.find(e => e.f.k === 'callout'), way = z?.extra.find(e => TYPE.has(e.f.k) && e.f.k !== 'count' && e.f.k !== 'gleam') ?? z?.extra.find(e => TYPE.has(e.f.k)), num = way && way.f.k !== 'count' ? z?.extra.find(e => e.f.k === 'count') : undefined, lie = z?.extra.find(e => e.f.k === 'surface'); g.scale(p.s, p.s); if (lie) lay(c, P, g, l, lie.f, S * m); if (num) l.text = counted(l.text, num.f, num.u);
       if (third) lower(g, l.text, l.sub, l.style, third.f, third.u, l.color, c.lightMap); else if (call) callout(g, call.f, call.u, l.text, l.sub, l.style, l.color, c.lightMap);
-      else if (way) typed(g, { str: l.text, sub: l.sub, st: l.style, color: l.color, accent: way.f.color ?? '#F5C542' }, setter(l.style, l.color, c.lightMap), way.f, way.u, way.x ?? 1, way.f.side === 'loop' ? way.n : null, c.t);
+      else if (way) typed(g, { str: l.text, sub: l.sub, st: l.style, color: l.color, accent: way.f.color ?? (way.f.k === 'write' ? l.color : '#F5C542') }, setter(l.style, l.color, c.lightMap), way.f, way.u, way.x ?? 1, way.f.side === 'loop' ? way.n : null, c.t);
       else text(g, l.text, l.sub, l.style, p.i, l.inAnim, c.lightMap, 0, l.inAnim === 'rise' ? (1 - p.i) ** 3 * 26 : 0, 'center', l.color, z);
     } else if (l.type === 'shape') flat(g, l, l.inAnim === 'draw' ? p.i : 1); else {
       picture(c, g, l, p, q, w / S, m, S);
