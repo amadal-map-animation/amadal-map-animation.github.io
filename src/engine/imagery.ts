@@ -49,11 +49,10 @@ export function registerImagery() {
     for (const s of near) for (const r of s.rings) { let lx = 1e9, ly = 1e9, on = false; for (let i = 0; i < r.length; i++) { const u = X(r[i][0]), v = Y(r[i][1]), out = u < -300 || v < -300 || u > N + 300 || v > N + 300; if (i && Math.abs(u - lx) + Math.abs(v - ly) < 2 && i < r.length - 1) continue; if (out && Math.hypot(u - lx, v - ly) < 200) { on = false; lx = u; ly = v; continue; } if (on) path.lineTo(u, v); else { if (lx < 1e8) { path.moveTo(lx, ly); path.lineTo(u, v); } else path.moveTo(u, v); on = true; } lx = u; ly = v; } }
     g.lineJoin = g.lineCap = 'round'; for (let i = rings.length - 1; i >= 0; i--) { const w = rings[i] * 2 * (N / 512); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = 1; g.lineWidth = w; g.stroke(path); g.globalCompositeOperation = 'source-over'; g.globalAlpha = .7 - i * .085; g.strokeStyle = '#4a3220'; g.lineWidth = w; g.stroke(path); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = 1; g.lineWidth = w - 3.2; g.stroke(path); } return { data: await createImageBitmap(c) };
   });
-  addProtocol('hd', async (p, ac) => {
-    const [z, x, y] = p.url.replace(/^.*:\/\//, '').split('/').map(Number), mask = landMask(z, x, y);
-    const c = new OffscreenCanvas(S, S), g = c.getContext('2d', soft2d)!; if (!mask) return { data: await createImageBitmap(c) };
-    const r = await again(`${EOX}/${z}/${y}/${x}.jpg`, ac.signal);
-    const im = await createImageBitmap(await r.blob()); g.drawImage(im, 0, 0, S, S); im.close(); sand(g); g.globalCompositeOperation = 'destination-in'; g.drawImage(mask, 0, 0);
-    return { data: await createImageBitmap(c) };
-  });
+  addProtocol('hd', async (p, ac) => { const [z, x, y] = p.url.replace(/^.*:\/\//, '').split('/').map(Number); return { data: await hdTile(z, x, y, ac.signal) }; });
+}
+/** One sharp online picture with the open sea taken out. */
+export async function hdTile(z: number, x: number, y: number, signal: AbortSignal = AbortSignal.timeout(20000)): Promise<ImageBitmap> {
+  const mask = landMask(z, x, y), c = new OffscreenCanvas(S, S), g = c.getContext('2d', soft2d)!; if (!mask) return createImageBitmap(c); const r = await again(`${EOX}/${z}/${y}/${x}.jpg`, signal);
+  const im = await createImageBitmap(await r.blob()); g.drawImage(im, 0, 0, S, S); im.close(); sand(g); g.globalCompositeOperation = 'destination-in'; g.drawImage(mask, 0, 0); return createImageBitmap(c);
 }

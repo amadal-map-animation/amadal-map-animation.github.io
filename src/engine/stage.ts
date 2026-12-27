@@ -150,7 +150,7 @@ export class Stage {
   private patches = new Map<string, { p: Patch | null; stale: boolean; on: boolean }>(); private shapes = new Map<string, Feature>();
   private patch(l: HighlightLayer): Patch | null {
     const have = this.patches.get(l.id); if (have) return have.p; const f = this.shapes.get(l.id); if (!f || !/Polygon/.test(f.geometry.type)) return null; const e = { p: null as Patch | null, stale: false, on: false }; this.patches.set(l.id, e);
-    const make = (r: Feature[]) => { if (this.patches.get(l.id) !== e || !this.map.getLayer(`h-${l.id}-solid`)) return; const p = e.p = new Patch(f, r), id = `h-${l.id}-paint`; this.map.addSource(`h-${l.id}-p`, { type: 'canvas', canvas: p.canvas, animate: false, coordinates: p.corners } as any); this.map.addLayer({ id, type: 'raster', source: `h-${l.id}-p`, layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 0 } }, `h-${l.id}-solid`); };
+    const make = (r: Feature[]) => { if (this.patches.get(l.id) !== e || !this.map.getLayer(`h-${l.id}-solid`)) return; const p = e.p = new Patch(f, r); p.wait = q => { this.waiting++; void q.catch(() => {}).finally(() => { this.waiting--; this.refresh(); }); }; const id = `h-${l.id}-paint`; this.map.addSource(`h-${l.id}-p`, { type: 'canvas', canvas: p.canvas, animate: false, coordinates: p.corners } as any); this.map.addLayer({ id, type: 'raster', source: `h-${l.id}-p`, layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 0 } }, `h-${l.id}-solid`); };
     if (l.fx?.some(x => x.k === 'parts')) { this.waiting++; regionsOf(l.place).catch(() => []).then(r => { make(r); this.waiting--; this.refresh(); }); } else make([]); return e.p;
   }
   private waiting = 0;
@@ -164,7 +164,7 @@ export class Stage {
     src('a', ps.length ? { type: 'MultiPolygon', coordinates: ps } : { type: 'MultiPolygon', coordinates: [] }); src('l', { type: 'MultiLineString', coordinates: ls }, { lineMetrics: true });
     // the wide soft lines follow a simpler outline: on bends shorter than the line is wide, a blurred line grows thorns
     src('g', { type: 'MultiLineString', coordinates: ls }, { lineMetrics: true, tolerance: 3 });
-    src('m', { type: 'Polygon', coordinates: ps.length ? [[[-180, -85.05], [180, -85.05], [180, 85.05], [-180, 85.05], [-180, -85.05]], ...ps.map(p => p[0])] : [] });
+    src('m', { type: 'Polygon', coordinates: ps.length ? [[[-180, -85.05], [180, -85.05], [180, 85.05], [-180, 85.05], [-180, -85.05]], ...ps.map(p => p[0])] : [] }); const holes = ps.flatMap(p => p.slice(1)); if (holes.length) (m.getSource(`h-${id}-m`) as ml.GeoJSONSource).setData({ type: 'Feature', properties: {}, geometry: { type: 'MultiPolygon', coordinates: [[[[-180, -85.05], [180, -85.05], [180, 85.05], [-180, 85.05], [-180, -85.05]], ...ps.map(p => p[0])], ...holes.map(h => [h])] as any } });
     const line = { layout: { 'line-join': 'round', 'line-cap': 'round' } as const }, hid = { visibility: 'none' } as const;
     m.addLayer({ id: `h-${id}-dim`, type: 'fill', source: `h-${id}-m`, layout: hid, paint: { 'fill-color': '#050b14', 'fill-opacity': 0, 'fill-antialias': false } }, 'g:clouds');
     m.addLayer({ id: `h-${id}-shadow`, type: 'line', source: `h-${id}-g`, layout: { ...line.layout, ...hid }, paint: { 'line-color': '#02060c', 'line-translate': [7, 11], 'line-blur': 12, 'line-width': 16 } }, 'g:clouds');
@@ -182,7 +182,7 @@ export class Stage {
     const ramp = (c: string) => e >= .999 ? ['interpolate', ['linear'], ['line-progress'], 0, c, 1, c] : e <= .0005 ? ['interpolate', ['linear'], ['line-progress'], 0, 'rgba(0,0,0,0)', 1, 'rgba(0,0,0,0)'] : ['step', ['line-progress'], c, e, 'rgba(0,0,0,0)'];
     set('line', 'line-gradient', ramp(edge)); set('line', 'line-width', wide); set('line', 'line-opacity', la); set('line', 'line-dasharray', l.dash === 'dashed' ? [2.2, 2.2] : undefined);
     const gw = Math.max(l.glow > 0 ? wide * 5 + 10 : 0, x?.glowW ?? 0, wide * 5 + 10); set('glow', 'line-gradient', ramp(x?.glowC ?? edge)); set('glow', 'line-width', gw); set('glow', 'line-blur', gw * .8); set('glow', 'line-opacity', Math.min(1, la * shine * .7)); set('shadow', 'line-opacity', la * (l.shadow ?? 0) * .8);
-    if (patch) { const c = this.cur!.cam; patch.draw(l, x!, ff, x!.hide ? 0 : la, use.border, c.zoom + Math.log2(Math.cos(c.lat * DEG))); const rec = this.patches.get(l.id)!; if (patch.dirty) { patch.dirty = false; rec.stale = true; this.stirred = true; } if (rec.stale) { const src = m.getSource(`h-${l.id}-p`) as any; if (src) src._playing = true; } }
+    if (patch) { const c = this.cur!.cam; patch.draw(l, x!, ff, x!.hide ? 0 : la, use.border, c.zoom + Math.log2(Math.cos(c.lat * DEG))); const rec = this.patches.get(l.id)!; if (patch.dirty) { patch.dirty = false; rec.stale = true; this.stirred = true; /* over 3D ground the map keeps finished tiles, and only a new revision makes it lay the changed picture on them */ const st = (m.style as any).tileManagers?.[`h-${l.id}-p`]?.getState?.(); if (st) st.revision++; } if (rec.stale) { const src = m.getSource(`h-${l.id}-p`) as any; if (src) src._playing = true; } }
   }
   elev = (lng: number, lat: number) => { if (this.exag <= 0 || !this.cur || this.cur.cam.zoom < 4) return 0; return Math.max(0, this.map.queryTerrainElevation([lng, lat]) ?? 0); };
   private paint() {

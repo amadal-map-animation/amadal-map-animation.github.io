@@ -75,6 +75,9 @@ async function png(d: ImageData) {
   const c = new OffscreenCanvas(d.width, d.height); c.getContext('2d')!.putImageData(d, 0, 0);
   return (await c.convertToBlob({ type: 'image/png' })).arrayBuffer();
 }
+/** One picture of the built-in imagery, for painting it inside an area. */
+export async function satTile(set: string, z: number, x: number, y: number): Promise<ImageBitmap | null> { const b = await packed(set, z, x, y); return b ? createImageBitmap(new Blob([b as BlobPart])) : null; }
+export const demTile = (z: number, x: number, y: number) => dem(z, x, y);
 /** Contour lines drawn from elevation, as transparent tiles. */
 async function contour(z: number, x: number, y: number) {
   const d = await dem(z, x, y), S = 512, out = new ImageData(S, S); if (!d) return png(out);
