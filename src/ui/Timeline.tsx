@@ -1,7 +1,7 @@
 import { saveTemplate } from './Start';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
-import { ChevronDown, ChevronFirst, ChevronLast, Clapperboard, Copy, Eye, EyeOff, Film, Flag, Folder, Headphones, Lock, LockOpen, Magnet, Maximize2, Minimize2, MousePointer2, Pause, Play, Plus, Repeat, Scissors, Spline, StepBack, StepForward, Trash2, Undo, UnfoldHorizontal, Video, ZoomIn, ZoomOut } from 'lucide-react';
+import { ChevronDown, ChevronFirst, ChevronLast, Clapperboard, Copy, Eye, EyeOff, Film, Flag, Folder, Headphones, Lock, LockOpen, Magnet, Maximize2, Minimize2, MousePointer2, Pause, Play, Plus, Repeat, Scissors, Spline, StepBack, StepForward, Trash2, Undo, UnfoldHorizontal, Video, ZoomIn, ZoomOut, BookmarkPlus } from 'lucide-react';
 import { keyTimes, sampleScene } from '../engine/camera';
 import { fxKind, fxSpan, PRESETS } from '../engine/fx';
 import { KINDS } from '../engine/motion';
@@ -178,7 +178,7 @@ function Strip() {
     {i > 0 && <button className={'trans ' + s.trans.kind} title={`${T.name}${s.trans.kind === 'cut' ? '' : `, ${s.trans.dur.toFixed(1)} s`}. Click to change.`} aria-label={`Transition: ${T.name}`} onClick={() => { goScene(s.id); set({ sel: { kind: 'scene' } }); }}><Trans k={s.trans.kind} /></button>}
     <div className={'card' + (s.id === id ? ' on' : '') + (over === i ? ' over' : '')} draggable onDragStart={e => { from.current = s.id; e.dataTransfer.effectAllowed = 'move'; }} onDragOver={e => { if (from.current) { e.preventDefault(); setOver(i); } }} onDragLeave={() => setOver(-1)} onDragEnd={() => { from.current = ''; setOver(-1); }} onDrop={e => { e.preventDefault(); if (from.current && from.current !== s.id) moveScene(from.current, i); from.current = ''; setOver(-1); }}>
       <button className="cbody" aria-current={s.id === id} onClick={() => { if (s.id !== id) goScene(s.id); set({ sel: { kind: 'scene' }, picked: [], keys: [] }); }}>{s.thumb ? <img src={s.thumb} alt="" draggable={false} /> : <span className="noimg" />}<span><b>{s.name}</b><small>{s.dur.toFixed(1)} s</small></span></button>
-      {s.id === id && sel === 'scene' && <span className="cacts"><button className="ico" aria-label="Duplicate scene" title="Duplicate" onClick={() => dupScene(s.id)}><Copy size={12} /></button><button className="ico" aria-label="Delete scene" title="Delete" onClick={() => delScene(s.id)}><Trash2 size={12} /></button></span>}
+      {s.id === id && sel === 'scene' && <span className="cacts"><button className="ico" aria-label="Duplicate scene" title="Duplicate" onClick={() => dupScene(s.id)}><Copy size={12} /></button><button className="ico" aria-label="Save as a template" title="Save as a template" onClick={() => { void saveTemplate(s); }}><BookmarkPlus size={12} /></button><button className="ico" aria-label="Delete scene" title="Delete" onClick={() => delScene(s.id)}><Trash2 size={12} /></button></span>}
     </div></div>; })}
     <button className="addsc" onClick={() => set({ screen: 'start' })}><Plus size={15} /> Scene</button></div>
     <small className="total">{p.scenes.length} {p.scenes.length === 1 ? 'scene' : 'scenes'}, {filmDur(p).toFixed(1)} s</small></div>;
