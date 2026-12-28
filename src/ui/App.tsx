@@ -6,6 +6,7 @@ import * as D from '../engine/defaults';
 import type { Project } from '../engine/types';
 import { Mark, Num, Wordmark, drag } from './bits';
 
+import { Guard } from './Guard';
 import { Inspector } from './Inspector';
 import { Sidebar } from './Sidebar';
 import { Start } from './Start';
@@ -108,7 +109,8 @@ function Help() {
 }
 export function App() {
   usePlayback(); useShortcuts(); const pn = useStore(s => s.panels), quick = useStore(s => s.quick), screen = useStore(s => s.screen), dialog = useStore(s => s.dialog), msg = useStore(s => s.toast), drawer = useStore(s => s.drawer);
-  return <><div className={'studio' + (drawer ? ' drawer-' + drawer : '') + (pn.left ? '' : ' noleft') + (pn.right ? '' : ' noright')} style={{ '--lw': pn.left ? pn.w + 'px' : '0px', '--rw': pn.right ? pn.r + 'px' : '0px', '--th': quick ? '122px' : pn.big ? 'min(62vh,900px)' : pn.h + 'px' } as any} inert={screen === 'start'}><TopBar /><Sidebar /><Viewport /><Inspector /><Timeline /><Grips />{drawer && <button className="scrim" aria-label="Close panel" onClick={() => set({ drawer: null })} />}</div>
+  const tab = useStore(s => s.tab), sel = useStore(s => s.sel), sceneId = useStore(s => s.sceneId);
+  return <><div className={'studio' + (drawer ? ' drawer-' + drawer : '') + (pn.left ? '' : ' noleft') + (pn.right ? '' : ' noright')} style={{ '--lw': pn.left ? pn.w + 'px' : '0px', '--rw': pn.right ? pn.r + 'px' : '0px', '--th': quick ? '122px' : pn.big ? 'min(62vh,900px)' : pn.h + 'px' } as any} inert={screen === 'start'}><TopBar /><Guard name="Library" watch={tab}><Sidebar /></Guard><Viewport /><Guard name="Properties" watch={sel}><Inspector /></Guard><Guard name="Timeline" watch={sceneId}><Timeline /></Guard><Grips />{drawer && <button className="scrim" aria-label="Close panel" onClick={() => set({ drawer: null })} />}</div>
     {screen === 'start' && <Start />}{dialog === 'export' && <Suspense fallback={null}><ExportDialog /></Suspense>}{dialog === 'help' && <Help />}{dialog === 'open' && <Open />}{dialog === 'saveas' && <SaveAs />}{dialog === 'conflict' && <Conflict />}<div className={'toast' + (msg ? ' on' : '')} role="status">{msg}</div></>;
 }
 // a small door for automated checks

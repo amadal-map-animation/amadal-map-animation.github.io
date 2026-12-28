@@ -999,7 +999,7 @@ A bar of dates or days runs along with the journey|شريط تواريخ أو أ
 The same trip twice, by road and by air, racing on one map|الرحلة نفسها مرتين، برا وجوا، تتسابق على خريطة|Le même trajet deux fois, par route et par air
 A pen follows the way on paper, no vehicle|قلم يتبع الطريق على الورق دون مركبة|Une plume suit le chemin sur le papier, sans véhicule
 At every stop a card with your own photo rises|عند كل محطة ترتفع بطاقة بصورتك|À chaque étape, une fiche avec votre photo
-A counter adds up the kilometres on the way|عداد يجمع الكيلومترات في الطريق|Un compteur additionne les kilomètres
+The map draws back as the way grows, and one large number counts every kilometre|تبتعد الخريطة كلما طال الطريق، ورقم كبير يعد كل كيلومتر|La carte recule quand le trajet s’allonge, et un grand nombre compte chaque kilomètre
 The way ahead waits in grey while the travelled part fills|الطريق المتبقي رمادي والمقطوع يمتلئ|Le reste attend en gris, la partie faite se remplit
 A car, a plane and a ship in one journey|سيارة وطائرة وسفينة في رحلة واحدة|Voiture, avion et bateau dans un même voyage
 Deep zoom|تقريب عميق|Zoom profond
@@ -1268,3 +1268,121 @@ Uncertainty|هامش الخطأ|Marge d’incertitude
 This outline is|هذه الحدود|Ce contour est
 Write the source, or choose another class.|اكتب المصدر، أو اختر صنفا آخر.|Indiquez la source, ou choisissez une autre classe.
 On screen this date reads as:|يظهر هذا التاريخ على الشاشة هكذا:|À l’écran, cette date indique :
+Border drawn from a place|حدود تُرسم انطلاقا من مكان|Frontière tracée depuis un lieu
+Border in two directions|حدود في اتجاهين|Frontière dans deux sens
+Border from many points|حدود من نقاط كثيرة|Frontière depuis plusieurs points
+Border pieces gather|قطع الحدود تتجمع|Les morceaux de frontière se rassemblent
+Two opposite lines|خطان متعاكسان|Deux lignes opposées
+Hatched border|حدود مهشرة|Frontière hachurée
+Circle becomes border|دائرة تصير حدودا|Le cercle devient frontière
+Scanned border|حدود ممسوحة|Frontière balayée
+Electric border|حدود كهربائية|Frontière électrique
+Light around the border|ضوء حول الحدود|Lumière autour de la frontière
+Contours spread out|خطوط تنتشر|Les contours s’étendent
+Spreads from a place|ينتشر من مكان|S’étend depuis un lieu
+Ink soaks in|الحبر يتشرب|L’encre s’imprègne
+From the border inwards|من الحدود إلى الداخل|De la frontière vers l’intérieur
+Climbs the mountains|يصعد الجبال|Gravit les montagnes
+Halftone dots|نقاط الطباعة|Points de trame
+Painted|مرسوم بالفرشاة|Peint
+Strips from both ends|شرائط من الطرفين|Bandes depuis les deux bouts
+Grid tiles in order|مربعات بالترتيب|Carreaux dans l’ordre
+Rest loses colour|الباقي يفقد لونه|Le reste perd ses couleurs
+Rest in one colour|الباقي بلون واحد|Le reste en une couleur
+Rest out of focus|الباقي ضبابي|Le reste devient flou
+Rest breaks into squares|الباقي يتفتت مربعات|Le reste se brise en carrés
+Cut out of paper|مقصوص من الورق|Découpé dans le papier
+Fill rises|اللون يرتفع|La couleur monte
+From the centre|من المركز|Depuis le centre
+Radar sweep|مسح راداري|Balayage radar
+3D block|مجسم|Bloc 3D
+Spring up|يقفز إلى الأعلى|Jaillit
+and close the gap (Shift Delete)|مع إغلاق الفراغ (Shift Delete)|et fermer le trou (Maj Suppr)
+Line to the place|خط إلى المكان|Ligne vers le lieu
+Letters stand up|الحروف تقف|Les lettres se dressent
+Written outline|كتابة بالخط الخارجي|Contour écrit
+Along a curve|على منحنى|Le long d’une courbe
+Engraved|محفور|Gravé
+Turning number wheels|عجلات أرقام تدور|Roues de chiffres
+Crosshair and coordinates|علامة تصويب وإحداثيات|Viseur et coordonnées
+Between two rules|بين خطين|Entre deux filets
+Unfolds from one side|ينفتح من جانب|Se déplie d’un côté
+Lies on the ground|ممدد على الأرض|Posé au sol
+Rise|ارتفاع|Montée
+Wipe in|مسح دخول|Volet d’entrée
+Scale in|تكبير دخول|Zoom d’entrée
+Drawn markers|علامات مرسومة|Repères dessinés
+Drawn with a pen|مرسوم بالقلم|Dessiné au stylo
+Pressed in wax|مختوم بالشمع|Pressé dans la cire
+Pop in|ظهور مفاجئ|Apparition vive
+Speed ramp|تسارع متدرج|Rampe de vitesse
+Moving dashes|شرطات متحركة|Tirets mobiles
+Spring departure|انطلاق نابض|Départ élastique
+Comet|مذنب|Comète
+Drawing point|نقطة ترسم|Point traceur
+Radar at departure|رادار عند الانطلاق|Radar au départ
+Radar at arrival|رادار عند الوصول|Radar à l’arrivée
+Shadow on the ground|ظل على الأرض|Ombre au sol
+Height lines|خطوط الارتفاع|Lignes de hauteur
+Loop in the air|حلقة في الهواء|Boucle dans les airs
+All at once from one place|كلها دفعة واحدة من مكان|Tout à la fois depuis un lieu
+Runway lights|أضواء المدرج|Feux de piste
+Road is built|الطريق تُبنى|La route se construit
+Railway is laid|السكة تُمد|Le rail se pose
+Stitches|غرز|Points de couture
+Straight line becomes the road|الخط المستقيم يصير طريقا|La ligne droite devient la route
+Draw on|رسم|Tracé
+Fits the map|يناسب الخريطة|Assorti à la carte
+Archivo wide|Archivo عريض|Archivo large
+Arabic Kufi|كوفي عربي|Koufi arabe
+Grow to the full picture from here|كبر حتى تملأ الصورة الإطار من هنا|Agrandir au plein cadre à partir d’ici
+For old maps and drawings that belong to a place|للخرائط والرسوم القديمة المرتبطة بمكان|Pour les cartes et dessins anciens liés à un lieu
+Lay it on the map|ضعها على الخريطة|La poser sur la carte
+Drag to move this end|اسحب لتحريك هذا الطرف|Glissez pour déplacer cette extrémité
+Text on connection {}|النص على الرابط {}|Texte sur la liaison {}
+Connection {}|الرابط {}|Liaison {}
+Colour of connection {}|لون الرابط {}|Couleur de la liaison {}
+The shortest way over the ground|أقصر مسار على سطح الأرض|Le plus court chemin au sol
+Colour {}|اللون {}|Couleur {}
+{} Double-click to rename, drag to reorder.|{} انقر مرتين لإعادة التسمية، واسحب لإعادة الترتيب.|{} Double-cliquez pour renommer, glissez pour réordonner.
+Library edge. Double-click to fold.|حافة المكتبة. انقر مرتين للطي.|Bord de la bibliothèque. Double-cliquez pour replier.
+Properties edge. Double-click to fold.|حافة الخصائص. انقر مرتين للطي.|Bord des propriétés. Double-cliquez pour replier.
+Smooth camera morph, {} s. Click to change.|انتقال كاميرا سلس، {} ث. انقر للتغيير.|Transition de caméra fluide, {} s. Cliquez pour changer.
+Soft white land, pale water, thin grey borders|أرض بيضاء ناعمة وماء باهت وحدود رمادية رفيعة|Terre blanche, eau pâle, frontières grises fines
+Real imagery, dark and low in colour|صور حقيقية داكنة قليلة الألوان|Imagerie réelle, sombre et peu colorée
+Real imagery with shaded relief|صور حقيقية مع تضاريس مظللة|Imagerie réelle avec relief ombré
+Quiet paper map with soft hills|خريطة ورقية هادئة بتلال ناعمة|Carte papier calme aux collines douces
+Natural colours, strong relief|ألوان طبيعية وتضاريس بارزة|Couleurs naturelles, relief marqué
+City lights in the dark|أضواء المدن في الظلام|Lumières des villes dans la nuit
+Peach land, mint sea, white borders|أرض خوخية وبحر نعناعي وحدود بيضاء|Terre pêche, mer menthe, frontières blanches
+Deep blue with thin lit borders|أزرق عميق بحدود مضيئة رفيعة|Bleu profond, fines frontières lumineuses
+Flat parchment, ink coast and drawn mountains|رق مسطح وساحل بالحبر وجبال مرسومة|Parchemin plat, côte à l’encre, montagnes dessinées
+Gold land, green sea, big drawn mountains|أرض ذهبية وبحر أخضر وجبال كبيرة مرسومة|Terre dorée, mer verte, grandes montagnes dessinées
+Black pen on white paper|قلم أسود على ورق أبيض|Stylo noir sur papier blanc
+Faded relief with compass lines|تضاريس باهتة مع خطوط البوصلة|Relief passé et lignes de compas
+Blue sea, red and gold frame with tulips|بحر أزرق وإطار أحمر وذهبي بالتوليب|Mer bleue, cadre rouge et or à tulipes
+Compass lines over a pale sea|خطوط البوصلة فوق بحر باهت|Lignes de compas sur mer pâle
+Pools of colour on rough paper|بقع لون على ورق خشن|Taches de couleur sur papier rugueux
+Tinted countries on old school paper|بلدان ملونة على ورق مدرسي قديم|Pays teintés sur vieux papier d’école
+White land on a black sea, nothing else|أرض بيضاء على بحر أسود فقط|Terre blanche sur mer noire, rien d’autre
+Grey print with halftone dots|طباعة رمادية بنقاط|Impression grise tramée
+Drained imagery under a survey grid|صور باهتة تحت شبكة مساحية|Imagerie délavée sous une grille
+Muted green heights, contours and a grid|ارتفاعات خضراء هادئة وخطوط تساوي وشبكة|Hauteurs vertes, courbes et grille
+White lines on drafting blue|خطوط بيضاء على أزرق المخططات|Lignes blanches sur bleu de plan
+Real imagery without colour|صور حقيقية بلا ألوان|Imagerie réelle sans couleur
+Every country in its own colour|كل بلد بلونه|Chaque pays dans sa couleur
+Height colours and contours|ألوان الارتفاع وخطوط التساوي|Couleurs d’altitude et courbes
+Imagery, borders and names|صور وحدود وأسماء|Imagerie, frontières et noms
+Roads and names, needs internet|طرق وأسماء، يحتاج إلى الإنترنت|Routes et noms, internet requis
+Navy land with city lights|أرض كحلية مع أضواء المدن|Terre marine et lumières des villes
+Warm vellum, red and blue ink, leaf border|رق دافئ وحبر أحمر وأزرق وإطار أوراق|Vélin chaud, encres rouge et bleue, bordure de feuilles
+Cream map inside a frame of star tiles|خريطة كريمية داخل إطار من زليج النجوم|Carte crème dans un cadre de zellige étoilé
+Natural colours, lying flat|ألوان طبيعية على سطح مستو|Couleurs naturelles, à plat
+Faded paper and ink|ورق وحبر باهتان|Papier et encre passés
+Pick each colour yourself|اختر كل لون بنفسك|Choisissez chaque couleur
+Strength|القوة|Force
+This panel stopped|توقفت هذه اللوحة|Ce panneau s’est arrêté
+Your project is safe. Undo, select something else, or open the panel again.|مشروعك محفوظ. تراجع، أو اختر شيئا آخر، أو افتح اللوحة من جديد.|Votre projet est intact. Annulez, choisissez autre chose ou rouvrez le panneau.
+Open it again|افتحها من جديد|Rouvrir
+Whole flag on the land|العلم كاملا على البلد|Drapeau entier sur le pays
+Move up, so that it is drawn earlier|انقل إلى الأعلى ليُرسم قبل غيره|Monter, pour être dessinée plus tôt

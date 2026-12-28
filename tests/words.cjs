@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), fs = require('fs'); const [, , url, lang = 'fr', out] = process.argv;
 const form = k => new RegExp('^' + k.split('{}').map(x => x.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&')).join('(.+?)') + '$', 's');
 (async () => {
-  const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] }), p = await b.newPage({ viewport: { width: 1440, height: 900 } }); p.setDefaultTimeout(6000); p.on('pageerror', e => console.log('page error', e.message)); await p.goto(url); await p.waitForFunction(() => window.amadal?.get().ready);
+  const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] }), p = await b.newPage({ viewport: { width: 1440, height: 900 } }); p.setDefaultTimeout(6000); p.on('pageerror', e => console.log('page error', e.message, (e.stack || '').split('\n').slice(1, 5).join(' '))); await p.goto(url); await p.waitForFunction(() => window.amadal?.get().ready);
   await p.evaluate(async l => { await amadal.speak(l); window.MISS = amadal.untold(); }, lang);
   const w = (ms = 120) => p.waitForTimeout(ms), all = async sel => { const n = (await p.$$(sel)).length; for (let i = 0; i < n; i++) { const e = (await p.$$(sel))[i]; if (e) { await e.click({ force: true }).catch(() => {}); await w(90); } } };
   await w(400); await all('.tcats button'); await p.click('.tfirst .quiet'); await w(); await p.click('.tcats button:nth-child(1)');
