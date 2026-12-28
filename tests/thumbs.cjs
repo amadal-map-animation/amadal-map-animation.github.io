@@ -1,0 +1,10 @@
+/* node tests/thumbs.cjs URL out.jpg CAT ids|all [columns]: the small moving pictures of the library as strips of six moments. */
+const { chromium } = require('playwright'), fs = require('fs'); const [, , url, out, cat, ids = 'all', cols = '2'] = process.argv;
+(async () => {
+  const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] }), p = await b.newPage(); p.on('pageerror', e => console.log('page error', e.message)); await p.goto(url); await p.waitForFunction(() => window.amadal?.get().ready, null, { timeout: 60000 });
+  const r = await p.evaluate(async ([cat, ids, cols]) => {
+    const T = await amadal.thumbs(), F = await amadal.fx(), K = await amadal.kinds(), M = await amadal.trans(), l = ids === 'all' ? cat === 'camera' ? K.map(k => k.id) : cat === 'transition' ? M.filter(t => t.preset).map(t => t.id) : F.PRESETS.filter(x => x.cat === cat).map(x => x.id) : ids.split(','), w = 224, h = 126, n = 6, W = n * w + 6, H = h + 18, C = +cols, c = document.createElement('canvas'), g = c.getContext('2d'), bad = []; c.width = W * C; c.height = H * Math.ceil(l.length / C); g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); await document.fonts.ready; const q = document.createElement('canvas'); q.width = w; q.height = h; const z = q.getContext('2d');
+    try { T.paint(z, cat, l[0], .1); } catch { } await new Promise(r => setTimeout(r, 400));
+    l.forEach((id, i) => { const x = (i % C) * W, y = Math.floor(i / C) * H, d = T.span(cat, id); g.fillStyle = '#fff'; g.font = '13px sans-serif'; g.fillText(id, x + 4, y + 13); for (let j = 0; j < n; j++) { try { T.paint(z, cat, id, cat === 'transition' ? .5 + (d - 1) * [.06, .25, .42, .58, .76, .93][j] : d * (j + .5) / n); g.drawImage(q, x + j * w, y + 17); } catch (e) { bad.push(id + ': ' + e.message); break; } } }); return { u: c.toDataURL('image/jpeg', .85).split(',')[1], bad, n: l.length };
+  }, [cat, ids, cols]); fs.writeFileSync(out, Buffer.from(r.u, 'base64')); console.log(r.n, 'drawn', r.bad.join('; ')); await b.close();
+})();

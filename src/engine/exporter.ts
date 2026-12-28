@@ -7,6 +7,7 @@ import { ratio } from './types';
 import { shape } from './places';
 import { visible } from './overlay';
 import { NOW, PICTURE, mixFrames } from './mix';
+import { NEEDS_OUTLINE, outlineOf } from './mix-more';
 import type { Sink } from './zip';
 import type { Layer } from './types';
 import { RATE, mix as mixSound, playing, samples } from './sound';
@@ -94,7 +95,7 @@ export async function exportFilm(p: Project, o: ExportOptions, on: (x: Progress)
     const whole = async (x: Stage, s: Scene, t: number) => { for (let go = 0; ; go++) { const ok = await x.settle(20000); if (ok && !x.lost.size) return; if (signal.aborted) return; if (go > 2) throw new MissingMap(s.name, t, x.lostHost); await tick(600 * 2 ** go); x.askAgain(); } };
     const jobs = o.scenes.map(i => { const s = p.scenes[i], [a, b] = o.area ?? [0, s.dur], from = Math.round(a * o.fps); return { i, s, from, n: Math.max(1, Math.round(b * o.fps) - from) }; }), total = jobs.reduce((a, j) => a + j.n, 0), late = 0; let k = 0;
     for (const j of jobs) {
-      await Promise.all(stages.map(s => s.prepare(j.s))); const prev = o.scenes.includes(j.i - 1) ? p.scenes[j.i - 1] : undefined, tr = j.s.trans, fades = PICTURE.has(tr.kind);
+      await Promise.all(stages.map(s => s.prepare(j.s))); const prev = o.scenes.includes(j.i - 1) ? p.scenes[j.i - 1] : undefined, tr = j.s.trans; if (NEEDS_OUTLINE.has(tr.kind)) await Promise.all([outlineOf(prev), outlineOf(j.s)]); const fades = PICTURE.has(tr.kind);
       for (let f = 0; f < j.n; f++, k++) {
         if (signal.aborted) throw new DOMException('Export cancelled', 'AbortError');
         const t = (f + j.from) / o.fps, no = String(k + 1).padStart(6, '0'), mixing = prev && fades && t < tr.dur, u = (t + 1 / o.fps) / (tr.dur + 1 / o.fps); st.show(p, j.s, prev, t); await whole(st, j.s, t);
@@ -103,7 +104,7 @@ export async function exportFilm(p: Project, o: ExportOptions, on: (x: Progress)
           if (f === j.n - 1) { const q = last.getContext('2d')!; q.clearRect(0, 0, w, h); q.drawImage(canvas, 0, 0); haveLast = true; }
           if (o.format === 'png') await sink!.put(`frame_${no}.png`, await png(canvas));
         } else {
-          st.compose(g, true); if (mixing) { let now: HTMLCanvasElement | null = null; if (NOW.has(tr.kind)) { now = both ??= surface(w, h); now.getContext('2d')!.drawImage(canvas, 0, 0); } mixFrames(g, tr, u, haveLast ? last : null, now, w, h); }
+          st.compose(g, true); if (mixing) { let now: HTMLCanvasElement | null = null; if (NOW.has(tr.kind)) { now = both ??= surface(w, h); now.getContext('2d')!.drawImage(canvas, 0, 0); } mixFrames(g, tr, u, haveLast ? last : null, now, w, h, { from: prev, to: j.s }); }
           if (f === j.n - 1) { last.getContext('2d')!.drawImage(canvas, 0, 0); haveLast = true; }
           if (o.credit) creditLine(g, w, h, o.credit);
         }

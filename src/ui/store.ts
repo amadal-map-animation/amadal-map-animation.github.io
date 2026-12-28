@@ -13,8 +13,9 @@ import { copyOf, copyOfMove, differ, extract, firstRoute, moveLayerTo, reach, re
 import { bake, kindOf, makeClip } from '../engine/motion';
 import { PRESETS, applyPreset, makeFx, suits, type Preset as FxPreset } from '../engine/fx';
 import { transOf } from '../engine/mix';
+import { borderLine } from '../engine/mix-more';
 import { lookAt } from '../engine/stage';
-import type { Place } from '../engine/places';
+import { place, type Place } from '../engine/places';
 import { askToKeep, forget, guard, isStored, readProject, saveProject, type SaveError } from '../engine/storage';
 import { elementsFor } from '../engine/templates';
 import type { Cam, Channel, Ease, Fx, Key, Layer, Leg, LngLat, MotionClip, Project, RouteLayer, Scene, Stop, Track, TransitionKind, Transport } from '../engine/types';
@@ -206,6 +207,7 @@ const place0 = (s: S): Target => { const l = curLayer(s), c = curCam(s); return 
 export function runMove(kind: string, o: { how?: How; start?: number; dur?: number; power?: number; dir?: 1 | -1; other?: Target; from?: MotionClip; play?: boolean } = {}) {
   let s = get(); const how = o.how ?? s.how, k = kindOf({ kind }); let sc = curScene(s), start = o.start ?? snap(s.t), dur = o.dur ?? k.dur; const old = curMove(s), route = firstRoute(sc, curLayer(s));
   if (k.needs === 'route' && !route) { toast('Add a route first, then the camera can follow it.'); return; } if (k.needs === 'two' && !o.other && !o.from?.other && !s.target) { toast('Search the place where the camera should land first.'); return; }
+  const land = kind === 'border' ? [curLayer(s), ...sc.layers].find(l => l?.type === 'highlight') : undefined; if (kind === 'border' && !land && !o.from?.line) { toast('Highlight a country or region first, then the camera can run along its border.'); return; }
   if (how === 'new') { const c = sampleScene(sc, sc.dur), n = D.scene(k.name, c, Math.max(dur, 2), { look: structuredClone(sc.look), trans: { kind: 'cut', dur: 1.5 } }); addScene(n); s = get(); sc = curScene(s); start = 0; }
   else if (how === 'scene') { start = 0; dur = sc.dur; } else if (how === 'range') { if (!s.range) { toast('Mark a range on the timeline first, with I and O.'); return; } start = s.range[0]; dur = s.range[1] - s.range[0]; }
   else if (how === 'replace') { if (!old) { toast('Select the movement you want to replace on the timeline.'); return; } start = old.start; dur = old.dur; }
@@ -213,6 +215,7 @@ export function runMove(kind: string, o: { how?: How; start?: number; dur?: numb
   else if (k.needs === 'route' && route && o.dur === undefined) { start = Math.max(start, route.start < start && route.start + route.dur > start + 1 ? start : route.start); dur = Math.max(1, route.start + route.dur - start); }
   else if (o.start === undefined && start > sc.dur - .05) start = sc.dur;
   const read = how === 'replace' ? { ...sc, moves: sc.moves!.filter(m => m.id !== old!.id) } : sc, clip = makeClip(kind, { from: sampleScene(read, start), target: k.needs === 'two' ? undefined : place0(s), other: o.other ?? (k.needs === 'two' ? s.target ?? undefined : undefined), aspect: aspect(s), route: route, start, dur, power: o.power, dir: o.dir });
+  if (land?.type === 'highlight') { const id = clip.id; const p = place(land.place); if (p?.bbox && !o.from) clip.v.zoom = Math.round((fitZoom(p.bbox, aspect(s)) + 2) * 100) / 100; void borderLine(land).then(l => { if (l) editMove(id, m => { m.line = l; }); else toast('That area has no border to follow.'); }); }
   if (o.from) { const f = structuredClone(o.from), keep = clip; Object.assign(clip, { ...f, id: keep.id, start, src: 0, target: f.target && keep.target, other: keep.other ?? f.other, route: keep.route, row: undefined, group: undefined, v: { ...f.v, ...(f.v.zoom !== undefined ? { zoom: keep.v.zoom ?? f.v.zoom } : {}) } }); if (o.dur || how !== 'layer') stretchMove(clip, dur); }
   editScene(x => { x.moves = [...(x.moves ?? []).filter(m => how !== 'replace' || m.id !== old!.id), clip]; delete x.cam.auto; reach(x, clip.start + clip.dur); });
   set({ view: null, nav: false, sel: { kind: 'move', id: clip.id }, picked: [clip.id], keys: [] }); if (o.play !== false) set({ t: start, playing: true, playFilm: get().scope === 'film' });

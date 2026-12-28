@@ -68,17 +68,20 @@ export function sampleScene0(s: Scene, t: number): Cam {
   const n = k.smooth > .02 ? 8 : 0, sum = [0, 0, 0]; let sx = 0, sy = 0; for (let i = -n; i <= n; i++) { const q = t - k.delay + (n ? i / n * k.smooth : 0), w = 1 - Math.abs(i) / (n + 1), p = attach.at(s, k.id, q); if (!p) continue; const v = vec(p[0], p[1]); for (let j = 0; j < 3; j++) sum[j] += v[j] * w; if (k.turn > 0) { const h = attach.course(s, k.id, q); if (h !== null) { sx += Math.sin(h * DEG) * w; sy += Math.cos(h * DEG) * w; } } }
   const lng = Math.atan2(sum[1], sum[0]) / DEG, lat = Math.atan2(sum[2], Math.hypot(sum[0], sum[1])) / DEG; return { ...c, lng, lat, bearing: sx || sy ? c.bearing + Math.atan2(sx, sy) / DEG * k.turn : c.bearing };
 }
+const pace = (e: string | undefined, f: number) => e === 'late' ? f ** 1.8 : e === 'early' ? 1 - (1 - f) ** 1.8 : e === 'pause' ? f + Math.sin(f * Math.PI * 2) * .13 : e === 'rush' ? f - Math.sin(f * Math.PI * 2) * .13 : f;
 /** Transitions in which the camera itself travels. The others mix pictures. */
-export const CAM_TRANS = new Set(['move', 'match', 'orbit', 'geo', 'earth', 'through', 'zoom', 'doc']);
+export const CAM_TRANS = new Set(['move', 'match', 'orbit', 'geo', 'earth', 'through', 'zoom', 'doc', 'globe', 'terrain']);
 /** The camera, including how it arrives from the scene before. */
 export function sceneCam(s: Scene, prev: Scene | undefined, t: number): Cam {
   const b = sampleScene(s, t), k = s.trans.kind;
   if (!CAM_TRANS.has(k) || !prev || t >= s.trans.dur) return b;
-  const a = sampleScene(prev, prev.dur), u = t / s.trans.dur, p = s.trans.power ?? 1, mix = (x: number, y: number, g: number) => x + (y - x) * g, out = 1 - (1 - u) ** 3;
+  const a = sampleScene(prev, prev.dur), u = pace(s.trans.ease, t / s.trans.dur), p = s.trans.power ?? 1, mix = (x: number, y: number, g: number) => x + (y - x) * g, out = 1 - (1 - u) ** 3;
   if (k === 'doc') return { ...b, zoom: b.zoom - .22 * p * (1 - out) };
   if (k === 'zoom') return { ...b, zoom: b.zoom - 1.3 * p * (1 - out) };
   if (k === 'match') { const g = bezier([.5, 0, .2, 1], u); return { ...b, zoom: mix(a.zoom, b.zoom, g), bearing: a.bearing + wrap(b.bearing - a.bearing) * g, pitch: mix(a.pitch, b.pitch, g), roll: mix(a.roll, b.roll, g), fov: mix(a.fov, b.fov, g) }; }
   if (k === 'through') { if (u < .5) { const g = (u * 2) ** 3; return { ...a, zoom: Math.min(17, a.zoom + 4.5 * p * g), pitch: mix(a.pitch, a.pitch * .4, g) }; } const g = 1 - (2 - u * 2) ** 3; return { ...b, zoom: Math.max(.6, b.zoom - 3.5 * p * (1 - g)), pitch: mix(b.pitch * .4, b.pitch, g) }; }
+  if (k === 'terrain') { const low = 4.6 * p, g = u < .5 ? (u * 2) ** 2.4 : 1 - (2 - u * 2) ** 2.4, c = u < .5 ? a : b, ahead = (u < .5 ? g : g - 1) * 900 * p / radiusPx(c.zoom + low * .25) / DEG, h = c.bearing * DEG, dip = u < .5 ? g : 1 - g; return { ...c, lng: wrap(c.lng + Math.sin(h) * ahead / Math.max(.2, Math.cos(c.lat * DEG))), lat: clamp(c.lat + Math.cos(h) * ahead, -80, 80), zoom: clamp(c.zoom + low * .5 * dip, .5, 16), pitch: mix(c.pitch, 80, dip), roll: c.roll + Math.sin(u * Math.PI * 2) * 6 }; }
+  if (k === 'globe') { const e = bezier([.5, 0, .2, 1], u), top = Math.min(a.zoom, b.zoom, 2.1), side = s.trans.dir === -1 ? -1 : 1; let d = wrap(b.lng - a.lng); if (d * side < 0) d += 360 * side; const up = u < .5 ? bezier([.5, 0, .6, 1], u * 2) : 1 - bezier([.4, 0, .5, 1], u * 2 - 1); return { lng: wrap(a.lng + d * e), lat: mix(a.lat, b.lat, e), zoom: mix(u < .5 ? a.zoom : b.zoom, top, up), bearing: mix(a.bearing, a.bearing + wrap(b.bearing - a.bearing), e), pitch: mix(a.pitch, b.pitch, e) * (1 - up), roll: mix(a.roll, b.roll, e) + 10 * up * side, fov: mix(a.fov, b.fov, e) }; }
   // stays exactly where the last scene ended for a moment, so the map changes under a still camera
   const f = k === 'geo' ? bezier([.45, 0, .2, 1], clamp((u - .3) / .7, 0, 1)) : bezier([.45, 0, .2, 1], u);
   const w = angle([a.lng, a.lat], [b.lng, b.lat]), need = Math.log2(1.6 / Math.max(w, 1e-6)) + .4, lift = k === 'earth' ? Math.max(0, Math.min(a.zoom, b.zoom) - 1.3) : Math.max(0, Math.min(a.zoom, b.zoom) - need);   // rise until both ends fit

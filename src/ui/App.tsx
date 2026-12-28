@@ -118,6 +118,7 @@ Object.assign(window, { amadal: { get, set, live, search, place, fitZoom, flyVie
 (window as any).amadal.catalog = () => import('../engine/catalog');
 (window as any).amadal.boxes = () => import('../engine/story').then(m => m.boxes);
 (window as any).amadal.samples = () => import('../engine/samples').then(m => m.SAMPLES);
+(window as any).amadal.thumbs = () => import('./Thumb'); (window as any).amadal.kinds = () => import('../engine/motion').then(m => m.KINDS); (window as any).amadal.trans = () => import('../engine/mix').then(m => m.TRANS);
 /** Finds every road of a scene that is not in the editor and says what could not be found. */
 (window as any).amadal.roads = async (sc: Scene, a: number) => { const miss: string[] = []; sc.layers = structuredClone(sc.layers); for (const l of sc.layers) if (l.type === 'route' && l.legs) { for (const [i, g] of l.legs.entries()) { if (g.src !== 'roads') continue; const points = legPoints(l, i); try { const r = await findRoute({ by: g.by, points }, new AbortController().signal, () => {}); Object.assign(g, { path: r.path, meters: r.meters, seconds: r.seconds, ferry: r.ferry, provider: r.provider, sig: signature(g.by, points) }); } catch (e: any) { miss.push(`${l.pts[i].name} to ${l.pts[i + 1].name}, ${e.message}`); } } if (sc.cam.auto === l.id) journeyCamera(sc, l, a); } return miss.join('; '); };
 (window as any).amadal.stage = () => import('../engine/stage').then(m => m.Stage);

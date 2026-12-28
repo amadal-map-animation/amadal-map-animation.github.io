@@ -49,7 +49,7 @@ export interface MotionClip {
   id: string; name: string; kind: string; start: number; dur: number;
   /** The part of the movement this piece plays: it starts `src` seconds into a movement of `len` seconds. */ src: number; len: number;
   power: number; dir: 1 | -1; ease?: Ease; weight: number; /** Seconds to blend in, and to blend back out to the camera below. */ in: number; out: number;
-  target?: Aim; other?: Aim; route?: string; /** A curve on the map: start, two handles, end. */ path?: LngLat[]; /** Values it arrives at. */ v: { zoom?: number; pitch?: number; turn?: number; rise?: number };
+  target?: Aim; other?: Aim; route?: string; /** A curve on the map: start, two handles, end. */ path?: LngLat[]; /** Values it arrives at. */ v: { zoom?: number; pitch?: number; turn?: number; rise?: number; /** How far the way bends, how gently it starts and stops, how far it runs past its goal, and seconds of stillness at the end. */ bow?: number; acc?: number; dec?: number; over?: number; hold?: number }; /** A line it runs along, such as a border. */ line?: LngLat[];
   /** Camera properties it is allowed to move. */ use: Channel[];
   /** Changes made by hand on top of it, in the time of the movement. */ adj?: Record<string, Track<any>>;
   hidden?: boolean; locked?: boolean; solo?: boolean; group?: string; tint?: string; row?: string;
@@ -124,11 +124,11 @@ export interface LookLayer extends LayerBase { type: 'look'; part: 'map' | 'air'
 export interface EffectLayer extends LayerBase { type: 'effect'; kind: 'bars' | 'tint' | 'flash' | 'blur' | 'grain' | 'vignette'; amount: number }
 export type Layer = HighlightLayer | MarkerLayer | LabelLayer | RouteLayer | ImageLayer | ShapeLayer | LookLayer | EffectLayer | PanelLayer | LinksLayer | DataLayer;
 
-export type TransitionKind = 'cut' | 'move' | 'dissolve' | 'dip' | 'zoom' | 'match' | 'pan' | 'orbit' | 'whip' | 'blur' | 'geo' | 'mask' | 'white' | 'earth' | 'through' | 'doc' | 'inkspread' | 'fold' | 'page' | 'flyby';
+export type TransitionKind = 'cut' | 'move' | 'dissolve' | 'dip' | 'zoom' | 'match' | 'pan' | 'orbit' | 'whip' | 'blur' | 'geo' | 'mask' | 'white' | 'earth' | 'through' | 'doc' | 'inkspread' | 'fold' | 'page' | 'flyby' | 'globe' | 'terrain' | 'clouds' | 'tear' | 'compass' | 'timeshift' | 'topo' | 'print' | 'borders' | 'shape' | 'depth' | 'route' | 'haze' | 'material';
 export interface Scene {
   id: string; name: string; dur: number; cam: CameraTracks; look: Look; layers: Layer[];
   /** How the film arrives in this scene from the one before. */
-  trans: { kind: TransitionKind; dur: number; dir?: number; power?: number };
+  trans: { kind: TransitionKind; dur: number; dir?: number; power?: number; ease?: 'late' | 'early' | 'pause' | 'rush' };
   /** Camera movements stacked on the camera, in any order. */ moves?: MotionClip[];
   /** The named part of the film this scene belongs to. */ comp?: string; /** A year that runs while the scene plays. */ year?: { from: number; to: number; show?: boolean }; /** The date track. */ eras?: Era[];
   thumb?: string; marks?: { t: number; name: string }[]; groups?: { id: string; name: string; shut?: boolean }[];

@@ -1,6 +1,7 @@
 /* Transitions that mix pictures: the last frame of one scene with the running frames of the next. Only one map is ever drawn. */
 import type { Scene, TransitionKind } from './types';
 import { clamp } from './types';
+import { MORE } from './mix-more';
 type G = CanvasRenderingContext2D; type Tr = Scene['trans'];
 export const TRANS: { id: TransitionKind; name: string; note: string; dur: number; dir?: 'angle' | 'turn'; power?: boolean; preset: boolean }[] = [
   { id: 'cut', name: 'Cut', note: 'Straight to the next scene', dur: 0, preset: false },
@@ -12,10 +13,20 @@ export const TRANS: { id: TransitionKind; name: string; note: string; dur: numbe
   { id: 'earth', name: 'Earth pullback', note: 'Up into space and down somewhere else', dur: 4, preset: true }, { id: 'through', name: 'Fly through', note: 'Dives into the ground here and arrives there', dur: 2, power: true, preset: true },
   { id: 'move', name: 'Smooth camera morph', note: 'One unbroken camera move between the scenes', dur: 2.5, preset: true }, { id: 'doc', name: 'Documentary cut', note: 'A hard cut with a small push and a blink of light', dur: .7, power: true, preset: true },
   { id: 'inkspread', name: 'Ink spread', note: 'The new scene soaks through like ink', dur: 1.8, preset: true }, { id: 'fold', name: 'Unfolding map', note: 'Folds up like a paper map, and the next one opens', dur: 1.8, preset: true },
-  { id: 'page', name: 'Page turn', note: 'The old map is turned over like a page', dur: 1.5, preset: true }, { id: 'flyby', name: 'Plane passes', note: 'A plane crosses the picture and pulls the new scene behind it', dur: 1.6, preset: true }];
+  { id: 'page', name: 'Page turn', note: 'The old map is turned over like a page', dur: 1.5, preset: true }, { id: 'flyby', name: 'Plane passes', note: 'A plane crosses the picture and pulls the new scene behind it', dur: 1.6, preset: true },
+  { id: 'globe', name: 'Globe rotation', note: 'Rises only as far as needed while the Earth turns to the new place', dur: 3, dir: 'turn', preset: true }, { id: 'terrain', name: 'Terrain flythrough', note: 'Drops to the ground, races ahead and comes up over the new place', dur: 2.6, power: true, preset: true },
+  { id: 'clouds', name: 'Cloud passage', note: 'Clouds close over the old map and part above the new one', dur: 2.4, dir: 'angle', power: true, preset: true }, { id: 'tear', name: 'Paper tear', note: 'The old map is ripped in two and pulled aside', dur: 1.8, power: true, preset: true },
+  { id: 'compass', name: 'Compass rotation', note: 'The needle of a compass sweeps round and uncovers the new map', dur: 2.4, dir: 'turn', preset: true }, { id: 'timeshift', name: 'Historical time shift', note: 'Strips of the picture run back like old film until another time locks in', dur: 2, power: true, preset: true },
+  { id: 'topo', name: 'Topographic morph', note: 'Height lines rise through the picture, the new map lies behind each one', dur: 2.2, preset: true }, { id: 'print', name: 'Cartographic print', note: 'Blue, red, yellow and black plates print the new map', dur: 2.6, power: true, preset: true },
+  { id: 'borders', name: 'Border match', note: 'The outline of one country bends into the outline of the next', dur: 2.6, preset: true }, { id: 'shape', name: 'Geographic shape', note: 'The silhouette of the new country opens onto its scene', dur: 2, preset: true },
+  { id: 'depth', name: 'Depth push', note: 'The old map comes apart in layers that rush past you', dur: 1.6, power: true, preset: true }, { id: 'route', name: 'Route continuation', note: 'A line leaves the old map and goes on into the new one', dur: 2.2, dir: 'angle', preset: true },
+  { id: 'haze', name: 'Atmospheric dissolve', note: 'Both places are lost in warm haze for a moment', dur: 2, power: true, preset: true }, { id: 'material', name: 'Material transformation', note: 'Tiles turn over to bare metal, then to the new map', dur: 2.2, dir: 'angle', preset: true }];
 export const transOf = (k: TransitionKind) => TRANS.find(t => t.id === k)!;
+/** How a transition spends its time: evenly, late, early or with a pause in the middle. */
+export const PACE: [string, string][] = [['', 'As designed'], ['late', 'Starts slowly'], ['early', 'Lands softly'], ['pause', 'Waits half way'], ['rush', 'Rushes the middle']];
+export const paced = (tr: Tr, f: number) => { f = clamp(f, 0, 1); return tr.ease === 'late' ? f ** 1.8 : tr.ease === 'early' ? 1 - (1 - f) ** 1.8 : tr.ease === 'pause' ? f + Math.sin(f * Math.PI * 2) * .13 : tr.ease === 'rush' ? f - Math.sin(f * Math.PI * 2) * .13 : f; };
 /** Kinds that draw over the running picture, those that need the last frame, and those that also redraw the running one. */
-export const PICTURE = new Set<TransitionKind>(['dissolve', 'dip', 'white', 'zoom', 'match', 'pan', 'whip', 'blur', 'mask', 'through', 'doc', 'inkspread', 'fold', 'page', 'flyby']), OLD = new Set<TransitionKind>(['dissolve', 'dip', 'white', 'zoom', 'match', 'pan', 'whip', 'blur', 'mask', 'inkspread', 'fold', 'page', 'flyby']), NOW = new Set<TransitionKind>(['pan', 'whip', 'blur', 'fold']);
+export const PICTURE = new Set<TransitionKind>(['dissolve', 'dip', 'white', 'zoom', 'match', 'pan', 'whip', 'blur', 'mask', 'through', 'doc', 'inkspread', 'fold', 'page', 'flyby', 'clouds', 'tear', 'compass', 'timeshift', 'topo', 'print', 'borders', 'shape', 'depth', 'route', 'haze', 'material']), OLD = new Set<TransitionKind>(['dissolve', 'dip', 'white', 'zoom', 'match', 'pan', 'whip', 'blur', 'mask', 'inkspread', 'fold', 'page', 'flyby', 'clouds', 'tear', 'compass', 'timeshift', 'topo', 'print', 'borders', 'shape', 'depth', 'route', 'haze', 'material']), NOW = new Set<TransitionKind>(['pan', 'whip', 'blur', 'fold', 'timeshift', 'print', 'depth', 'route', 'haze', 'material']);
 const soft = (x: number) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const iw = (s: any) => s.width ?? s.videoWidth, ih = (s: any) => s.height ?? s.videoHeight; let hold: HTMLCanvasElement | null = null, blot: { d: Float32Array; keep: HTMLCanvasElement; rim: HTMLCanvasElement } | null = null;
 /** Which part of the old picture is still there while ink spreads from a few drops, and the dark wet edge. */
@@ -24,7 +35,8 @@ function stain(f: number) {
   const a = blot.keep.getContext('2d')!, b = blot.rim.getContext('2d')!, A = a.createImageData(W, H), B = b.createImageData(W, H), e = soft(f) * 1.14; for (let i = 0; i < W * H; i++) { const x = e - blot.d[i]; A.data[i * 4 + 3] = 255 * clamp(1 - x / .05, 0, 1); B.data[i * 4] = 16; B.data[i * 4 + 1] = 14; B.data[i * 4 + 2] = 22; B.data[i * 4 + 3] = 255 * clamp(1 - (x - .02) / .1, 0, 1); } a.putImageData(A, 0, 0); b.putImageData(B, 0, 0); return blot;
 }
 /** Draws one moment of a transition. `f` runs from 0 to 1. `now` is the running picture, which already lies on `g` unless the kind is in NOW. */
-export function mixFrames(g: G, tr: Tr, f: number, last: CanvasImageSource | null, now: CanvasImageSource | null, w: number, h: number) {
+export function mixFrames(g: G, tr: Tr, f: number, last: CanvasImageSource | null, now: CanvasImageSource | null, w: number, h: number, scenes?: { from?: Scene; to?: Scene }) {
+  f = paced(tr, f); if (MORE[tr.kind]) { MORE[tr.kind]({ g, p: tr.power ?? 1, f, dir: tr.dir ?? (transOf(tr.kind).dir === 'angle' ? 0 : 1), last, now, w, h, scenes }); return; }
   const k = tr.kind, p = tr.power ?? 1, all = (s: CanvasImageSource | null, a: number, z = 1, x = 0, y = 0) => { if (!s || a <= 0) return; g.globalAlpha = Math.min(1, a); g.drawImage(s, w / 2 - w * z / 2 + x, h / 2 - h * z / 2 + y, w * z, h * z); g.globalAlpha = 1; }, veil = (c: string, a: number) => { if (a <= 0) return; g.globalAlpha = Math.min(1, a); g.fillStyle = c; g.fillRect(0, 0, w, h); g.globalAlpha = 1; };
   const blurred = (px: number, d: () => void) => { if (px > .3) g.filter = `blur(${px.toFixed(2)}px)`; d(); g.filter = 'none'; };
   if (k === 'dissolve') all(last, 1 - soft(f)); else if (k === 'dip') { if (f < .5) all(last, 1); veil('#070d16', 1 - Math.abs(f - .5) * 2); } else if (k === 'white') { if (f < .5) all(last, 1); veil('#ffffff', (1 - Math.abs(f - .5) * 2) ** .8); }
