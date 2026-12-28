@@ -6,8 +6,8 @@ import type { Projector } from './camera';
 import { fxV, springy, type Area } from './fx';
 
 type G = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
-interface Ring { p: LngLat[]; /** Distance along the border, in degrees. */ s: number[]; len: number; north: number }
-interface Pt { x: number; y: number; d: number; on: boolean }
+export interface Ring { p: LngLat[]; /** Distance along the border, in degrees. */ s: number[]; len: number; north: number }
+export interface Pt { x: number; y: number; d: number; on: boolean }
 export interface Seen { ring: Ring; pts: Pt[]; /** 1 when the inside lies to the right of the direction of drawing. */ side: number }
 export interface Ground { g: G; W: number; /** Pixels of the picture for one drawing unit. */ S: number; t: number; P: Projector; elev: (lng: number, lat: number) => number; zoom: number; flat?: boolean; /** The finished map, for effects that show it changed. */ pic: () => HTMLCanvasElement | null }
 
@@ -18,7 +18,7 @@ function ringsOf(f: Feature): Ring[] {
   r = r.filter((x, i) => i < 90 && x.len > r![0].len * .004); rings.set(f, r); return r;
 }
 /** The outline as it lies in the picture right now, without points too close to tell apart. */
-function look(c: Ground, f: Feature): Seen[] {
+export function look(c: Ground, f: Feature): Seen[] {
   const step = 360 / (512 * 2 ** c.zoom) * .9, out: Seen[] = [];
   for (const ring of ringsOf(f)) { if (out.length && ring.len < step * 5) break; const pts: Pt[] = []; let last = -9; ring.p.forEach((q, i) => { if (i && i < ring.p.length - 1 && ring.s[i] - last < step) return; last = ring.s[i]; const z = c.P(q[0], q[1], c.elev(q[0], q[1])); if (z) pts.push({ x: z.x, y: z.y, d: ring.s[i], on: z.vis > .5 }); }); if (pts.length < 2 || !pts.some(p => p.on)) continue; let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p.x * q.y - q.x * p.y; } out.push({ ring, pts, side: a > 0 ? 1 : -1 }); }
   return out;
@@ -26,21 +26,21 @@ function look(c: Ground, f: Feature): Seen[] {
 /** Where drawing starts: the place picked on the map, or the northernmost point, moved along by the offset. */
 function origin(r: Ring, f: Fx) { let i = r.north; if (f.v?.lng !== undefined && f.v?.lat !== undefined) { let best = 1e9; r.p.forEach((q, j) => { const d = Math.hypot((q[0] - f.v!.lng) * Math.cos(q[1] * Math.PI / 180), q[1] - f.v!.lat); if (d < best) { best = d; i = j; } }); } return r.s[i] + (f.v?.offset ?? 0) * r.len; }
 /** The outline between two distances. They may run past the start, the border is a circle. */
-function piece(s: Seen, a: number, b: number): Pt[][] {
+export function piece(s: Seen, a: number, b: number): Pt[][] {
   const L = s.ring.len, P = s.pts, out: Pt[][] = []; if (b < a) [a, b] = [b, a]; if (b - a >= L - 1e-9) { b = a + L; } const n = P.length; let cur: Pt[] = []; const put = (p: Pt) => { if (p.on) cur.push(p); else if (cur.length) { out.push(cur); cur = []; } };
   const at = (d: number): Pt => { const w = ((d % L) + L) % L; let lo = 0, hi = n - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (P[m].d <= w) lo = m; else hi = m; } const p = P[lo], q = P[hi], k = q.d > p.d ? clamp((w - p.d) / (q.d - p.d), 0, 1) : 0; return { x: p.x + (q.x - p.x) * k, y: p.y + (q.y - p.y) * k, d, on: p.on && q.on }; };
   put(at(a)); for (let w = Math.floor(a / L); w * L <= b; w++) for (const p of P) { const d = p.d + w * L; if (d > a + 1e-9 && d < b - 1e-9) put(p.d === d ? p : { ...p, d }); } put(at(b)); if (cur.length) out.push(cur); return out.filter(x => x.length > 1);
 }
-const path = (g: G, segs: Pt[][], shut = false) => { g.beginPath(); for (const s of segs) { s.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); if (shut) g.closePath(); } };
+export const path = (g: G, segs: Pt[][], shut = false) => { g.beginPath(); for (const s of segs) { s.forEach((p, i) => i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)); if (shut) g.closePath(); } };
 /** Evenly spaced points with the direction of the border at each. */
-function beads(segs: Pt[][], gap: number) { const out: { x: number; y: number; a: number; d: number }[] = []; for (const s of segs) { let rest = 0; for (let i = 1; i < s.length; i++) { const p = s[i - 1], q = s[i], n = Math.hypot(q.x - p.x, q.y - p.y); if (n < 1e-6) continue; let u = rest; for (; u < n; u += gap) out.push({ x: p.x + (q.x - p.x) * u / n, y: p.y + (q.y - p.y) * u / n, a: Math.atan2(q.y - p.y, q.x - p.x), d: p.d + (q.d - p.d) * u / n }); rest = u - n; if (out.length > 6000) return out; } } return out; }
-const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }, wavy = (x: number, s = 0) => { const i = Math.floor(x), f = x - i, k = f * f * (3 - 2 * f); return rnd(i + s) * (1 - k) + rnd(i + 1 + s) * k; };
+export function beads(segs: Pt[][], gap: number) { const out: { x: number; y: number; a: number; d: number }[] = []; for (const s of segs) { let rest = 0; for (let i = 1; i < s.length; i++) { const p = s[i - 1], q = s[i], n = Math.hypot(q.x - p.x, q.y - p.y); if (n < 1e-6) continue; let u = rest; for (; u < n; u += gap) out.push({ x: p.x + (q.x - p.x) * u / n, y: p.y + (q.y - p.y) * u / n, a: Math.atan2(q.y - p.y, q.x - p.x), d: p.d + (q.d - p.d) * u / n }); rest = u - n; if (out.length > 6000) return out; } } return out; }
+export const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }, wavy = (x: number, s = 0) => { const i = Math.floor(x), f = x - i, k = f * f * (3 - 2 * f); return rnd(i + s) * (1 - k) + rnd(i + 1 + s) * k; };
 export const alpha = (hex: string, a: number) => { const n = parseInt(hex.slice(1, 7), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${clamp(a, 0, 1).toFixed(3)})`; };
-const whole = (s: Seen[]) => s.map(x => x.pts.filter(p => p.on));
-const scratch: HTMLCanvasElement[] = []; const pad = (i: number, w: number, h: number) => { const c = scratch[i] ??= document.createElement('canvas'); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } else c.getContext('2d')!.clearRect(0, 0, w, h); const g = c.getContext('2d')!; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; return g; };
+export const whole = (s: Seen[]) => s.map(x => x.pts.filter(p => p.on));
+const scratch: HTMLCanvasElement[] = []; export const pad = (i: number, w: number, h: number) => { const c = scratch[i] ??= document.createElement('canvas'); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } else c.getContext('2d')!.clearRect(0, 0, w, h); const g = c.getContext('2d')!; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; return g; };
 
 /** A line with its light. The light is laid in round strokes, which follow small bays without growing spikes. */
-function lit(g: G, segs: Pt[][], w: number, col: string, glow: number, glowCol = col, wide = 1) { path(g, segs); g.lineJoin = g.lineCap = 'round'; if (glow > .01) for (const [k, a] of [[7, .05], [4.6, .08], [2.9, .13], [1.8, .2]]) { g.lineWidth = (w * k * .8 + 5 * k) * wide * .5; g.strokeStyle = alpha(glowCol, a * Math.min(1.6, glow)); g.stroke(); } g.lineWidth = w; g.strokeStyle = col; g.stroke(); }
+export function lit(g: G, segs: Pt[][], w: number, col: string, glow: number, glowCol = col, wide = 1) { path(g, segs); g.lineJoin = g.lineCap = 'round'; if (glow > .01) for (const [k, a] of [[7, .05], [4.6, .08], [2.9, .13], [1.8, .2]]) { g.lineWidth = (w * k * .8 + 5 * k) * wide * .5; g.strokeStyle = alpha(glowCol, a * Math.min(1.6, glow)); g.stroke(); } g.lineWidth = w; g.strokeStyle = col; g.stroke(); }
 
 /** Borders. `a` is how visible the whole area is. */
 export function borders(c: Ground, l: HighlightLayer, f0: Feature, ar: Area, a: number) {
@@ -71,7 +71,7 @@ export function borders(c: Ground, l: HighlightLayer, f0: Feature, ar: Area, a: 
   }
 }
 const beadsLen = (p: Pt[]) => { let n = 0; for (let i = 1; i < p.length; i++) n += Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y); return n; };
-function spark(g: G, p: { x: number; y: number }, r: number, col: string) { const q = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); q.addColorStop(0, '#fff'); q.addColorStop(.2, alpha(col, .9)); q.addColorStop(1, alpha(col, 0)); g.fillStyle = q; g.beginPath(); g.arc(p.x, p.y, r, 0, 7); g.fill(); }
+export function spark(g: G, p: { x: number; y: number }, r: number, col: string) { const q = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); q.addColorStop(0, '#fff'); q.addColorStop(.2, alpha(col, .9)); q.addColorStop(1, alpha(col, 0)); g.fillStyle = q; g.beginPath(); g.arc(p.x, p.y, r, 0, 7); g.fill(); }
 /** The order in which corners matter most, for a border that starts as a rough polygon and gains detail. */
 const fine = new WeakMap<Ring, { key: string; order: { i: number; a: number; b: number; k: number }[] }>();
 function refine(r: Ring, p: Pt[], o: number) {

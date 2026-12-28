@@ -1,6 +1,7 @@
 /* Labels, markers, routes and images, drawn in 2D over the map at any resolution. */
 import { rose, sheetOver, sheetUnder } from './paper';
 import type { Feature } from 'geojson';
+import { mechanisms } from './mech';
 import { borders, focus, type Ground } from './trace';
 import type { Cam, EffectLayer, Fx, Head, Layer, LngLat, Look, RouteLayer, ShapeLayer, TextStyle } from './types';
 import { clamp, lifeDur, lifeStart } from './types';
@@ -56,7 +57,7 @@ export function draw(c: DrawCtx, layers: Layer[]) {
     if (l.type === 'route' || l.type === 'highlight' || l.type === 'look' || l.type === 'effect' || l.type === 'image' && l.bounds || l.type === 'panel' || l.type === 'links' || l.type === 'data') continue;
     const p = phase(l, c.t); if (!p.on) continue; const z = pose(l, c.t);
     if (l.type === 'shape' && l.form === 'circle') { g.save(); g.globalAlpha = p.a * (z?.a ?? 1); circle(c, P, l, p.s * (z?.s ?? 1) * (l.scale ?? 1) * (l.inAnim === 'draw' ? p.i : 1)); g.restore(); continue; }
-    const q = P(l.lng, l.lat, c.elev(l.lng, l.lat)); if (!q || q.vis <= 0) continue;
+    const q = l.type === 'label' && l.fix ? { x: l.fix[0] * w / S / 2, y: l.fix[1] * 540, vis: 1 } : P(l.lng, l.lat, c.elev(l.lng, l.lat)); if (!q || q.vis <= 0) continue;
     g.save(); g.translate(q.x, q.y); g.scale(m, m); g.translate(l.dx ?? 0, l.dy ?? 0); if (z) under(g, l, z, q.vis * p.a, c.t); if (z && (z.dx || z.dy)) g.translate(z.dx, z.dy);
     const rot = (l.rot ?? 0) + (z?.rot ?? 0), sc = (l.scale ?? 1) * (z?.s ?? 1); if (rot) g.rotate(rot * DEG); if (sc !== 1 || z && z.sx !== 1) g.scale(sc * (z?.sx ?? 1), sc); g.globalAlpha = p.a * q.vis * (z?.a ?? 1); if (g.globalAlpha <= 0 && !z?.extra.length) { g.restore(); continue; }
     if (z && z.blur > .3) g.filter = `blur(${(z.blur * S * m).toFixed(2)}px)`;
@@ -103,9 +104,9 @@ function lay(c: DrawCtx, P: Projector, g: G, l: { lng: number; lat: number; text
 let copy: HTMLCanvasElement | null = null;
 /** Borders and focus of highlighted areas, under all text and routes. */
 function areas(c: DrawCtx, P: Projector, now: Layer[], S: number) {
-  const run = now.flatMap(l => { if (l.type !== 'highlight') return []; const p = phase(l, c.t), x = p.on ? area(l, c.t) : null, f = c.shape?.(l.id); return x && f && (x.own.length || x.rest.length) ? [{ l, x, f, a: p.a }] : []; }); if (!run.length) return; let have = false;
+  const run = now.flatMap(l => { if (l.type !== 'highlight') return []; const p = phase(l, c.t), x = p.on ? area(l, c.t) : null, f = c.shape?.(l.id); return x && f && (x.own.length || x.rest.length || x.form.length) ? [{ l, x, f, a: p.a }] : []; }); if (!run.length) return; let have = false;
   const W = c.w / S, gr: Ground = { g: c.g, W, S, t: c.t, P, elev: c.elev, zoom: c.cam.zoom, flat: c.flat, pic: () => { if (!c.map) return null; if (have) return copy; copy ??= document.createElement('canvas'); if (copy.width !== c.w || copy.height !== c.h) { copy.width = c.w; copy.height = c.h; } const g = copy.getContext('2d')!; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.w, c.h); c.map(g); if (c.look?.deco) { g.translate(c.w / 2, c.h / 2); g.scale(S, S); sheetUnder(g, c.cam, P, W, 1080, c.look); } have = true; return copy; } };
-  for (const r of run) focus(gr, r.l, r.f, r.x, r.a); for (const r of run) borders(gr, r.l, r.f, r.x, r.a * r.x.line);
+  for (const r of run) focus(gr, r.l, r.f, r.x, r.a); for (const r of run) mechanisms(gr, r.l, r.f, r.x, r.a); for (const r of run) borders(gr, r.l, r.f, r.x, r.a * r.x.line);
 }
 // ---------- parts of the animations
 /** Uncovers an element from one side. */

@@ -5,7 +5,7 @@ import { bezier, copyEase, ease, segCurve } from './anim';
 import { eraFx } from './era';
 import { arrival, travelMode } from './routes';
 
-export type Cat = 'camera' | 'route' | 'flight' | 'border' | 'fill' | 'focus' | 'history' | 'highlight' | 'text' | 'marker' | 'transition';
+export type Cat = 'mech' | 'camera' | 'route' | 'flight' | 'border' | 'fill' | 'focus' | 'history' | 'highlight' | 'text' | 'marker' | 'transition';
 export type Ctl = { id: string; name: string; min: number; max: number; step: number; def: number; unit?: string };
 /** `part` says what an animation works on, so that two that would fight over the same thing replace each other. */
 export interface FxKind { id: string; name: string; for: Layer['type'][]; side: FxSide; dur: number; every?: number; ease?: string; part: string; dir?: 'angle' | 'turn'; colors?: 1 | 2; ctl?: Ctl[]; sides?: FxSide[]; /** Can start at a place picked on the map. */ pick?: boolean; /** Kept for older projects, no longer offered. */ old?: boolean }
@@ -162,6 +162,27 @@ export const FX: FxKind[] = [
   { id: 'campaign', name: 'Advancing arrow', for: R, side: 'loop', dur: 0, part: 'line', colors: 1, ctl: [C('width', 'Width', 2, 24, .5, 9)] },
   { id: 'sketch', name: 'Drawn with a pen', for: M, side: 'in', dur: 1.8, ease: 'inout', part: 'scale', sides: both },
   { id: 'press', name: 'Pressed in wax', for: M, side: 'in', dur: 1.1, ease: 'linear', part: 'scale' },
+  // mechanisms: the land comes into being in its own way
+  { id: 'assemble', name: 'Magnetic assembly', for: H, side: 'in', dur: 3.4, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('n', 'Pieces', 8, 160, 1, 54), C('far', 'Distance', 100, 1400, 10, 620, 'px'), C('from', 'Pull from', 0, 360, 5, 180, '°'), C('seed', 'Arrangement', 1, 99, 1, 1)] },
+  { id: 'cloudbreak', name: 'Cloud break', for: H, side: 'in', dur: 3.6, ease: 'inout', part: 'form', sides: both, ctl: [C('n', 'Clouds', 20, 90, 1, 46), C('keep', 'Clouds that stay', 0, .9, .05, .12), C('offset', 'Border start', 0, 1, .01, 0)] },
+  { id: 'print', name: 'Cartographic printing', for: H, side: 'in', dur: 4.6, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('miss', 'Plates out of place', 0, 40, 1, 14, 'px'), C('offset', 'Border start', 0, 1, .01, 0)] },
+  { id: 'fracture', name: 'Seismic fracture', for: H, side: 'in', dur: 3.6, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('shake', 'Tremor', 0, 40, 1, 13, 'px'), C('gap', 'Drift', 0, 300, 5, 105, 'px'), C('n', 'Plates', 12, 160, 1, 60), C('offset', 'Crack starts', 0, 1, .01, 0), C('seed', 'Arrangement', 1, 99, 1, 3)] },
+  { id: 'emerge', name: 'Topographic emergence', for: H, side: 'in', dur: 4.4, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('n', 'Lines', 14, 90, 1, 46), C('far', 'Height', 20, 320, 5, 120, 'px')] },
+  { id: 'solid', name: 'Border to solid', for: H, side: 'in', dur: 3.8, ease: 'linear', part: 'form', sides: both, colors: 1, dir: 'angle', ctl: [C('far', 'Wall height', 10, 200, 2, 62, 'px'), C('offset', 'Border start', 0, 1, .01, 0)] },
+  { id: 'peel', name: 'Paper peel', for: H, side: 'in', dur: 3.2, ease: 'inout', part: 'form', sides: both, colors: 1, dir: 'angle', ctl: [C('curl', 'Curl', 15, 220, 5, 70, 'px')] },
+  { id: 'swarm', name: 'Particle formation', for: H, side: 'in', dur: 4, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('n', 'Grains', 300, 6000, 50, 2200), C('drift', 'Turbulence', 0, 120, 2, 34, 'px')] },
+  { id: 'raking', name: 'Terrain light', for: H, side: 'in', dur: 5, ease: 'linear', part: 'form', sides: both, dir: 'angle', ctl: [C('turn', 'Sun travels', 0, 180, 5, 80, '°'), C('height', 'Relief', 1, 30, .5, 9, '×'), C('stay', 'Light stays', 0, 1, .05, .45), C('rest', 'Dark around', 0, 1, .05, .35)] },
+  { id: 'mapfold', name: 'Map unfolding', for: H, side: 'in', dur: 4.2, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('n', 'Panels', 2, 10, 1, 6)] },
+  { id: 'network', name: 'Urban network', for: H, side: 'in', dur: 4.6, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('n', 'Towns', 3, 60, 1, 26), C('dark', 'Night', 0, 1, .05, .72)] },
+  { id: 'coastal', name: 'Coastline discovery', for: H, side: 'in', dur: 4.6, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('gap', 'Water lines', 4, 60, 1, 17, 'px')] },
+  { id: 'construct', name: 'Blueprint construction', for: H, side: 'in', dur: 5, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('n', 'Corners', 8, 80, 1, 30), C('offset', 'Border start', 0, 1, .01, 0)] },
+  { id: 'engrave', name: 'Historical engraving', for: H, side: 'in', dur: 4.8, ease: 'linear', part: 'form', sides: both, colors: 1, dir: 'angle', ctl: [C('gap', 'Line spacing', 3, 20, .5, 7, 'px'), C('stay', 'Engraving stays', 0, 1, .05, 1), C('offset', 'Border start', 0, 1, .01, 0)] },
+  { id: 'depth', name: 'Depth isolation', for: H, side: 'in', dur: 2.4, ease: 'cinematic', part: 'form', sides: both, colors: 1, ctl: [C('near', 'Comes closer', 0, .6, .01, .17), C('blur', 'Blur behind', 0, 60, 1, 20, 'px'), C('dim', 'Darken behind', 0, .9, .05, .42)] },
+  { id: 'provinces', name: 'Administrative assembly', for: H, side: 'in', dur: 4.2, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('far', 'Drop height', 0, 700, 10, 230, 'px')] },
+  { id: 'section', name: 'Terrain cross section', for: H, side: 'in', dur: 3.4, ease: 'cinematic', part: 'form', sides: both, colors: 1, ctl: [C('at', 'Cut position', .05, .95, .01, .45), C('far', 'Opening', 60, 600, 10, 250, 'px'), C('height', 'Relief', 10, 240, 5, 90, 'px'), C('dim', 'Darken map', 0, .95, .05, .55)] },
+  { id: 'contour', name: 'Contour transformation', for: H, side: 'in', dur: 4.4, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('n', 'Levels', 3, 16, 1, 9), C('far', 'Model height', 0, 300, 5, 90, 'px'), C('stay', 'Model stays', 0, 1, .05, 1)] },
+  { id: 'sew', name: 'Border stitching', for: H, side: 'in', dur: 4.6, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('len', 'Stitch', 8, 70, 1, 24, 'px'), C('fabric', 'Cloth', 0, 1, .05, .22), C('offset', 'Border start', 0, 1, .01, 0)] },
+  { id: 'puzzle', name: 'Geographic puzzle', for: H, side: 'in', dur: 4.4, ease: 'linear', part: 'form', sides: both, colors: 1, ctl: [C('n', 'Pieces', 6, 80, 1, 24), C('seed', 'Arrangement', 1, 99, 1, 1)] },
 ];
 const byId = new Map(FX.map(f => [f.id, f]));
 export const fxKind = (k: string) => byId.get(k)!;
@@ -209,10 +230,10 @@ export function pose(l: Layer, t: number): Pose | null {
   return p;
 }
 /** What the animations of an area add up to. `paint` lists reveals and fills that are drawn as a picture lying on the ground. */
-export interface Area { fill: number; line: number; draw: number; glow: number; glowW: number; glowC?: string; dim: number | null; up: number; wide: number; edge: number; paint: { f: Fx; u: number; n: number | null }[]; scale: number; /** Borders drawn over the map. */ own: Run[]; /** What happens to the map around it. */ rest: Run[]; /** The map's own border steps aside. */ hide: boolean }
+export interface Area { fill: number; line: number; draw: number; glow: number; glowW: number; glowC?: string; dim: number | null; up: number; wide: number; edge: number; paint: { f: Fx; u: number; n: number | null }[]; scale: number; /** Borders drawn over the map. */ own: Run[]; /** Mechanisms, which draw the land themselves. */ form: Run[]; /** What happens to the map around it. */ rest: Run[]; /** The map's own border steps aside. */ hide: boolean }
 export interface Run { f: Fx; u: number; n: number | null; x: number }
 export function area(l: HighlightLayer, t: number): Area | null {
-  const fx = active(l), dated = eraFx(l); if (!fx.length && !dated) return null; const p: Area = { fill: 1, line: 1, draw: 1, glow: 0, glowW: 0, dim: null, up: 0, wide: 1, edge: 0, paint: [], scale: 1, own: [], rest: [], hide: false };
+  const fx = active(l), dated = eraFx(l); if (!fx.length && !dated) return null; const p: Area = { fill: 1, line: 1, draw: 1, glow: 0, glowW: 0, dim: null, up: 0, wide: 1, edge: 0, paint: [], scale: 1, own: [], rest: [], form: [], hide: false };
   for (const f of fx) {
     const e = f.side === 'loop' ? 1 : phaseOf(f, l, t), x = f.side === 'loop' ? 1 : phaseOf(f, l, t, true), k = f.power, n = f.side === 'loop' ? roundOf(f, l, t) : null, v = (id: string) => fxV(f, id);
     switch (f.k) {
@@ -223,9 +244,11 @@ export function area(l: HighlightLayer, t: number): Area | null {
       case 'raise': p.up += v('km') * k * e; break;
       case 'focus': p.dim = Math.max(p.dim ?? 0, v('dim') * Math.min(1.5, k) * e); p.edge += v('edge') * k * e; break;
       case 'pop': p.scale *= Math.max(0, 1 + (springy(x) - 1) * Math.min(1.5, k)); p.paint.push({ f, u: x, n }); break;
-      default: { const part = fxKind(f.k).part, run = { f, u: e, n, x }; if (part === 'border' || part === 'runner' || part === 'echo') { p.own.push(run); if (part === 'border') p.hide = true; } else if (part === 'rest') p.rest.push(run); else p.paint.push({ f, u: e, n }); }
+      default: { const part = fxKind(f.k).part, run = { f, u: e, n, x }; if (part === 'border' || part === 'runner' || part === 'echo') { p.own.push(run); if (part === 'border') p.hide = true; } else if (part === 'rest') p.rest.push(run); else if (part === 'form') { p.form.push(run); p.hide = true; } else p.paint.push({ f, u: e, n }); }
     }
   }
+  // the same mechanism on the way in and on the way out is one thing: until it leaves only the first counts, then only the second
+  for (const list of [p.form, p.rest]) for (const o of [...list]) { if (o.f.side !== 'out') continue; const i = list.find(r => r.f.k === o.f.k && r.f.side !== 'out'); if (i) list.splice(list.indexOf(o.x < 1 ? i : o), 1); }
   if (dated) p.paint.push({ f: dated.f, u: dated.u, n: null }); return p;
 }
 /** A speed ramp and a spring at the start change how far along the way the traveller is. */
@@ -246,7 +269,28 @@ const plane = (l: any) => { if (l.head === 'none' || l.head === 'dot' || l.head 
 const plainText = (l: any) => { l.style.look = 'plain'; };
 const line3 = (l: any) => { l.line = Math.max(3.5, l.line); l.fill = Math.min(l.fill, .12); l.dim = 0; }, full = (l: any) => { l.fill = Math.max(.5, l.fill); }, calm = (l: any) => { l.dim = 0; l.fill = Math.min(l.fill, .08); l.glow = Math.min(l.glow, .3); l.line = Math.min(l.line, 2.5); };
 const air = (l: any) => { lines(l, { dash: 'solid', trail: 0, height: .55, glow: .6 }); l.ghost = false; plane(l); }, still = (l: any) => { land(l); lines(l, { dash: 'solid', trail: 0, glow: .3 }); l.ghost = false; }, old = (l: any) => { lines(l, { color: '#5a2a16', glow: 0, trail: 0, width: 5, height: 0 }); l.ghost = false; oldName(l); }, oldName = (l: any) => { l.style = { ...l.style, font: /[\u0600-\u06ff]/.test(l.text ?? '') ? 'kufi' : 'caslon', look: 'plain', caps: false, tracking: .02 }; };
+const formed = (l: any) => { l.dim = 0; l.glow = Math.min(l.glow, .4); l.fill = Math.min(l.fill, .2); l.inAnim = 'none'; };
 export const PRESETS: Preset[] = [
+  P('mech', 'x-assemble', 'Magnetic assembly', 'Shards of the land are pulled together, faster the closer they come', () => [F('assemble')], formed),
+  P('mech', 'x-cloudbreak', 'Cloud break', 'A closed cloud deck tears open above it', () => [F('cloudbreak')], formed),
+  P('mech', 'x-print', 'Cartographic printing', 'Bare paper, then one ink after another under a roller, until the plates line up', () => [F('print')], formed),
+  P('mech', 'x-fracture', 'Seismic fracture', 'The ground trembles, cracks run along the border and the land around drifts off in plates', () => [F('fracture')], formed),
+  P('mech', 'x-emerge', 'Topographic emergence', 'Lines of real height rise out of a flat plate', () => [F('emerge')], formed),
+  P('mech', 'x-solid', 'Border to solid', 'The outline grows walls, then the top closes', () => [F('solid')], formed),
+  P('mech', 'x-peel', 'Paper peel', 'A paper sheet is pulled off by its corner and shows its back', () => [F('peel')], formed),
+  P('mech', 'x-swarm', 'Particle formation', 'Grains drift, are drawn to their place and settle', () => [F('swarm')], formed),
+  P('mech', 'x-raking', 'Terrain light', 'A low sun climbs over the real mountains, long shadows shorten', () => [F('raking')], formed),
+  P('mech', 'x-mapfold', 'Map unfolding', 'The whole map opens along its creases like a folded sheet', () => [F('mapfold')], formed),
+  P('mech', 'x-network', 'Urban network', 'Towns light up and join, from the capital outwards', () => [F('network')], formed),
+  P('mech', 'x-coastal', 'Coastline discovery', 'First the shoreline, then the land from the coast inwards, then the islands', () => [F('coastal')], formed),
+  P('mech', 'x-construct', 'Blueprint construction', 'Reference lines, corner points, straight edges, then the true border with its measures', () => [F('construct')], formed),
+  P('mech', 'x-engrave', 'Historical engraving', 'Fine burin lines that swell where the map is dark', () => [F('engrave')], formed),
+  P('mech', 'x-depth', 'Depth isolation', 'The far map sinks back out of focus, the land comes to the front', () => [F('depth')], formed),
+  P('mech', 'x-provinces', 'Administrative assembly', 'Its real regions are set down one after the other', () => [F('provinces')], formed),
+  P('mech', 'x-section', 'Terrain cross section', 'The land opens along a line and shows its true height profile', () => [F('section')], formed),
+  P('mech', 'x-contour', 'Contour transformation', 'Lines of equal height build up a stepped model', () => [F('contour')], formed),
+  P('mech', 'x-sew', 'Border stitching', 'A needle sews it onto the map, loose loops pulled tight', () => [F('sew')], formed),
+  P('mech', 'x-puzzle', 'Geographic puzzle', 'Jigsaw pieces are turned and set in place', () => [F('puzzle')], formed),
   P('flight', 'r-classic', 'Classic flight', 'A plane draws a clean arc over a dotted guide', () => [F('bank', { power: .6 })], l => { lines(l, { width: 5, dash: 'solid', height: .35, glow: .6, trail: 0 }); l.ghost = true; plane(l); }),
   P('flight', 'r-arc', 'Cinematic arc', 'A high arc with its shadow on the ground', () => [F('shadowline'), F('bank'), F('ramp', { power: .45 })], l => { lines(l, { width: 6, dash: 'solid', height: .95, glow: 1.2, trail: 0 }); l.ghost = false; plane(l); }, ['air']),
   P('flight', 'r-takeoff', 'Takeoff and landing', 'Climbs, cruises level and comes down again', () => [F('takeoff'), F('landing'), F('shadowline', { power: .8 })], l => { lines(l, { height: .5, trail: 0 }); plane(l); }, ['air']),
@@ -410,7 +454,7 @@ export const PRESETS: Preset[] = [
   { ...P('marker', 'm-sequence', 'Sequential pins', 'All points of the scene drop one after another', () => [F('drop')], l => { l.shape = 'pin'; }), all: true },
   P('marker', 'm-lock', 'Target lock', 'Corners close in on the place', () => [F('fade', { dur: .3 }), F('lock')], l => { l.shape = 'dot'; }),
 ];
-export const presetsFor = (t: Layer['type']) => PRESETS.filter(p => t === 'highlight' && ['border', 'fill', 'focus'].includes(p.cat) || t === 'route' && p.cat === 'flight' || p.cat === 'history' && p.fx(undefined).every(f => fxKind(f.k).for.includes(t)) || p.cat === (t === 'route' ? 'route' : t === 'marker' ? 'marker' : t === 'label' ? 'text' : '') || (p.cat === 'text' && (t === 'image' || t === 'shape') && p.fx().every(f => fxKind(f.k).for.includes(t))));
+export const presetsFor = (t: Layer['type']) => PRESETS.filter(p => t === 'highlight' && ['mech', 'border', 'fill', 'focus'].includes(p.cat) || t === 'route' && p.cat === 'flight' || p.cat === 'history' && p.fx(undefined).every(f => fxKind(f.k).for.includes(t)) || p.cat === (t === 'route' ? 'route' : t === 'marker' ? 'marker' : t === 'label' ? 'text' : '') || (p.cat === 'text' && (t === 'image' || t === 'shape') && p.fx().every(f => fxKind(f.k).for.includes(t))));
 export const suits = (p: Preset, l: Layer) => { if (!presetsFor(l.type).includes(p)) return false; if (l.type !== 'route' || !p.by) return true; const m = l.legs?.length ? l.legs.map(g => travelMode(g.by)) : [l.mode === 'arc' ? 'air' as const : 'road' as const]; return m.some(x => p.by!.includes(x)); };
 /** Adds animations to an element. One that works on the same part takes the place of the old one, the others stay. */
 export function addFx(l: Layer, fx: Fx[], at?: number, dur?: number) {

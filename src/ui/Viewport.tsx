@@ -13,7 +13,7 @@ import type { Cam, Layer, LngLat, RouteLayer, Scene, MotionClip } from '../engin
 import { Lozenge, clock, drag, useSize } from './bits';
 import { addStop } from './Journey';
 import { endFree, endPick, Corners, Sketch, panelAt } from './Story';
-import { addKey, aspect, choose, curCam, curLayer, curScene, editJourney, editLayer, get, holdRoutes, play, prevScene, set, setProp, setView, settleView, useStore, viewDirty, type Tool, editFx, endTrial, curMove, editMove } from './store';
+import { addKey, aspect, choose, curCam, curLayer, curScene, editJourney, editLayer, editScene, get, holdRoutes, play, prevScene, set, setProp, setView, settleView, useStore, viewDirty, type Tool, editFx, endTrial, curMove, editMove } from './store';
 import { fontsReady } from './fonts';
 
 export const live: { stage: Stage | null } = { stage: null };
@@ -99,6 +99,7 @@ export function Viewport() {
       if (!pts.current.has(v.pointerId)) return; pts.current.set(v.pointerId, { x: v.clientX, y: v.clientY });
       if (pts.current.size === 2) { const [a, b] = [...pts.current.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (!pinch) { pinch = d; z0 = curCam().zoom; } moved = true; setView({ zoom: z0 + Math.log2(d / pinch) }); return; }
       if (v.pointerId !== e.pointerId || pinch) return; const dx = (v.clientX - x0) * k, dy = (v.clientY - y0) * k; if (!moved && Math.hypot(dx, dy) < 5) return; moved = true;
+      if (hit?.fix) { if (hit.locked) return; if (get().sel.kind !== 'layer') set({ sel: { kind: 'layer', id: hit.id }, keys: [] }); editScene(x => { const l = x.layers.find(q => q.id === hit.id); if (l?.type === 'label') l.fix = [Math.max(-1, Math.min(1, hit.fix[0] + dx * 2 / (w * k))), Math.max(-1, Math.min(1, hit.fix[1] + dy / 540))]; }, 'fix' + hit.id); return; }
       if (hit) { if (hit.locked) return; const p = panned({ ...c0, lng: hit.lng, lat: hit.lat }, -dx, -dy); if (get().sel.kind !== 'layer') set({ sel: { kind: 'layer', id: hit.id }, keys: [] }); moveTo(hit.id, [p.lng!, p.lat!]); return; }
       const tool = right || v.altKey ? 'free' : s0.tool;
       if (tool === 'free') setView({ bearing: c0.bearing + dx * .22, pitch: c0.pitch - dy * .16 }); else if (tool === 'move') setView(panned(c0, dx, dy)); else if (tool === 'zoom') setView({ zoom: c0.zoom - dy / 160 }); else if (tool === 'rotate') setView({ bearing: c0.bearing + dx * .25 }); else setView({ pitch: c0.pitch - dy * .16 });
@@ -106,7 +107,7 @@ export function Viewport() {
     const up = (v: PointerEvent) => { pts.current.delete(v.pointerId); if (v.pointerId !== e.pointerId) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); if (moved) { settleView(); return; } if (pk && !right) { const p = live.stage?.unproject(fx, fy); if (p) pickStop(pk, p); return; } if (hit) { choose(hit.id, v.shiftKey || v.ctrlKey); return; } if (right) return; const line = onRoute(fx, fy)?.l.id ?? live.stage?.areaAt(fx, fy); if (line && curScene().layers.some(l => l.id === line)) { choose(line, v.shiftKey || v.ctrlKey); set({ ...(curScene().layers.some(l => l.id === line && l.type === 'route' && l.legs) ? { tab: 'journey' as const } : {}) }); } else set({ sel: { kind: 'camera' }, picked: [], keys: [] }); };
     addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   };
-  const pick = (x: number, y: number) => { const s = get(), c = curCam(s), P = projector(c, groundAt(c.lng, c.lat) * 0); let best: any = null, bd = 60; for (const l0 of curScene(s).layers) { const l = l0.anim ? resolve(l0, s.t) : l0; if (l.type !== 'marker' && l.type !== 'label' && l.type !== 'image' && l.type !== 'shape' || l.hidden || s.t < l.start || s.t > l.start + l.dur) continue; const q = P(l.lng, l.lat, live.stage?.elev(l.lng, l.lat) ?? 0); if (!q || !q.vis) continue; const d = Math.hypot((q.x - x) / (l.type === 'label' ? 3 : 1), q.y - (l.type === 'image' ? l.size / l.ratio / 2 + 40 : 0) - y) / (l.type === 'image' ? 2.6 : 1); if (d < bd) { bd = d; best = l; } } return best; };
+  const pick = (x: number, y: number) => { const s = get(), c = curCam(s), P = projector(c, groundAt(c.lng, c.lat) * 0); let best: any = null, bd = 60; for (const l0 of curScene(s).layers) { const l = l0.anim ? resolve(l0, s.t) : l0; if (l.type !== 'marker' && l.type !== 'label' && l.type !== 'image' && l.type !== 'shape' || l.hidden || s.t < l.start || s.t > l.start + l.dur) continue; const q = l.type === 'label' && l.fix ? { x: l.fix[0] * w * 540 / h, y: l.fix[1] * 540, vis: 1 } : P(l.lng, l.lat, live.stage?.elev(l.lng, l.lat) ?? 0); if (!q || !q.vis) continue; const d = Math.hypot((q.x - x) / (l.type === 'label' ? 3 : 1), q.y - (l.type === 'image' ? l.size / l.ratio / 2 + 40 : 0) - y) / (l.type === 'image' ? 2.6 : 1); if (d < bd) { bd = d; best = l; } } return best; };
 
   useEffect(() => {
     const el = host.current!; let end = 0;

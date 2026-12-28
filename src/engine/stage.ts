@@ -1,4 +1,6 @@
 /* One map plus its 2D overlay. The preview and the exporter both use this class, so they match. */
+import { MECH, mechLack, mechNeeds } from './mech';
+import { trouble } from './texture';
 import * as ml from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { Feature } from 'geojson';
@@ -143,12 +145,14 @@ export class Stage {
     for (const raw of all) {
       if (raw.type !== 'highlight') continue; want.add(raw.id); const key = raw.geo ?? raw.place + b, have = this.hl.get(raw.id);
       if (!have || have.key !== key) { const e = { key, ready: false }; this.hl.set(raw.id, e); (raw.geo ? Promise.resolve({ type: 'Feature', properties: {}, geometry: raw.geo } as Feature) : shape(raw.place, b)).then(f => { if (this.hl.get(raw.id) !== e) return; e.ready = true; if (f) this.addShape(raw.id, f); else this.missing.add(raw.id); if (this.cur) { this.highlights(this.cur.scene.layers, b, this.cur.t); m.triggerRepaint(); } }, () => { e.ready = true; this.missing.add(raw.id); }); continue; }
-      if (!have.ready || !m.getSource(`h-${raw.id}-l`)) continue; const l = resolve(raw, t), p = phase(l, t); this.paintShape(l, shown.has(l.id) && !this.pass.bare && (!this.pass.only || this.pass.only(raw)) ? p : { ...p, on: false });
+      if (!have.ready || !m.getSource(`h-${raw.id}-l`)) continue; this.fetches(raw); const l = resolve(raw, t), p = phase(l, t); this.paintShape(l, shown.has(l.id) && !this.pass.bare && (!this.pass.only || this.pass.only(raw)) ? p : { ...p, on: false });
     }
     for (const id of [...this.hl.keys()]) if (!want.has(id)) { this.drop(id); this.hl.delete(id); }
     // the top row of the timeline lies on top here too
     const order = all.filter(l => l.type === 'highlight').map(l => l.id).reverse(), ok = order.filter(id => m.getLayer(`h-${id}-line`)), sig = ok.join(); if (sig !== this.order) { this.order = sig; for (const id of ok) for (const k of PIECES) if (m.getLayer(`h-${id}-${k}`)) m.moveLayer(`h-${id}-${k}`, 'g:clouds'); }
   }
+  /** Heights, inner regions and the like, fetched once before a mechanism that needs them is drawn. */
+  private fetches(l: HighlightLayer) { const f = this.shapes.get(l.id); if (!f || !l.fx?.some(x => MECH[x.k])) return; for (const q of mechNeeds(l, f)) { this.waiting++; void q.catch(() => {}).finally(() => { this.waiting--; this.keptFor = ''; this.refresh(); }); } trouble.say(l.id, mechLack(l, f)); }
   /** Pictures of areas that are being revealed or painted. Each is made once and thrown away with its element. */
   private patches = new Map<string, { p: Patch | null; stale: boolean; on: boolean }>(); private shapes = new Map<string, Feature>();
   private patch(l: HighlightLayer): Patch | null {

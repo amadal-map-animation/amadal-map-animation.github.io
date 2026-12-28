@@ -22,6 +22,8 @@ export function loadPlaces() {
   });
 }
 export const place = (id: string) => byId.get(id);
+/** Every place of a kind. */
+export const places = (t: PlaceType) => index.flatMap(x => x.p.type === t ? [x.p] : []);
 let south = false;
 /** Tells the search and the framing which Morocco the film shows. As one country it reaches from Tangier to Lagouira, and its name stands in the middle of the whole shape. */
 export function followBoundary(b: Boundary) { const m = byId.get('MAR'); if (!m) return; const whole = b === 'mar'; if (whole === south) return; south = whole; Object.assign(m, whole ? { bbox: [-17.1, 20.77, -1.032, 35.927], lng: -9.1, lat: 28.75 } : { bbox: [-17.014, 21.42, -1.032, 35.927], lng: -7.187, lat: 31.651 }); }
