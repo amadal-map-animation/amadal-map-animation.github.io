@@ -130,7 +130,7 @@ export interface Scene {
   /** How the film arrives in this scene from the one before. */
   trans: { kind: TransitionKind; dur: number; dir?: number; power?: number; ease?: 'late' | 'early' | 'pause' | 'rush' };
   /** Camera movements stacked on the camera, in any order. */ moves?: MotionClip[];
-  /** The named part of the film this scene belongs to. */ comp?: string; /** A year that runs while the scene plays. */ year?: { from: number; to: number; show?: boolean }; /** The date track. */ eras?: Era[];
+  /** The named part of the film this scene belongs to. */ comp?: string; /** What the composer chose, so that it can go on from there. */ recipe?: import('./compose').Recipe; /** A year that runs while the scene plays. */ year?: { from: number; to: number; show?: boolean }; /** The date track. */ eras?: Era[];
   thumb?: string; marks?: { t: number; name: string }[]; groups?: { id: string; name: string; shut?: boolean }[];
 }
 /** A piece of sound on the film. Times are seconds of the whole film, not of a scene. The sound itself is kept once, under `file`. */

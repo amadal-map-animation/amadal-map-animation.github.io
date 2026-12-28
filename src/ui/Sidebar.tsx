@@ -1,6 +1,6 @@
 import { deco } from '../engine/paper';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Aperture, BookOpen, Circle, Crosshair, Download, FileDown, Globe2, Image as Img, Layers, MapPin, Mountain, Minus, MoveRight, PenLine, Search, Spline, Square, Trash2, Type, Upload, Waves, Waypoints, X, Pencil } from 'lucide-react';
+import { Aperture, Blend, BookOpen, Circle, Crosshair, Download, FileDown, Globe2, Image as Img, Layers, MapPin, Mountain, Minus, MoveRight, PenLine, Search, Spline, Square, Trash2, Type, Upload, Waves, Waypoints, X, Pencil } from 'lucide-react';
 import { fitZoom } from '../engine/camera';
 import { net } from '../engine/pack';
 import * as D from '../engine/defaults';
@@ -11,6 +11,7 @@ import type { Look, MapColor } from '../engine/types';
 import { uid } from '../engine/types';
 import { Group, Slider, Seg, Toggle, Pick, Pic } from './bits';
 import { JourneyTab } from './Journey';
+import { Compose } from './Compose';
 import { Library } from './Library';
 import { addClip, drawFree, saveGeo } from './Story';
 import { StoryTab } from './Story';
@@ -31,13 +32,13 @@ export function PlaceSearch({ onPick, types, value, placeholder = 'Search a coun
 }
 /** Reads "30.42, -9.60" as a place of its own. */
 export function coords(q: string): Place | null { const m = q.trim().match(/^(-?\d{1,2}(?:\.\d+)?)\s*°?\s*([NS])?\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)\s*°?\s*([EW])?$/i); if (!m) return null; const lat = +m[1] * (/s/i.test(m[2] ?? '') ? -1 : 1), lng = +m[3] * (/w/i.test(m[4] ?? '') ? -1 : 1); if (Math.abs(lat) > 85 || Math.abs(lng) > 180) return null; const name = `${lat.toFixed(4)}, ${lng.toFixed(4)}`; return { type: 'city', id: '', name, names: [name], parent: 'Exact position', lng, lat, w: 0 }; }
-const TABS: [Tab, string, any][] = [['places', 'Places', MapPin], ['journey', 'Journey', Waypoints], ['moves', 'Motion', Aperture], ['story', 'Story', BookOpen], ['elements', 'Elements', PenLine], ['style', 'Map', Layers]];
+const TABS: [Tab, string, any][] = [['places', 'Places', MapPin], ['journey', 'Journey', Waypoints], ['moves', 'Motion', Aperture], ['compose', 'Compose', Blend], ['story', 'Story', BookOpen], ['elements', 'Elements', PenLine], ['style', 'Map', Layers]];
 export function Sidebar() {
   const tab = useStore(s => s.tab);
   return <aside className="panel side" aria-label="Library">
     <PlaceSearch id="find" onPick={p => addPlace(p)} />
     <nav role="tablist">{TABS.map(([id, n, I]) => <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => set({ tab: id })}><I size={17} strokeWidth={1.7} /><span>{n}</span></button>)}</nav>
-    <div className="scroll">{tab === 'places' ? <Places /> : tab === 'journey' ? <JourneyTab /> : tab === 'moves' ? <Library /> : tab === 'story' ? <StoryTab /> : tab === 'elements' ? <Elements /> : <Styles />}</div>
+    <div className="scroll">{tab === 'places' ? <Places /> : tab === 'journey' ? <JourneyTab /> : tab === 'moves' ? <Library /> : tab === 'compose' ? <Compose /> : tab === 'story' ? <StoryTab /> : tab === 'elements' ? <Elements /> : <Styles />}</div>
   </aside>;
 }
 function Places() {

@@ -60,7 +60,7 @@ export async function room(): Promise<{ used: number; most: number; kept: boolea
 export const askToKeep = () => { void navigator.storage?.persisted?.().then(k => k || navigator.storage.persist()).catch(() => {}); };
 export const listProjects = (): Promise<Project[]> => recover().then(() => tx<Project[]>('projects', 'readonly', s => s.getAll())).then(l => l.map(p => { if (p.v === 3) current.add(p.id); return upgrade(p); }).sort((a, b) => b.updated - a.updated), () => []);
 export const deleteProject = (id: string) => { seen.delete(id); return tx('projects', 'readwrite', s => s.delete(id)).catch(() => {}); };
-export interface Preset { id: string; name: string; kind: 'camera' | 'element' | 'style' | 'motion' | 'scene'; data: any }
+export interface Preset { id: string; name: string; kind: 'camera' | 'element' | 'style' | 'motion' | 'scene' | 'recipe'; data: any }
 export const savePreset = (p: Preset) => tx('presets', 'readwrite', s => s.put(p)).catch(() => {});
 export const listPresets = (): Promise<Preset[]> => tx<Preset[]>('presets', 'readonly', s => s.getAll()).catch(() => []);
 export const deletePreset = (id: string) => tx('presets', 'readwrite', s => s.delete(id)).catch(() => {});

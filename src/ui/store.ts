@@ -29,7 +29,7 @@ export type How = 'layer' | 'continue' | 'replace' | 'range' | 'scene' | 'new';
 export type Quality = 'auto' | 'full' | 'half' | 'quarter';
 /** A keyframe: `own` is 'cam' or an element, `ch` the property. */
 export type KeySel = { own: string; ch: string; id: string };
-export type Tab = 'places' | 'journey' | 'moves' | 'elements' | 'story' | 'style';
+export type Tab = 'places' | 'journey' | 'moves' | 'elements' | 'story' | 'style' | 'compose';
 export interface LegState { stage: string; f: number }
 interface S {
   screen: 'start' | 'studio'; project: Project; sceneId: string; t: number; playing: boolean; playFilm: boolean; loop: boolean;
