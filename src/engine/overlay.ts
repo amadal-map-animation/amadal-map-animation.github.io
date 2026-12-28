@@ -8,7 +8,8 @@ import { clamp, lifeDur, lifeStart } from './types';
 import { DEG, RE, attach, flatProjector, heading, projector, radiusPx, type Projector } from './camera';
 import { ahead, arcHeight, arrival, locate, lod, along, progressAt, routeAt, routePath, type Part } from './routes';
 import { active, area, fxV, hasFx, phaseOf, pose, roundOf, springy, warp, type Pose } from './fx';
-import { NOLINE, camel, dhow, kasbah, minaret, seal, wayOver, wayUnder, type Way } from './way';
+import { figure } from './figures';
+import { NOLINE, dhow, kasbah, minaret, seal, wayCompany, wayOver, wayUnder, type Way } from './way';
 import { TYPE, counted, typed, type Setter } from './type';
 import { resolve } from './props';
 import { era, eraMix } from './era';
@@ -98,7 +99,7 @@ function picture(c: DrawCtx, g: G, l: Extract<Layer, { type: 'image' }>, p: Phas
 }
 const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 /** Sets text the way the rest of the film does. Far above the picture stands for: only the second line. */
-const setter = (st: TextStyle, color: string, lightMap: boolean): Setter => ({ font: setFont, rtl, text: (g, str, sub, y) => { if (y > -1e8) { text(g, str, sub, st, 1, 'none', lightMap, 0, y, 'center', color); return; } const s = st.size * .42, H = st.size * 1.12 * str.split('\n').length + s * 1.5; text(g, sub, '', { ...st, size: s, weight: 500, tracking: .04, caps: false }, 1, 'none', lightMap, 0, H / 2 - s * .7, 'center', color); } });
+const setter = (st: TextStyle, color: string, lightMap: boolean): Setter => ({ font: setFont, rtl, text: (g, str, sub, y) => { if (y > -1e8) { text(g, str, sub, st, 1, 'none', lightMap, 0, y, 'center', color); return; } const s = st.size * .42, H = st.size * (st.lead ?? 1.12) * str.split('\n').length + s * 1.5; text(g, sub, '', { ...st, size: s, weight: 500, tracking: .04, caps: false }, 1, 'none', lightMap, 0, H / 2 - s * .7, 'center', color); } });
 /** Lays the drawing plane on the ground around a place, so a text turns, tilts and grows with the map. */
 function lay(c: DrawCtx, P: Projector, g: G, l: { lng: number; lat: number; text: string; sub: string; style: TextStyle }, f: Fx, unit: number) { const o = P(l.lng, l.lat, c.elev(l.lng, l.lat)); if (!o) return; const d = .2, k = Math.cos(l.lat * DEG), e = P(l.lng + d / k, l.lat, 0), n = P(l.lng, l.lat + d, 0); if (!e || !n) return; const km = d * 111.2, s = fxV(f, 'km') * f.power / Math.max(1, width(g, l.text, l.sub, l.style)) / km, m = c.h / 1080 / unit, a = fxV(f, 'turn') * DEG, X = [(e.x - o.x) * s * m, (e.y - o.y) * s * m], Y = [-(n.x - o.x) * s * m, -(n.y - o.y) * s * m]; g.transform(X[0], X[1], Y[0], Y[1], 0, 0); g.rotate(a); }
 let copy: HTMLCanvasElement | null = null;
@@ -134,11 +135,11 @@ const rtl = (s: string) => /^[^A-Za-z\u00c0-\u058f\u2d30-\u2d7f]*[\u0590-\u08ff\
 function callout(g: G, f: Fx, u: number, str: string, sub: string, st: TextStyle, color: string, lightMap: boolean) {
   const x = fxV(f, 'x'), y = -fxV(f, 'y'), col = f.color ?? '#F5C542', a = clamp(u / .45, 0, 1), b = clamp((u - .35) / .45, 0, 1), k = clamp((u - .5) / .5, 0, 1), side = x < 0 ? -1 : 1, sty = st.look === 'tag' ? { ...st, look: 'plain' as const } : st, w = width(g, str, sub, sty) + 18;
   g.save(); g.strokeStyle = lightMap ? '#101B2A' : col; g.lineWidth = 2.5; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 5; g.beginPath(); g.moveTo(0, 0); g.lineTo(x * a, y * a); if (b > 0) g.lineTo(x + side * w * b, y); g.stroke(); g.shadowBlur = 0; dot(g, 0, 0, 5 * clamp(u * 6, 0, 1), col); g.restore();
-  if (k > 0) { const H = st.size * 1.12 * str.split('\n').length + (sub ? st.size * .63 : 0); g.save(); g.beginPath(); g.rect(x + (side > 0 ? -4 : -w - 4), y - H - 40, w + 8, H + 38); g.clip(); g.globalAlpha *= k; text(g, str, sub, sty, 1, 'none', lightMap, x + side * w / 2, y - H / 2 - 8 + (1 - (1 - (1 - k) ** 3)) * H, 'center', color); g.restore(); }
+  if (k > 0) { const H = st.size * (st.lead ?? 1.12) * str.split('\n').length + (sub ? st.size * .63 : 0); g.save(); g.beginPath(); g.rect(x + (side > 0 ? -4 : -w - 4), y - H - 40, w + 8, H + 38); g.clip(); g.globalAlpha *= k; text(g, str, sub, sty, 1, 'none', lightMap, x + side * w / 2, y - H / 2 - 8 + (1 - (1 - (1 - k) ** 3)) * H, 'center', color); g.restore(); }
 }
 /** An upright bar grows, then the name and the second line slide out from behind it. Right-to-left scripts slide the other way. */
 function lower(g: G, str: string, sub: string, st: TextStyle, f: Fx, u: number, color: string, lightMap: boolean) {
-  const W = width(g, str, sub, st), n = str.split('\n').length, H1 = st.size * 1.12 * n, H = H1 + (sub ? st.size * .75 : 0), a = clamp(u / .35, 0, 1), k1 = clamp((u - .25) / .5, 0, 1), k2 = clamp((u - .45) / .55, 0, 1), e = (k: number) => 1 - (1 - k) ** 3, side = rtl(str) ? -1 : 1, bar = Math.max(5, st.size * .11), gap = bar + st.size * .28, L = -(W + gap) / 2 * side, col = f.color ?? '#F5C542';
+  const W = width(g, str, sub, st), n = str.split('\n').length, H1 = st.size * (st.lead ?? 1.12) * n, H = H1 + (sub ? st.size * .75 : 0), a = clamp(u / .35, 0, 1), k1 = clamp((u - .25) / .5, 0, 1), k2 = clamp((u - .45) / .55, 0, 1), e = (k: number) => 1 - (1 - k) ** 3, side = rtl(str) ? -1 : 1, bar = Math.max(5, st.size * .11), gap = bar + st.size * .28, L = -(W + gap) / 2 * side, col = f.color ?? '#F5C542';
   g.save(); g.fillStyle = col; const hh = (H + st.size * .2) * e(a); g.fillRect(side > 0 ? L : L - bar, -hh / 2, bar, hh); const slide = (k: number, y: number, h: number, draw: (x: number) => void) => { if (k <= 0) return; g.save(); g.beginPath(); g.rect(side > 0 ? L + gap - 6 : L - gap - W - 60, y - 14, W + 66, h + 28); g.clip(); g.globalAlpha *= Math.min(1, k * 2); draw((1 - e(k)) * -(W + 20) * side); g.restore(); };
   const cx = L + (gap + W / 2) * side, wide = (s: string, z: TextStyle) => width(g, s, '', z), edge = (w: number) => side > 0 ? L + gap + w / 2 : L - gap - w / 2; void cx; slide(k1, -H / 2, H1, x => text(g, str, '', st, 1, 'none', lightMap, edge(wide(str, st)) + x, -H / 2 + H1 / 2, 'center', color)); if (sub) { const z = { ...st, size: st.size * .46, weight: 500, tracking: .04, caps: false }; slide(k2, -H / 2 + H1, st.size * .7, x => text(g, sub, '', z, 1, 'none', lightMap, edge(wide(sub, z)) + x, -H / 2 + H1 + st.size * .4, 'center', color)); } g.restore();
 }
@@ -171,7 +172,7 @@ export function vignette(g: G, w: number, h: number, v: number) {
 /** Width and height of an element in frame pixels, for its anchor, for picking it up and for the outline around it. */
 export function extent(g: G, l: Layer): [number, number] {
   if (l.type === 'image') return [l.size, l.size / l.ratio]; if (l.type === 'shape') return [l.w, l.form === 'rect' ? l.h : Math.max(30, l.stroke * 6)]; if (l.type !== 'label' && l.type !== 'marker') return [0, 0]; const st = l.style, f = face(st); g.save(); g.letterSpacing = `${st.tracking * st.size}px`; g.font = `${st.weight} ${st.size}px ${f.css}${FALLBACK}`; g.fontStretch = f.stretch;
-  const ls = (st.caps ? l.text.toLocaleUpperCase() : l.text).split('\n'), w = Math.max(...ls.map(x => g.measureText(x).width)); g.restore(); return l.type === 'label' ? [w, st.size * 1.12 * ls.length + (l.sub ? st.size * .63 : 0)] : [l.size + (l.text ? w * 2 : 0), Math.max(l.size, st.size)];
+  const ls = (st.caps ? l.text.toLocaleUpperCase() : l.text).split('\n'), w = Math.max(...ls.map(x => g.measureText(x).width)); g.restore(); return l.type === 'label' ? [w, st.size * (st.lead ?? 1.12) * ls.length + (l.sub ? st.size * .63 : 0)] : [l.size + (l.text ? w * 2 : 0), Math.max(l.size, st.size)];
 }
 const rr = (g: G, x: number, y: number, w: number, h: number, r: number) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
 function dot(g: G, x: number, y: number, r: number, c: string) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill(); }
@@ -199,22 +200,22 @@ function marker(g: G, shape: string, z: number, color: string, p: Phase, left: n
 
 function text(g: G, str: string, sub: string, st: TextStyle, k: number, anim: string, lightMap: boolean, x: number, y: number, align: 'left' | 'center', color: string, z?: Pose | null) {
   if (z?.space) st = { ...st, tracking: st.tracking + z.space }; const f = face(st), set = (size: number, weight: number, tr: number) => { g.letterSpacing = `${tr * size}px`; g.font = `${weight} ${size}px ${f.css}${FALLBACK}`; g.fontStretch = f.stretch; };
-  const lines = (st.caps ? str.toLocaleUpperCase() : str).split('\n'), lh = st.size * 1.12, ss = st.size * .42;
+  const lines = (st.caps ? str.toLocaleUpperCase() : str).split('\n'), lh = st.size * (st.lead ?? 1.12), ss = st.size * .42;
   set(st.size, st.weight, st.tracking); g.textBaseline = 'middle'; g.textAlign = 'left';
   const tr = st.tracking * st.size, ws = lines.map(l => g.measureText(l).width - tr); let W = Math.max(...ws), H = lh * lines.length;
   let sw = 0; if (sub) { set(ss, 500, .04); sw = g.measureText(sub).width; W = Math.max(W, sw); H += ss * 1.5; }
-  const L = align === 'center' ? x - W / 2 : x, T = y - H / 2, light = lum(color) > .55;
+  const lx = (i: number) => align !== 'center' ? L : st.align === 'left' ? L : st.align === 'right' ? L + W - ws[i] : x - ws[i] / 2; const L = align === 'center' ? x - W / 2 : x, T = y - H / 2, light = lum(color) > .55;
   g.save();
   if (anim === 'draw' && k < 1) { const e = 1 - (1 - k) ** 2; g.beginPath(); g.rect(L - 40, T - 60, (W + 80) * e, H + 120); g.clip(); }
   if (st.look === 'tag') {
-    const px = st.size * .55, py = st.size * .3; g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 24; g.fillStyle = 'rgba(16,27,42,.82)'; rr(g, L - px, T - py, W + px * 2, H + py * 2, st.size * .28); g.fill(); g.restore();
+    const px = st.size * .55, py = st.size * .3; g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 24; g.fillStyle = st.back ?? 'rgba(16,27,42,.82)'; rr(g, L - px, T - py, W + px * 2, H + py * 2, st.size * .28); g.fill(); g.restore();
     g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 1.5; g.stroke();
-  } else { g.shadowColor = light ? 'rgba(4,10,20,.75)' : 'rgba(255,255,255,.7)'; g.shadowBlur = st.size * .35; }
-  const put = (s: string, X: number, Y: number, c: string) => { g.fillStyle = c; g.direction = rtl(s) ? 'rtl' : 'ltr'; g.fillText(s, X, Y); if (st.look !== 'tag') g.fillText(s, X, Y); };
+  } else { g.shadowColor = light ? 'rgba(4,10,20,.75)' : 'rgba(255,255,255,.7)'; g.shadowBlur = st.size * .35 * Math.min(3, st.shade ?? 1); if (st.shade === 0) g.shadowColor = 'transparent'; }
+  const put = (s: string, X: number, Y: number, c: string) => { g.fillStyle = c; g.direction = rtl(s) ? 'rtl' : 'ltr'; if (st.edge) { g.lineJoin = 'round'; g.lineWidth = st.edge * st.size * 2; g.strokeStyle = st.edgeColor ?? '#101B2A'; g.strokeText(s, X, Y); } g.fillText(s, X, Y); if (st.look !== 'tag') g.fillText(s, X, Y); };
   set(st.size, st.weight, st.tracking);
-  const ink = st.look === 'tag' && !light ? '#E8EDF2' : color, pen = z?.letters; if (pen) { reveal(g, lines, pen, i => align === 'center' ? x - ws[i] / 2 : L, i => T + lh * (i + .5), ws, st, (s, X, Y) => put(s, X, Y, ink), ink); if (sub) g.globalAlpha *= clamp(pen.f * 3 - 2, 0, 1); }
-  else lines.forEach((l, i) => put(l, align === 'center' ? x - ws[i] / 2 : L, T + lh * (i + .5), ink));
-  if (sub) { set(ss, 500, .04); g.globalAlpha *= .85; put(sub, align === 'center' ? x - sw / 2 : L, T + lh * lines.length + ss * .8, st.look === 'tag' && !light ? '#E8EDF2' : color); }
+  const ink = st.look === 'tag' && !light ? '#E8EDF2' : color, pen = z?.letters; if (pen) { reveal(g, lines, pen, lx, i => T + lh * (i + .5), ws, st, (s, X, Y) => put(s, X, Y, ink), ink); if (sub) g.globalAlpha *= clamp(pen.f * 3 - 2, 0, 1); }
+  else lines.forEach((l, i) => put(l, lx(i), T + lh * (i + .5), ink));
+  if (sub) { set(ss, 500, .04); g.globalAlpha *= .85; put(sub, align !== 'center' || st.align === 'left' ? L : st.align === 'right' ? L + W - sw : x - sw / 2, T + lh * lines.length + ss * .8, st.look === 'tag' && !light ? '#E8EDF2' : color); }
   g.restore(); void lightMap;
 }
 
@@ -285,7 +286,7 @@ function route(c: DrawCtx, P: Projector, l: RouteLayer, p: Phase, m: number) {
     g.save(); g.translate(s.x, s.y); g.scale(m, m); g.globalAlpha = base * a * s.vis * k; const b = back(k); g.save(); g.scale(b, b); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 8; dot(g, 0, 0, 10, '#fff'); g.shadowBlur = 0; dot(g, 0, 0, 6.5, l.legs?.[Math.min(i, l.legs.length - 1)]?.color ?? l.color); g.restore();
     if (q.name) text(g, q.name, '', l.style, k, 'none', c.lightMap, 0, -l.style.size * 1.15 - 8, 'center', c.lightMap && l.style.look === 'plain' ? '#1b2533' : '#ffffff'); g.restore();
   });
-  const part = r.parts[here.i], head = part.leg?.head ?? l.head; if ((!only || only === 'head') && head !== 'none') wayOver(way, fx, (d, side, k) => { if (d <= 0 && f > .02 && head !== 'camel') return; const q = place(d), e = total * .008, x = place(d - e), y = place(d + e); if (!q || !x || !y) return; const ang = Math.atan2(y.y - x.y, y.x - x.x) + (l.headRot ?? 0) * DEG, z = Math.max(1, way.w / m / 5) * m * (l.headScale ?? 1) * k; g.save(); g.translate(q.x - Math.sin(ang) * side * z, q.y + Math.cos(ang) * side * z); g.globalAlpha = base * a * (l.headFade ?? 1); glyph(g, head, ang, l, z, 0, d / total * 400 + side); g.restore(); });
+  const part = r.parts[here.i], head = part.leg?.head ?? l.head; const band = fxOf('company'); if (band && (!only || only === 'head')) wayCompany(way, band, base * a); if ((!only || only === 'head') && head !== 'none') wayOver(way, fx, (d, side, k) => { if (d <= 0 && f > .02 && head !== 'camel') return; const q = place(d), e = total * .008, x = place(d - e), y = place(d + e); if (!q || !x || !y) return; const ang = Math.atan2(y.y - x.y, y.x - x.x) + (l.headRot ?? 0) * DEG, z = Math.max(1, way.w / m / 5) * m * (l.headScale ?? 1) * k; g.save(); g.translate(q.x - Math.sin(ang) * side * z, q.y + Math.cos(ang) * side * z); g.globalAlpha = base * a * (l.headFade ?? 1); glyph(g, head, ang, l, z, 0, d / total * 400 + side); g.restore(); });
   const tip = fxOf('tip'); if (tip && (!only || only === 'head') && f > 0 && f < 1 && part.pts.length > 1) { const q = proj(along(part, here.d), alt(part, here.d, part.leg?.height ?? l.height)); if (q && q.vis > .5) { const R = (part.leg?.width ?? l.width) * m * 3.4 * tip.power, col = tip.color ?? l.color, z = g.createRadialGradient(q.x, q.y, 0, q.x, q.y, R); z.addColorStop(0, '#fff'); z.addColorStop(.22, 'rgba(255,255,255,.95)'); z.addColorStop(.4, rgba(col, .6)); z.addColorStop(1, rgba(col, 0)); g.fillStyle = z; g.beginPath(); g.arc(q.x, q.y, R, 0, 7); g.fill(); } }
   if (head !== 'none' && !fan && (!only || only === 'head') && part.pts.length > 1 && (f > 0 || l.legs) && (f < 1 || head !== 'dot')) {
     // direction comes from two points a fixed distance apart on screen, so bends turn it smoothly and it never flips
@@ -310,7 +311,7 @@ const TRAIN = 'M34 0C33-6 28-8.500 20-8.500L-30-8.500C-32-8.500-33-7-33-5.500L-3
 const PAPER = 'M30 0L-22-19-11-3-22-1-22 1-11 3-22 19Z';
 let glyphs: Record<string, Path2D> | null = null;
 function glyph(g: G, kind: Head, ang: number, l: RouteLayer, s: number, lean = 0, ph = 0) {
-  if (kind === 'camel' || kind === 'sail') { const back = Math.cos(ang) < 0 ? -1 : 1, ink = lum(l.color) < .45 ? l.color : '#3a2413'; g.save(); g.scale(back, 1); g.rotate(clamp(Math.asin(Math.sin(ang)) * .35, -.3, .3)); if (kind === 'camel') camel(g, s * 1.05, ph, ink, '#a8432d'); else dhow(g, s * 1.15, ph * .12, ink, '#f3e6c6'); g.restore(); return; }
+  if (kind === 'camel' || kind === 'sail') { const back = Math.cos(ang) < 0 ? -1 : 1, ink = lum(l.color) < .45 ? l.color : '#3a2413'; g.save(); g.scale(back, 1); g.rotate(clamp(Math.asin(Math.sin(ang)) * .35, -.3, .3)); if (kind === 'camel') { g.scale(s * 1.05, s * 1.05); figure(g as any, 'camel', ph * 3.4, { ink, cloth: '#a8432d', seed: 1 }, { shadow: .22 }); } else dhow(g, s * 1.15, ph * .12, ink, '#f3e6c6'); g.restore(); return; }
   const im = kind === 'icon' && l.icon ? image(l.icon) : null; if (im) { if (im.complete && im.naturalWidth) { const w = 54 * s, h = w * im.naturalHeight / im.naturalWidth; if (l.headShadow !== false) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 14; } g.rotate(ang); if (Math.abs(ang) > Math.PI / 2) g.scale(1, -1); g.drawImage(im, -w / 2, -h / 2, w, h); } return; }
   if (kind === 'dot' || kind === 'icon') { g.shadowColor = l.color; g.shadowBlur = 18; dot(g, 0, 0, 9 * s, '#fff'); return; }
   if (kind === 'walk') { if (l.headShadow !== false) { g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 12; } dot(g, 0, 0, 15 * s, '#101B2A'); g.shadowBlur = 0; dot(g, 0, 0, 13.5 * s, '#fff'); g.save(); g.scale(s, s); g.strokeStyle = '#101B2A'; g.lineWidth = 2.6; g.beginPath(); const k = Math.cos(ang) < 0 ? -1 : 1; g.scale(k, 1); g.moveTo(.5, -3.500); g.lineTo(-.5, 2); g.lineTo(3, 5); g.lineTo(3.500, 9); g.moveTo(-.5, 2); g.lineTo(-3.500, 8.500); g.moveTo(.5, -3); g.lineTo(4.500, 0); g.moveTo(.3, -3); g.lineTo(-4, -.5); g.stroke(); dot(g, 1.200, -7.500, 2.300, '#101B2A'); g.restore(); return; }

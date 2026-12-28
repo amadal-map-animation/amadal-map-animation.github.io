@@ -80,7 +80,7 @@ export interface HighlightLayer extends LayerBase { type: 'highlight'; place: st
   /** A picture used as its flag, instead of the country's own. */ flag?: string;
   progress?: number; extrude?: number; dash?: 'solid' | 'dashed'; shadow?: number; /** Border colour, when it differs from the fill. */ lineColor?: string }
 export type FontId = 'archivo' | 'wide' | 'caslon' | 'kufi';
-export interface TextStyle { font: FontId; size: number; weight: number; tracking: number; caps: boolean; look: 'plain' | 'tag'; /** A font installed on this computer, by name. */ family?: string }
+export interface TextStyle { font: FontId; size: number; weight: number; tracking: number; caps: boolean; look: 'plain' | 'tag'; /** A font installed on this computer, by name. */ family?: string; /** Height of a line, 1.12 of the size when not set. */ lead?: number; align?: 'left' | 'center' | 'right'; /** Outline around the letters: share of the size, and its colour. */ edge?: number; edgeColor?: string; /** Strength of the shadow, 1 when not set. */ shade?: number; /** Colour of the background. */ back?: string }
 export interface MarkerLayer extends LayerBase { type: 'marker'; lng: number; lat: number; shape: 'pulse' | 'pin' | 'dot' | 'target' | 'ink' | 'kasbah' | 'minaret' | 'rose' | 'seal'; size: number; text: string; style: TextStyle }
 export interface LabelLayer extends LayerBase { type: 'label'; lng: number; lat: number; /** Stays at this place in the frame, -1 to 1 across and down, instead of on the ground. */ fix?: [number, number]; text: string; sub: string; /** While it shows, the same name on a point or a stop steps back. */ lead?: boolean; style: TextStyle }
 export type Transport = 'plane' | 'car' | 'bus' | 'moto' | 'bike' | 'walk' | 'train' | 'ship';
