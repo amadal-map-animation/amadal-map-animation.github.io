@@ -1,4 +1,5 @@
 /* The story tools: dates, tables, outlines, the catalogue and carrying a scene elsewhere. */
+import { footing, trust } from '../src/engine/era';
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import '../src/engine/overlay';
@@ -46,6 +47,7 @@ describe('tables', () => {
 describe('outlines', () => {
   it('joins neighbours and cuts a hole', () => { const j = join(square(0, 0, 2), square(2, 0, 2)); expect(multi(j).length).toBe(1); const h = cut(square(0, 0, 4), square(1, 1, 1))!; expect(multi(h)[0].length).toBe(2); });
   it('moves, adds and drops corners and keeps every ring closed', () => { const h = cut(square(0, 0, 4), square(1, 1, 1))!, c = corners(h), hole = c.find(x => x.ring === 1)!; const m = moveCorner(h, hole, [1.2, 1.2]), r = multi(m)[0][1]; expect(r[0]).toEqual(r[r.length - 1]); expect(corners(addCorner(h, hole, [1.5, .9])).length).toBe(c.length + 1); expect(corners(dropCorner(h, hole)).length).toBe(c.length - 1); });
+  it('never claims more for a date than its weakest part carries', () => { const e = D.eraOf('1147', 0, { sure: 'sourced', source: 'A chronicle', until: '1160', unsure: 'give or take a year' }), h = (x = {}) => D.highlight('', 'Land', 0, 5, { geo: square(0, 0, 1), when: [e.id], ...x }); expect(trust(e, [])).toBe('sourced'); expect(trust(e, [h()])).toBe('user'); expect(trust(e, [h({ sure: 'approx' })])).toBe('approx'); expect(trust(e, [h({ sure: 'sourced' })])).toBe('approx'); expect(trust(e, [h({ sure: 'sourced', source: 'An atlas' })])).toBe('sourced'); expect(trust(e, [h({ when: ['other'] })])).toBe('sourced'); expect(trust({ ...e, source: ' ' }, [])).toBe('approx'); expect(trust(D.eraOf('1000', 0), [])).toBe('example'); expect(footing(e, [])).toBe('Verified historical data. 1147 to 1160, give or take a year. A chronicle'); });
   it('gives drawn areas back as GeoJSON with their dates', () => { const s = D.scene('x', { lng: 0, lat: 0, zoom: 3, pitch: 0, bearing: 0, roll: 0, fov: 30 }, 5); s.eras = [D.eraOf('1100', 0, { sure: 'example' })]; s.layers = [D.highlight('', 'Land', 0, 5, { geo: square(0, 0, 1), when: [s.eras[0].id] })]; const g = toGeo(s, () => null); expect(g.features[0].geometry).toEqual(square(0, 0, 1)); expect(g.features[0].properties).toMatchObject({ name: 'Land', dates: ['1100'] }); });
 });
 describe('your own templates', () => {

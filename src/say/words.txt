@@ -1,0 +1,1270 @@
+Favourite {}|أضف إلى المفضلة: {}|Favori : {}
+Preview {}|معاينة {}|Aperçu de {}
+Stop the preview of {}|أوقف معاينة {}|Arrêter l’aperçu de {}
+Look closer at {}|نظرة أقرب على {}|Voir {} de plus près
+Compare {}|قارن {}|Comparer {}
+Leave out {}|أزل {}|Retirer {}
+Select {}|اختر {}|Sélectionner {}
+Draw another {}|اختيار آخر لـ {}|Tirer au sort : {}
+Another {}|غيره: {}|Autre choix : {}
+Put {} back|أرجع {}|Rétablir {}
+Lock {}|ثبّت {}|Verrouiller {}
+Unlock {}|ألغ تثبيت {}|Déverrouiller {}
+Keyframe {}|مفتاح حركة: {}|Image clé : {}
+{} value|قيمة {}|Valeur : {}
+Search {} templates, like "border" or "قافلة"|ابحث في {} قالبا، مثل «حدود» أو «قافلة»|Chercher parmi {} modèles, comme « border » ou « قافلة »
+Filters, {} set|المرشحات، {} مفعّلة|Filtres, {} actifs
+Show all {}|أظهر الكل ({})|Tout afficher ({})
+{} to compare|{} للمقارنة|{} à comparer
+Shuffle {} selected|بدّل {} مختارة|Mélanger {} choix
++{} more|{} أخرى|{} de plus
+km|كم|km
+km up|كم ارتفاعا|km d’altitude
+Move|تحريك|Déplacer
+Move (H)|تحريك (H)|Déplacer (H)
+Zoom|تقريب|Zoom
+Zoom (Z)|تقريب (Z)|Zoom (Z)
+Rotate|تدوير|Tourner
+Rotate (R)|تدوير (R)|Tourner (R)
+Tilt|إمالة|Incliner
+Tilt (T)|إمالة (T)|Incliner (T)
+Auto|تلقائي|Auto
+Auto keyframe is on: moving the map records keyframes at the playhead (A)|التسجيل التلقائي يعمل: تحريك الخريطة يسجّل مفاتيح عند المؤشر (A)|Enregistrement automatique actif : bouger la carte crée des images clés (A)
+Auto keyframe is off: moving the map only looks around (A)|التسجيل التلقائي متوقف: تحريك الخريطة للنظر فقط (A)|Enregistrement automatique coupé : bouger la carte ne fait que regarder (A)
+Look around|تجوّل بالنظر|Regarder autour
+Look around without recording anything (N)|تجوّل دون تسجيل أي شيء (N)|Regarder sans rien enregistrer (N)
+Keyframe|مفتاح حركة|Image clé
+Save this camera position on the timeline (K)|احفظ موضع الكاميرا على الخط الزمني (K)|Garder cette position de caméra (K)
+Camera tools|أدوات الكاميرا|Outils caméra
+Preview|المعاينة|Aperçu
+Full|كاملة|Pleine
+Half|نصف|Moitié
+Quarter|ربع|Quart
+Preview quality|جودة المعاينة|Qualité de l’aperçu
+Only for the preview. The exported film is always full quality.|للمعاينة فقط. الفيلم المصدَّر بجودة كاملة دائما.|Pour l’aperçu seulement. Le film exporté est toujours en pleine qualité.
+Resize the timeline|غيّر حجم الخط الزمني|Redimensionner la chronologie
+Scene|مشهد|Scène
+Only the scene you are working on|المشهد الذي تعمل عليه فقط|Seulement la scène en cours
+Film|الفيلم|Film
+All scenes one after another|كل المشاهد متتابعة|Toutes les scènes à la suite
+Drag to resize this column|اسحب لتغيير عرض العمود|Glisser pour élargir la colonne
+Drag to change the scene length|اسحب لتغيير مدة المشهد|Glisser pour changer la durée de la scène
+Scene end|نهاية المشهد|Fin de la scène
+Show each camera property|أظهر كل خصائص الكاميرا|Montrer chaque réglage de caméra
+Move the map to set the first keyframe|حرّك الخريطة لوضع أول مفتاح|Bougez la carte pour poser la première image clé
+Timeline|الخط الزمني|Chronologie
+scene|مشهد|scène
+scenes|مشاهد|scènes
+Previous keyframe ([)|المفتاح السابق ([)|Image clé précédente ([)
+Previous keyframe|المفتاح السابق|Image clé précédente
+Next keyframe (])|المفتاح التالي (])|Image clé suivante (])
+Next keyframe|المفتاح التالي|Image clé suivante
+Start (Home)|البداية (Home)|Début (Home)
+Go to start|إلى البداية|Aller au début
+Play or pause (Space)|تشغيل أو إيقاف (المسافة)|Lire ou pause (Espace)
+Play|تشغيل|Lire
+Pause|إيقاف|Pause
+End|النهاية|Fin
+Go to end|إلى النهاية|Aller à la fin
+Loop|تكرار|Boucle
+Loop. Press I and O to loop only a part.|تكرار. اضغط I ثم O لتكرار جزء فقط.|Boucle. I et O pour ne boucler qu’une partie.
+Select (V)|تحديد (V)|Sélection (V)
+Select tool|أداة التحديد|Outil de sélection
+Razor (C). Click a piece to cut it, with Shift to cut every row.|المقص (C). انقر قطعة لقصها، ومع Shift لقص كل الصفوف.|Rasoir (C). Cliquez pour couper, avec Maj pour couper toutes les pistes.
+Razor tool|أداة القص|Outil rasoir
+Timeline tool|أداة الخط الزمني|Outil de chronologie
+Cut all|قص الكل|Tout couper
+Cut every unlocked row at the playhead (Ctrl Shift K)|قص كل الصفوف غير المقفلة عند المؤشر (Ctrl Shift K)|Couper toutes les pistes libres (Ctrl Maj K)
+Snapping|الالتصاق|Magnétisme
+Marker at the playhead (M)|علامة عند المؤشر (M)|Repère à cet instant (M)
+Add marker|أضف علامة|Ajouter un repère
+Graph|المنحنى|Courbes
+Graph editor (G)|محرر المنحنيات (G)|Éditeur de courbes (G)
+Zoom out|تصغير|Dézoomer
+Zoom timeline out|تصغير الخط الزمني|Dézoomer la chronologie
+Zoom in. Ctrl and scroll zooms at the pointer.|تكبير. Ctrl مع العجلة يكبّر عند المؤشر.|Zoomer. Ctrl et molette zooment sous le pointeur.
+Zoom timeline in|تكبير الخط الزمني|Zoomer la chronologie
+Fit|ملاءمة|Ajuster
+Zoom to the selection (\). Again to see everything.|تكبير على المحدد (\). مرة أخرى لرؤية الكل.|Zoom sur la sélection (\). Encore une fois pour tout voir.
+Row height|ارتفاع الصف|Hauteur des pistes
+Make the timeline large|كبّر الخط الزمني|Agrandir la chronologie
+Maximise timeline|كبّر الخط الزمني|Agrandir la chronologie
+Sound|الصوت|Son
+Add a voice-over or music. MP3, WAV, M4A or OGG.|أضف تعليقا صوتيا أو موسيقى. MP3 أو WAV أو M4A أو OGG.|Ajouter une voix ou une musique. MP3, WAV, M4A ou OGG.
+Add a sound|أضف صوتا|Ajouter un son
+Add a voice-over or music|أضف تعليقا صوتيا أو موسيقى|Ajouter une voix ou une musique
+Already have a project?|لديك مشروع من قبل؟|Vous avez déjà un projet ?
+Pick up where you left off|تابع من حيث توقفت|Reprendre où vous en étiez
+Open a project file|افتح ملف مشروع|Ouvrir un fichier projet
+Maps Animation|تحريك الخرائط|Maps Animation
+Every map tells a story.|كل خريطة تحكي قصة.|Chaque carte raconte une histoire.
+Pick how yours begins. You can change everything afterwards.|اختر كيف تبدأ قصتك. يمكنك تغيير كل شيء لاحقا.|Choisissez le début de la vôtre. Tout reste modifiable ensuite.
+What happens next?|ماذا يحدث بعد ذلك؟|Que se passe-t-il ensuite ?
+Pick how the next scene should tell it. It joins the film after the current one.|اختر كيف يحكي المشهد التالي. سيأتي بعد المشهد الحالي.|Choisissez comment la scène suivante le raconte. Elle vient après la scène en cours.
+Back to the film|عودة إلى الفيلم|Retour au film
+Search templates|ابحث في القوالب|Chercher un modèle
+Filters|المرشحات|Filtres
+Hide similar variations|أخف القوالب المتشابهة|Masquer les variantes proches
+All|الكل|Tous
+Favourites|المفضلة|Favoris
+Recently used|المستعملة حديثا|Utilisés récemment
+Recent|الحديثة|Récents
+Yours|قوالبك|Les vôtres
+Collections|المجموعات|Collections
+Open a finished example|افتح مثالا جاهزا|Ouvrir un exemple terminé
+The Almohads|الموحدون|Les Almohades
+History on paper, 26 s|تاريخ على ورق، 26 ث|Histoire sur papier, 26 s
+Châu Phong, Vietnam|شاو فونغ، فيتنام|Châu Phong, Vietnam
+Search and reveal, 14 s|بحث ثم كشف، 14 ث|Recherche et révélation, 14 s
+The Strait of Gibraltar|مضيق جبل طارق|Le détroit de Gibraltar
+A width and its trade, 10 s|عرض المضيق وتجارته، 10 ث|Une largeur et son commerce, 10 s
+From a table to a map|من جدول إلى خريطة|Du tableau à la carte
+Made-up numbers, 10 s|أرقام للمثال فقط، 10 ث|Chiffres inventés, 10 s
+An empire, 1100 to 1250|إمبراطورية، من 1100 إلى 1250|Un empire, de 1100 à 1250
+Illustrative borders, 13 s|حدود توضيحية، 13 ث|Frontières illustratives, 13 s
+Language|اللغة|Langue
+Language of the interface|لغة الواجهة|Langue de l’interface
+Light on the computer|خفيف على الحاسوب|Léger pour l’ordinateur
+Medium load|حمل متوسط|Charge moyenne
+Heavy, slower to export|ثقيل، تصديره أبطأ|Lourd, export plus lent
+Look closer, on a place of your choice|نظرة أقرب، على مكان تختاره|Voir de plus près, sur le lieu de votre choix
+Compare side by side|قارن جنبا إلى جنب|Comparer côte à côte
+Press the star on a template to keep it here.|اضغط النجمة على قالب ليبقى هنا.|Cliquez sur l’étoile d’un modèle pour le garder ici.
+What you use shows up here.|ما تستعمله يظهر هنا.|Ce que vous utilisez apparaît ici.
+Build a scene, then choose "Save as a template" from its menu on the timeline. It will ask for a new place each time.|أنشئ مشهدا ثم اختر «احفظ كقالب» من قائمته على الخط الزمني. سيسألك عن مكان جديد كل مرة.|Créez une scène, puis « Enregistrer comme modèle » dans son menu. Il demandera un nouveau lieu à chaque fois.
+Nothing fits all of these filters. Clear one of them.|لا شيء يناسب كل هذه المرشحات. أزل أحدها.|Rien ne correspond à tous ces filtres. Retirez-en un.
+No template by that name. Try a place, an effect or an Arabic word.|لا يوجد قالب بهذا الاسم. جرّب مكانا أو تأثيرا.|Aucun modèle de ce nom. Essayez un lieu ou un effet.
+Character|الطابع|Caractère
+Any|الكل|Tous
+Travel|سفر|Voyage
+Data|بيانات|Données
+Camera|الكاميرا|Caméra
+Stands still|ثابتة|Immobile
+Moves closer|تقترب|Se rapproche
+Moves away|تبتعد|S’éloigne
+Travels|تنتقل|Voyage
+Turns|تدور|Tourne
+Looks from the side|تنظر من الجانب|Vue de côté
+Works on|يعمل على|Pour
+One place|مكان واحد|Un lieu
+A country or region|بلد أو جهة|Un pays ou une région
+Two places|مكانان|Deux lieux
+A list of places|قائمة أماكن|Une liste de lieux
+Paper and ink|ورق وحبر|Papier et encre
+Plain colours|ألوان بسيطة|Couleurs unies
+Dark|داكنة|Sombre
+Up to 7 s|حتى 7 ث|Jusqu’à 7 s
+7 to 10 s|من 7 إلى 10 ث|De 7 à 10 s
+Over 10 s|أكثر من 10 ث|Plus de 10 s
+Space|الفضاء|Espace
+Flat, 2D|مسطح، ثنائي الأبعاد|À plat, 2D
+In depth, 3D|بعمق، ثلاثي الأبعاد|En relief, 3D
+Load|الحمل|Charge
+Light|خفيف|Léger
+Medium|متوسط|Moyen
+Heavy|ثقيل|Lourd
+Clear|مسح|Effacer
+Choose another one to compare|اختر قالبا آخر للمقارنة|Choisissez-en un autre à comparer
+Side by side|جنبا إلى جنب|Côte à côte
+Close|إغلاق|Fermer
+Start together|ابدأها معا|Lancer ensemble
+Use this template|استعمل هذا القالب|Utiliser ce modèle
+Use it here|استعمله هنا|L’utiliser ici
+Type a place to see it there before you decide.|اكتب مكانا لتراه هناك قبل أن تقرر.|Tapez un lieu pour l’y voir avant de décider.
+You choose the places in the next step.|تختار الأماكن في الخطوة التالية.|Vous choisissez les lieux à l’étape suivante.
+Drawing it on this place|يُرسم الآن على هذا المكان|Dessin en cours sur ce lieu
+This one could not be drawn there. Try another place.|لم يمكن رسمه هناك. جرّب مكانا آخر.|Impossible de le dessiner ici. Essayez un autre lieu.
+Looks a little like|يشبه قليلا|Ressemble un peu à
+Likeness of the pictures|تشابه الصور|Ressemblance des images
+Favourite|مفضل|Favori
+Search a country, city or mountain|ابحث عن بلد أو مدينة أو جبل|Chercher un pays, une ville, un sommet
+No place with that name. Try another spelling.|لا مكان بهذا الاسم. جرّب كتابة أخرى.|Aucun lieu de ce nom. Essayez une autre orthographe.
+Still loading places|ما زالت الأماكن تُحمَّل|Chargement des lieux
+Country|بلد|Pays
+City|مدينة|Ville
+Region|جهة|Région
+Create|أنشئ|Créer
+Building|يُبنى|Création
+Add scene|أضف المشهد|Ajouter la scène
+Places|الأماكن|Lieux
+Places, in order|الأماكن بالترتيب|Lieux, dans l’ordre
+Add a place|أضف مكانا|Ajouter un lieu
+Remove {}|أزل {}|Retirer {}
+Delete {}|احذف {}|Supprimer {}
+Earlier versions of {}|نسخ سابقة من {}|Versions précédentes de {}
+Earlier versions|نسخ سابقة|Versions précédentes
+Delete?|حذف؟|Supprimer ?
+Show fewer|أظهر أقل|En afficher moins
+New project|مشروع جديد|Nouveau projet
+Project name|اسم المشروع|Nom du projet
+Save (Ctrl S)|حفظ (Ctrl S)|Enregistrer (Ctrl S)
+Save|حفظ|Enregistrer
+Saved {}|حُفظ {}|Enregistré {}
+Saving|يُحفظ|Enregistrement
+Library|المكتبة|Bibliothèque
+Properties|الخصائص|Propriétés
+Undo (Ctrl Z)|تراجع (Ctrl Z)|Annuler (Ctrl Z)
+Undo|تراجع|Annuler
+Redo (Ctrl Shift Z)|إعادة (Ctrl Shift Z)|Rétablir (Ctrl Maj Z)
+Redo|إعادة|Rétablir
+16:9 Film|16:9 فيلم|16:9 Film
+9:16 Vertical|9:16 عمودي|9:16 Vertical
+1:1 Square|1:1 مربع|1:1 Carré
+4:5 Portrait|4:5 طولي|4:5 Portrait
+21:9 Cinema|21:9 سينما|21:9 Cinéma
+Custom size|مقاس خاص|Taille libre
+Frame shape|شكل الإطار|Format de l’image
+Quick|سريع|Rapide
+Only the essentials|الأساسيات فقط|L’essentiel seulement
+Advanced|متقدم|Avancé
+Every property, layers and the graph editor|كل الخصائص والطبقات ومحرر المنحنيات|Tous les réglages, calques et courbes
+How much to show|مقدار ما يظهر|Niveau de détail
+Open (Ctrl O)|فتح (Ctrl O)|Ouvrir (Ctrl O)
+Open project|افتح مشروعا|Ouvrir un projet
+Open|فتح|Ouvrir
+Save as a new project (Ctrl Shift S)|احفظ كمشروع جديد (Ctrl Shift S)|Enregistrer comme nouveau projet (Ctrl Maj S)
+Save as a new project|احفظ كمشروع جديد|Enregistrer comme nouveau projet
+Save as|حفظ باسم|Enregistrer sous
+Keep a backup file (.amadal) on this computer|احتفظ بنسخة احتياطية (.amadal) على حاسوبك|Garder une copie de secours (.amadal) sur cet ordinateur
+Backup file|نسخة احتياطية|Copie de secours
+Shortcuts (?)|الاختصارات (?)|Raccourcis (?)
+Shortcuts and help|الاختصارات والمساعدة|Raccourcis et aide
+How it works|كيف يعمل|Mode d’emploi
+Export Video|تصدير الفيديو|Exporter la vidéo
+Cancel|إلغاء|Annuler
+Journey|الرحلة|Trajet
+Motion|الحركة|Mouvement
+Compose|التركيب|Composer
+Story|القصة|Récit
+Elements|العناصر|Éléments
+Map|الخريطة|Carte
+Type a country and it lights up. Type a city and a point pulses there.|اكتب بلدا فيضيء. اكتب مدينة فتنبض نقطة هناك.|Tapez un pays, il s’illumine. Tapez une ville, un point y bat.
+In this scene|في هذا المشهد|Dans cette scène
+Area|منطقة|Zone
+Label|اسم|Nom
+Point|نقطة|Point
+Legend|مفتاح الخريطة|Légende
+Panel|لوحة|Panneau
+Date|تاريخ|Date
+Image|صورة|Image
+Connections|روابط|Liens
+Add another|أضف آخر|En ajouter un
+Lat|عرض|Lat
+Lng|طول|Lng
+Add a keyframe for this only|أضف مفتاحا لهذه الخاصية فقط|Image clé pour ce réglage seulement
+Roll|ميلان جانبي|Roulis
+Altitude|الارتفاع|Altitude
+Lens|العدسة|Objectif
+mm|مم|mm
+Aim at|وجّه إلى|Viser
+Choose an element|اختر عنصرا|Choisir un élément
+Stay on|ابق على|Suivre
+Nothing, use keyframes|لا شيء، استعمل المفاتيح|Rien, utiliser les images clés
+Slows sideways travel as you get closer|يبطئ الحركة الجانبية كلما اقتربت|Ralentit le déplacement en se rapprochant
+Hold the target while zooming|ثبّت الهدف أثناء التقريب|Garder la cible pendant le zoom
+Each gets its own keyframes and curve|لكل منهما مفاتيحه ومنحناه|Chacune a ses images clés et sa courbe
+Separate longitude and latitude|افصل الطول عن العرض|Séparer longitude et latitude
+Show properties|أظهر الخصائص|Montrer les réglages
+Solo: show only this|عزل: أظهر هذا فقط|Solo : ne montrer que ceci
+Solo|عزل|Solo
+Lock|قفل|Verrouiller
+Unlock|فتح القفل|Déverrouiller
+Hide|إخفاء|Masquer
+Show|إظهار|Montrer
+Transition: {}|الانتقال: {}|Transition : {}
+Play whole film|شغّل الفيلم كاملا|Lire tout le film
+Play this scene|شغّل هذا المشهد|Lire cette scène
+Fold the library|اطو المكتبة|Replier la bibliothèque
+Fold the properties|اطو الخصائص|Replier les propriétés
+Add stops one after another. Cars, buses and bikes follow real roads, trains follow real tracks, and planes fly an arc.|أضف المحطات واحدة تلو أخرى. السيارات والحافلات والدراجات تتبع الطرق الحقيقية، والقطارات السكك الحقيقية، والطائرات ترسم قوسا.|Ajoutez les étapes une à une. Voitures, bus et vélos suivent les vraies routes, les trains les vraies voies, les avions volent en arc.
+Pick stops on the map|اختر المحطات على الخريطة|Choisir les étapes sur la carte
+Import a GPX, KML or GeoJSON track|استورد مسار GPX أو KML أو GeoJSON|Importer une trace GPX, KML ou GeoJSON
+Plane|طائرة|Avion
+Car|سيارة|Voiture
+Bus|حافلة|Bus
+Motorcycle|دراجة نارية|Moto
+Bicycle|دراجة|Vélo
+On foot|مشيا|À pied
+Train|قطار|Train
+Ship|سفينة|Bateau
+Way of travelling|وسيلة التنقل|Moyen de transport
+Routing service|خدمة الطرق|Service d’itinéraire
+Search the library|ابحث في المكتبة|Chercher dans la bibliothèque
+Search movements and effects|ابحث في الحركات والتأثيرات|Chercher un mouvement ou un effet
+Borders|الحدود|Frontières
+Fills|التعبئة|Remplissages
+Mechanisms|الآليات|Mécanismes
+Focus|التركيز|Attention
+Text|النص|Texte
+Flights|الرحلات الجوية|Vols
+Routes|الطرق|Trajets
+History|التاريخ|Histoire
+Points|النقاط|Points
+Transitions|الانتقالات|Transitions
+Kind|النوع|Type
+Where|أين|Où
+One click adds it|نقرة واحدة تضيفها|Un clic l’ajoute
+, aimed at {}. It starts from the camera you see and stays editable on the timeline.|، موجهة إلى {}. تبدأ من الكاميرا التي تراها وتبقى قابلة للتعديل.|, vers {}. Il part de la caméra visible et reste modifiable.
+. It starts from the camera you see and stays editable on the timeline.|. تبدأ من الكاميرا التي تراها وتبقى قابلة للتعديل على الخط الزمني.|. Il part de la caméra visible et reste modifiable sur la chronologie.
+Add at the playhead|أضف عند المؤشر|Ajouter à cet instant
+Continue after the last movement|تابع بعد آخر حركة|Continuer après le dernier mouvement
+Over the whole scene|على المشهد كله|Sur toute la scène
+Over the marked range|على المدى المحدد|Sur la plage marquée
+Replace the selected movement|استبدل الحركة المحددة|Remplacer le mouvement choisi
+In a new scene|في مشهد جديد|Dans une nouvelle scène
+Family|العائلة|Famille
+Every family|كل العائلات|Toutes les familles
+Fold variations|اطو التنويعات|Replier les variantes
+Fewer|أقل|Moins
+Click one for the scene you are in, or drag it between two scenes on the timeline.|انقر واحدا للمشهد الحالي، أو اسحبه بين مشهدين على الخط الزمني.|Cliquez pour la scène en cours, ou glissez entre deux scènes.
+A transition joins two scenes. Add a second scene to use them.|الانتقال يربط مشهدين. أضف مشهدا ثانيا لاستعماله.|Une transition relie deux scènes. Ajoutez-en une deuxième.
+Press the star on a preset to keep it here.|اضغط النجمة على حركة لتبقى هنا.|Cliquez sur l’étoile d’un effet pour le garder ici.
+Select a movement or an animated element, then press "Save as a preset" on the right.|حدد حركة أو عنصرا متحركا، ثم اضغط «احفظ كقالب» على الجانب.|Choisissez un mouvement ou un élément animé, puis « Garder comme préréglage ».
+Nothing with that name.|لا شيء بهذا الاسم.|Rien de ce nom.
+Import|استيراد|Importer
+Each part of the scene stands on its own. Lock what you like and draw the rest again.|كل جزء من المشهد مستقل. ثبّت ما يعجبك وأعد اختيار الباقي.|Chaque partie de la scène est indépendante. Verrouillez ce qui plaît et retirez le reste au sort.
+As it is|كما هو|Tel quel
+None|بدون|Aucun
+Put this part back|أرجع هذا الجزء|Rétablir cette partie
+Keep this part|أبق هذا الجزء|Garder cette partie
+Shuffle all|بدّل الكل|Tout mélanger
+Five suggestions|خمسة اقتراحات|Cinq propositions
+Five others|خمسة أخرى|Cinq autres
+Drawing|يُرسم|Dessin
+Seed|البذرة|Graine
+Save this combination|احفظ هذه التركيبة|Garder cette combinaison
+Put everything back|أرجع كل شيء|Tout rétablir
+Use this one|استعمل هذا|Utiliser celui-ci
+way of telling|أسلوب السرد|façon de raconter
+map|الخريطة|carte
+camera|الكاميرا|caméra
+border|الحدود|frontière
+fill|التعبئة|remplissage
+country material|مادة البلد|matière du pays
+words|الكلمات|mots
+points|النقاط|points
+route|الطريق|trajet
+air and light|الجو والضوء|air et lumière
+arrives by|الدخول|arrivée
+ending|النهاية|fin
+length|المدة|durée
+In the frame|داخل الإطار|Dans l’image
+Card|بطاقة|Fiche
+Dates bar|شريط التواريخ|Barre des dates
+Front page|صفحة أولى|Une de journal
+Ranking|ترتيب|Classement
+Counter|عدّاد|Compteur
+Scale bar|مقياس|Échelle
+Drag them on the picture to place them.|اسحبها على الصورة لوضعها.|Glissez-les sur l’image pour les placer.
+Connections and movements|روابط وتحركات|Liens et mouvements
+Draw arrows between places|ارسم أسهما بين الأماكن|Tracer des flèches entre des lieux
+Data on the map|بيانات على الخريطة|Données sur la carte
+Import a table or type numbers|استورد جدولا أو اكتب أرقاما|Importer un tableau ou saisir des chiffres
+Dates|التواريخ|Dates
+Add a date|أضف تاريخا|Ajouter une date
+Give a scene its own dates. Areas, names and arrows can then belong to a date, and the map changes from one to the next. The tempo is yours: ten years can last as long as a hundred.|أعط المشهد تواريخه. يمكن للمناطق والأسماء والأسهم أن تنتمي إلى تاريخ، وتتغير الخريطة من واحد إلى آخر. الإيقاع لك: عشر سنوات قد تدوم كمئة.|Donnez des dates à la scène. Zones, noms et flèches peuvent appartenir à une date, et la carte change de l’une à l’autre. Le rythme est le vôtre.
+Points and text|نقاط ونصوص|Points et textes
+Pin|دبوس|Épingle
+Target|هدف|Cible
+They land at the centre of the view. Drag them on the map to place them.|تظهر في وسط المشهد. اسحبها على الخريطة لوضعها.|Ils arrivent au centre de la vue. Glissez-les sur la carte.
+Shapes|أشكال|Formes
+Circle|دائرة|Cercle
+Box|مستطيل|Rectangle
+Line|خط|Ligne
+Arrow|سهم|Flèche
+Map, air and light over time|الخريطة والجو والضوء عبر الزمن|Carte, air et lumière dans le temps
+Map settings|إعدادات الخريطة|Réglages de la carte
+Atmosphere|الغلاف الجوي|Atmosphère
+Effects on the picture|تأثيرات على الصورة|Effets sur l’image
+Cinema bars|أشرطة سينمائية|Bandes cinéma
+Vignette|تعتيم الأطراف|Vignettage
+Colour tint|صبغة لونية|Teinte
+Flash|وميض|Flash
+Blur|ضبابية|Flou
+Film grain|حبيبات الفيلم|Grain
+Area from a file|منطقة من ملف|Zone depuis un fichier
+Import a GeoJSON boundary|استورد حدودا GeoJSON|Importer une limite GeoJSON
+Draw an area, corner by corner|ارسم منطقة زاوية بزاوية|Tracer une zone, point par point
+Draw an area by hand|ارسم منطقة باليد|Tracer une zone à main levée
+Draw a line by hand|ارسم خطا باليد|Tracer une ligne à main levée
+Save the scene's areas as GeoJSON|احفظ مناطق المشهد GeoJSON|Enregistrer les zones en GeoJSON
+Any province, park or district you have the outline of. It lights up like a country.|أي إقليم أو منتزه أو حي تملك حدوده. يضيء كأنه بلد.|Toute province, parc ou quartier dont vous avez le contour. Il s’illumine comme un pays.
+Add a photo or a video|أضف صورة أو فيديو|Ajouter une photo ou une vidéo
+Modern|حديثة|Moderne
+More|المزيد|Plus
+Use this look in every scene|استعمل هذا المظهر في كل المشاهد|Appliquer ce style à toutes les scènes
+Add paper, frame and compass|أضف الورق والإطار والبوصلة|Ajouter papier, cadre et boussole
+Names and roads need internet. They come from OpenStreetMap.|الأسماء والطرق تحتاج الإنترنت، ومصدرها OpenStreetMap.|Noms et routes demandent internet. Source : OpenStreetMap.
+Rivers and lakes|الأنهار والبحيرات|Fleuves et lacs
+Roads|الطرق|Routes
+Buildings|المباني|Bâtiments
+Names|الأسماء|Noms
+Pick "Your colours" above to change land and sea too.|اختر «ألوانك» أعلاه لتغيير لون البر والبحر أيضا.|Choisissez « Vos couleurs » plus haut pour changer aussi terre et mer.
+Name of the style|اسم النمط|Nom du style
+Save for all projects|احفظ لكل المشاريع|Garder pour tous les projets
+Import a style file|استورد ملف نمط|Importer un fichier de style
+Close views use sharper online imagery. Far views come from the built-in map.|المناظر القريبة تستعمل صورا أوضح من الإنترنت، والبعيدة من الخريطة المدمجة.|De près, l’imagerie en ligne est plus nette. De loin, c’est la carte intégrée.
+Sheet and paper|الورقة|Feuille et papier
+Names and roads|الأسماء والطرق|Noms et routes
+Country names|أسماء البلدان|Noms des pays
+City names|أسماء المدن|Noms des villes
+Road names|أسماء الطرق|Noms des routes
+Picture|الصورة|Image
+Colours|الألوان|Couleurs
+Save this style|احفظ هذا النمط|Garder ce style
+Highlight|إبراز|Surbrillance
+Bring forward|إلى الأمام|Avancer
+Send back|إلى الخلف|Reculer
+Duplicate|تكرار|Dupliquer
+Delete|حذف|Supprimer
+For|لمدة|Pendant
+From|من|De
+Start|البداية|Début
+Duration|المدة|Durée
+Name|الاسم|Nom
+Add a keyframe|أضف مفتاحا|Ajouter une image clé
+Colour|اللون|Couleur
+Custom colour|لون خاص|Couleur libre
+Border width|سمك الحدود|Épaisseur
+px|بكسل|px
+Glow|توهج|Lueur
+Dim the rest|عتّم الباقي|Assombrir le reste
+Shadow|ظل|Ombre
+Raise|رفع|Élever
+Border drawn|رسم الحدود|Frontière tracée
+Solid border|حدود متصلة|Frontière pleine
+Dashed|متقطع|Tirets
+Dotted|منقط|Pointillés
+Solid|متصل|Plein
+Border style|نمط الحدود|Style de frontière
+Border colour|لون الحدود|Couleur de frontière
+Opacity|الشفافية|Opacité
+Edit this outline|عدّل هذا الخط|Modifier ce contour
+Save as GeoJSON|احفظ GeoJSON|Enregistrer en GeoJSON
+Outline|الإطار|Contour
+Choose from the library|اختر من المكتبة|Choisir dans la bibliothèque
+Open the library|افتح المكتبة|Ouvrir la bibliothèque
+Open the properties|افتح الخصائص|Ouvrir les propriétés
+Choose one from Motion on the left. Several can run together.|اختر واحدة من «الحركة». يمكن تشغيل عدة حركات معا.|Choisissez-en une dans Mouvement. Plusieurs peuvent jouer ensemble.
+Add one|أضف واحدة|En ajouter une
+Add an animation|أضف حركة|Ajouter une animation
+Animations|الحركات|Animations
+In and out|الدخول والخروج|Entrée et sortie
+Appears|يظهر|Apparaît
+Leaves|يخرج|Disparaît
+Over|خلال|En
+Fade out|تلاشٍ|Fondu
+Cut|قطع|Coupe
+Draw the border|ارسم الحدود|Tracer la frontière
+Shrink away|ينكمش|Rétrécit
+selected|محدد|choisi
+Cut here|اقطع هنا|Couper ici
+Cut the selection at the playhead (Ctrl K)|اقطع المحدد عند المؤشر (Ctrl K)|Couper la sélection (Ctrl K)
+Duplicate (Ctrl D)|تكرار (Ctrl D)|Dupliquer (Ctrl D)
+Duplicate selection|كرر المحدد|Dupliquer la sélection
+Delete selection|احذف المحدد|Supprimer la sélection
+Close gap|أغلق الفراغ|Fermer le trou
+A sheet instead of the round Earth|ورقة مسطحة بدل الأرض الكروية|Une feuille au lieu du globe
+Flat map|خريطة مسطحة|Carte à plat
+Drag to turn|اسحب للتدوير|Glisser pour tourner
+Drag to resize|اسحب لتغيير الحجم|Glisser pour redimensionner
+Second line|سطر ثان|Deuxième ligne
+Position|الموضع|Position
+Stays where it is on screen while the map moves|يبقى في مكانه على الشاشة بينما تتحرك الخريطة|Reste en place à l’écran pendant que la carte bouge
+Stand in the frame|ثابت داخل الإطار|Fixe dans l’image
+Longitude|خط الطول|Longitude
+Latitude|خط العرض|Latitude
+Move X|إزاحة X|Décalage X
+Move Y|إزاحة Y|Décalage Y
+Scale|الحجم|Échelle
+Turn|الدوران|Rotation
+Anchor X|نقطة الارتكاز X|Ancre X
+Anchor Y|نقطة الارتكاز Y|Ancre Y
+Type|الخط|Typographie
+Font|الخط|Police
+Own font|خط خاص|Votre police
+Text size|حجم النص|Taille du texte
+Letter spacing|تباعد الحروف|Espacement
+Weight|السُّمك|Graisse
+Capitals|حروف كبيرة|Capitales
+Plain|بسيط|Simple
+Glass tag|لوحة زجاجية|Étiquette de verre
+Text background|خلفية النص|Fond du texte
+Line height|ارتفاع السطر|Interligne
+Left|يسار|Gauche
+Centre|وسط|Centre
+Right|يمين|Droite
+Lines|المحاذاة|Alignement
+Brightness|السطوع|Luminosité
+Contrast|التباين|Contraste
+Aged|قِدَم|Vieilli
+Ink|حبر|Encre
+Compass|بوصلة|Boussole
+Seal|ختم|Sceau
+Dot|نقطة|Point
+Marker shape|شكل العلامة|Forme du repère
+Size|الحجم|Taille
+Radar|رادار|Radar
+Background|الخلفية|Fond
+On the ground|على الأرض|Au sol
+Use your own icon|استعمل أيقونتك|Utiliser votre icône
+Route type|نوع الطريق|Type de trajet
+Width|السمك|Épaisseur
+Arc height|ارتفاع القوس|Hauteur de l’arc
+Progress|التقدم|Progression
+Show stops|أظهر المحطات|Montrer les étapes
+Show the path ahead|أظهر الطريق المتبقي|Montrer le chemin à venir
+Trail length|طول الأثر|Longueur de la traînée
+Traveller|المسافر|Voyageur
+Walker|راجل|Marcheur
+Camel|جمل|Chameau
+Sailing ship|سفينة شراعية|Voilier
+Traveller size|حجم المسافر|Taille du voyageur
+Traveller turn|اتجاه المسافر|Orientation du voyageur
+Traveller opacity|شفافية المسافر|Opacité du voyageur
+Spacing|التباعد|Espacement
+Add an entry|أضف سطرا|Ajouter une ligne
+Top left|أعلى اليسار|En haut à gauche
+Top centre|أعلى الوسط|En haut au centre
+Top right|أعلى اليمين|En haut à droite
+Middle left|وسط اليسار|Au milieu à gauche
+Middle centre|الوسط|Au centre
+Middle right|وسط اليمين|Au milieu à droite
+Bottom left|أسفل اليسار|En bas à gauche
+Bottom centre|أسفل الوسط|En bas au centre
+Bottom right|أسفل اليمين|En bas à droite
+Place in the frame|الموضع في الإطار|Place dans l’image
+Title|العنوان|Titre
+Small print|سطر صغير|Petite ligne
+Paper|ورق|Papier
+Certainty and source|درجة اليقين والمصدر|Certitude et source
+Choose a photo or video|اختر صورة أو فيديو|Choisir une photo ou une vidéo
+Frame|الإطار|Cadre
+White card|بطاقة بيضاء|Carte blanche
+Instant photo|صورة فورية|Photo instantanée
+Old archive print|صورة أرشيف قديمة|Vieux tirage d’archive
+No frame|بدون إطار|Sans cadre
+Caption|تعليق|Légende
+Add a connection|أضف رابطا|Ajouter un lien
+These are drawn between places. They are not measured or real roads.|هذه خطوط مرسومة بين الأماكن، وليست طرقا حقيقية أو مقيسة.|Ce sont des tracés entre des lieux, ni mesurés ni de vraies routes.
+Drawn as|تُرسم على شكل|Tracé
+Broad arrow|سهم عريض|Large flèche
+Dashed ink arrow|سهم حبر متقطع|Flèche d’encre en tirets
+Sea route|طريق بحري|Route maritime
+Curved links|روابط منحنية|Liens courbes
+Moving dots|نقاط متحركة|Points mobiles
+Red thread and pins|خيط أحمر ودبابيس|Fil rouge et punaises
+Bend|الانحناء|Courbure
+Write the distance|اكتب المسافة|Écrire la distance
+Clouds|الغيوم|Nuages
+Stars|النجوم|Étoiles
+Air glow|توهج الجو|Lueur de l’air
+Sunlight on the globe|ضوء الشمس على الكرة|Lumière du soleil sur le globe
+Land|الأرض|Terre
+Relief|التضاريس|Relief
+Save as a preset|احفظ كقالب|Garder comme préréglage
+Save as a template|احفظ كقالب|Enregistrer comme modèle
+Duplicate scene|كرر المشهد|Dupliquer la scène
+Delete scene|احذف المشهد|Supprimer la scène
+Verified historical data|بيانات تاريخية موثقة|Données historiques vérifiées
+Approximate historical reconstruction|إعادة بناء تاريخية تقريبية|Reconstitution historique approximative
+Illustrative example|مثال توضيحي|Exemple illustratif
+User-created geography|جغرافيا من صنع المستخدم|Géographie créée par l’utilisateur
+Resolution|الدقة|Résolution
+Quality|الجودة|Qualité
+Frames per second|صور في الثانية|Images par seconde
+Rename|إعادة تسمية|Renommer
+Bends the way|انحناء المسار|Courbure du chemin
+Pace|الإيقاع|Rythme
+Countries and regions|بلدان وجهات|Pays et régions
+History and empires|تاريخ وإمبراطوريات|Histoire et empires
+Documentary|وثائقي|Documentaire
+Geopolitics|جيوسياسة|Géopolitique
+Earth and camera|الأرض والكاميرا|Terre et caméra
+Travel and routes|سفر وطرق|Voyages et trajets
+Free composition|تركيب حر|Composition libre
+An open map and your own idea|خريطة مفتوحة وفكرتك أنت|Une carte ouverte et votre idée
+Cinematic|سينمائي|Cinématographique
+Historical|تاريخي|Historique
+Editorial|تحريري|Éditorial
+Minimal|بسيط|Minimal
+Educational|تعليمي|Pédagogique
+Social media|شبكات التواصل|Réseaux sociaux
+News|أخبار|Actualité
+Technical|تقني|Technique
+Dramatic|درامي|Dramatique
+Wide moves, one large word, long endings|حركات واسعة وكلمة كبيرة ونهايات طويلة|Grands mouvements, un grand mot, longues fins
+Calm push, lower third, nothing jumps|اقتراب هادئ وعنوان سفلي بلا قفزات|Avancée calme, bandeau bas, rien ne saute
+Paper, pens and ink at a slow, even tempo|ورق وأقلام وحبر بإيقاع بطيء|Papier, plume et encre, à un rythme lent
+Large type on one side, the map as an illustration|خط كبير في جانب والخريطة رسم توضيحي|Grande typographie d’un côté, la carte en illustration
+One movement, one line, a lot of rest|حركة واحدة وخط واحد وكثير من السكون|Un mouvement, une ligne, beaucoup de repos
+Step by step, with time to read each one|خطوة بخطوة مع وقت للقراءة|Pas à pas, avec le temps de lire
+Starts at once, short, everything large|يبدأ فورا، قصير، وكل شيء كبير|Démarre aussitôt, court, tout en grand
+Straight to the place, name plate, clear marks|مباشرة إلى المكان مع لوحة اسم|Droit au lieu, un bandeau, des repères clairs
+Measured, straight down, with coordinates|دقيق، من الأعلى، مع الإحداثيات|Mesuré, à la verticale, avec coordonnées
+Stillness, then a break, dark air|سكون ثم انكسار وجو داكن|Le calme, puis la rupture, air sombre
+Stays to the end|يبقى حتى النهاية|Reste jusqu’à la fin
+Hard cut|قطع حاد|Coupe franche
+Fades out|يتلاشى|S’estompe
+Shrinks away|ينكمش|Rétrécit
+Plays backwards|يعود إلى الوراء|Repart à l’envers
+Is wiped away|يُمسح|Est balayé
+Flares and goes|يتوهج ويختفي|Brille et disparaît
+Soft haze|ضباب خفيف|Brume douce
+Golden light|ضوء ذهبي|Lumière dorée
+Storm|عاصفة|Orage
+Deep dark|ظلام عميق|Nuit profonde
+Vivid|زاهٍ|Vif
+Old paper|ورق قديم|Vieux papier
+Way of telling|أسلوب السرد|Façon de raconter
+Border|الحدود|Frontière
+Fill|التعبئة|Remplissage
+Country material|مادة البلد|Matière du pays
+Words|الكلمات|Mots
+Route|الطريق|Trajet
+Air and light|الجو والضوء|Air et lumière
+Arrives by|الدخول|Arrivée
+Ending|النهاية|Fin
+Length|المدة|Durée
+Apple Minimal|أبيض بسيط|Apple minimal
+Dark Cinematic|سينمائي داكن|Cinéma sombre
+Satellite|قمر صناعي|Satellite
+Clean Light|فاتح نظيف|Clair épuré
+3D Terrain|تضاريس ثلاثية الأبعاد|Relief 3D
+Night Earth|الأرض ليلا|Terre de nuit
+Pastel|باستيل|Pastel
+Glass|زجاج|Verre
+Ancient Parchment|رق قديم|Parchemin ancien
+Medieval Atlas|أطلس القرون الوسطى|Atlas médiéval
+Hand Drawn Ink|حبر مرسوم باليد|Encre à la main
+Vintage Explorer|المستكشف القديم|Explorateur d’antan
+Ottoman-inspired atlas|أطلس بروح عثمانية|Atlas d’inspiration ottomane
+Nautical Chart|خريطة بحرية|Carte marine
+Watercolor|ألوان مائية|Aquarelle
+Aged Paper|ورق معتّق|Papier vieilli
+Black & White|أبيض وأسود|Noir et blanc
+Newspaper|جريدة|Journal
+Investigation|تحقيق|Enquête
+Military editorial|عسكري تحريري|Militaire éditorial
+Blueprint|مخطط أزرق|Plan bleu
+Monochrome|أحادي اللون|Monochrome
+Political Map|خريطة سياسية|Carte politique
+Topographic|طبوغرافي|Topographique
+Satellite with borders|قمر صناعي مع الحدود|Satellite avec frontières
+Street map|خريطة الشوارع|Plan des rues
+Minimal dark|داكن بسيط|Sombre minimal
+Arabic manuscript|مخطوط عربي|Manuscrit arabe
+Moroccan zellige|زليج مغربي|Zellige marocain
+Physical map|خريطة طبيعية|Carte physique
+Vintage documentary|وثائقي قديم|Documentaire d’antan
+Your colours|ألوانك|Vos couleurs
+Close views are sharper online|القريب أوضح عند الاتصال بالإنترنت|De près, plus net en ligne
+Country names need internet|أسماء البلدان تحتاج الإنترنت|Les noms de pays demandent internet
+Names and roads need internet|الأسماء والطرق تحتاج الإنترنت|Noms et routes demandent internet
+Assembly|تجميع|Assemblage
+Weather|طقس|Météo
+Print|طباعة|Impression
+Fracture|انكسار|Fracture
+Peel|تقشير|Pelage
+Particles|جزيئات|Particules
+Fold|طي|Pliage
+Network|شبكة|Réseau
+Coast|ساحل|Côte
+Construction|بناء|Construction
+Material|مادة|Matière
+Parallax|تباين العمق|Parallaxe
+Section|مقطع|Coupe
+Craft|حرفة|Artisanat
+Flight|طيران|Vol
+Procession|موكب|Cortège
+Border Draw|رسم الحدود|Tracé de frontière
+Pulse|نبض|Pulsation
+Wipe|مسح|Balayage
+Mask|قناع|Masque
+Radial|شعاعي|Radial
+Tiles|مربعات|Tuiles
+Fade|تلاشٍ|Fondu
+Marker Reveal|ظهور النقاط|Arrivée du repère
+Slide|انزلاق|Glissement
+Text Reveal|ظهور النص|Arrivée du texte
+Transition: Mix|انتقال: مزج|Transition : mélange
+Transition: Camera|انتقال: كاميرا|Transition : caméra
+Transition: Push|انتقال: دفع|Transition : poussée
+Transition: Shape|انتقال: شكل|Transition : forme
+Transition: Material|انتقال: مادة|Transition : matière
+Transition: Paper|انتقال: ورق|Transition : papier
+Transition: Object|انتقال: جسم|Transition : objet
+Cinematic border discovery|اكتشاف سينمائي للحدود|Découverte de la frontière
+Historical ink|حبر تاريخي|Encre historique
+Satellite discovery|اكتشاف من القمر الصناعي|Découverte satellite
+Editorial minimal|تحريري بسيط|Éditorial minimal
+Paper peel|تقشير الورق|Papier décollé
+Magnetic assembly|تجميع مغناطيسي|Assemblage magnétique
+Blueprint construction|بناء المخطط|Construction du plan
+Contour model|مجسم خطوط الارتفاع|Maquette de niveaux
+Border to solid|من الحدود إلى مجسم|De la ligne au volume
+Unfolding map|خريطة تُفتح|Carte dépliée
+Coastline discovery|اكتشاف الساحل|Découverte du littoral
+Urban network|شبكة المدن|Réseau urbain
+Terrain light|ضوء على التضاريس|Lumière sur le relief
+Flag in the wind|علم في الريح|Drapeau au vent
+Stitched border|حدود مطرزة|Frontière cousue
+Watercolour|ألوان مائية|Aquarelle
+Standing title|عنوان قائم|Titre debout
+Cartographic printing|طباعة خرائطية|Impression cartographique
+Neon switch-on|إضاءة نيون|Néon qui s’allume
+Seismic fracture|انكسار زلزالي|Fracture sismique
+Region by region|جهة بعد جهة|Région par région
+Particle formation|تشكّل من الرمل|Formation de particules
+Geographic puzzle|أحجية جغرافية|Puzzle géographique
+Terrain cross section|مقطع في التضاريس|Coupe du relief
+Depth isolation|عزل بالعمق|Isolement en profondeur
+Empire expansion|توسع إمبراطورية|Expansion d’un empire
+Empire collapse|انهيار إمبراطورية|Chute d’un empire
+Changing borders|حدود متغيرة|Frontières mouvantes
+Rise of a civilization|نشوء حضارة|Essor d’une civilisation
+Battle map|خريطة معركة|Carte de bataille
+Territory by territory|أرض بعد أرض|Territoire par territoire
+Ancient trade routes|طرق التجارة القديمة|Anciennes routes de commerce
+Spread of a religion|انتشار ديانة|Diffusion d’une religion
+Migration waves|موجات هجرة|Vagues de migration
+Colonial expansion|توسع استعماري|Expansion coloniale
+Kingdom division|انقسام مملكة|Partage d’un royaume
+Historical capitals|عواصم تاريخية|Capitales historiques
+Ancient cities|مدن قديمة|Cités antiques
+Maritime exploration|استكشاف بحري|Exploration maritime
+Caravan journey|رحلة قافلة|Voyage d’une caravane
+Before and after|قبل وبعد|Avant et après
+Historical discovery|اكتشاف أثري|Découverte historique
+Siege of a town|حصار مدينة|Siège d’une ville
+A people parts and meets again|شعب يفترق ثم يلتقي|Un peuple se sépare et se retrouve
+Expedition diary|يوميات رحلة استكشاف|Carnet d’expédition
+A city grows|مدينة تكبر|Une ville grandit
+Spread of a language|انتشار لغة|Diffusion d’une langue
+People and events|شخصيات وأحداث|Personnages et événements
+From paper to today|من الورق إلى اليوم|Du papier à aujourd’hui
+Mystery location|مكان غامض|Lieu mystère
+Search area|منطقة البحث|Zone de recherche
+Photo pin|صورة في مكانها|Photo épinglée
+Archive reveal|كشف الأرشيف|Révélation d’archive
+Remote village|قرية نائية|Village isolé
+Island focus|تركيز على جزيرة|Une île
+Mountain reveal|ظهور الجبل|Révélation d’un sommet
+Location callout|تعريف بالمكان|Fiche du lieu
+Newspaper map|خريطة في جريدة|Carte de journal
+Investigation board|لوحة التحقيق|Tableau d’enquête
+Satellite investigation|تحقيق بالأقمار|Enquête satellite
+Map to footage|من الخريطة إلى الفيديو|De la carte au film
+Conflict zones|مناطق النزاع|Zones de conflit
+Historical movement|تحركات تاريخية|Mouvement historique
+Strategic location|موقع استراتيجي|Lieu stratégique
+Maritime borders|حدود بحرية|Frontières maritimes
+Economic alliances|تحالفات اقتصادية|Alliances économiques
+Influence zones|مناطق النفوذ|Zones d’influence
+Border dispute|نزاع حدودي|Litige frontalier
+Strategic chokepoint|مضيق استراتيجي|Passage stratégique
+Network of connections|شبكة علاقات|Réseau de liens
+True size comparison|مقارنة المساحة الحقيقية|Comparaison des tailles réelles
+Distance analysis|تحليل المسافات|Analyse des distances
+Isolation map|خريطة العزلة|Carte d’isolement
+Population map|خريطة السكان|Carte de population
+Heatmap|خريطة حرارية|Carte de chaleur
+GDP map|خريطة الناتج الداخلي|Carte du PIB
+Ranking animation|ترتيب متحرك|Classement animé
+3D columns|أعمدة ثلاثية الأبعاد|Colonnes 3D
+Bubble map|خريطة فقاعات|Carte à bulles
+Percentage fill|تعبئة بالنسبة|Remplissage en pourcentage
+Animated counters|عدادات متحركة|Compteurs animés
+Time evolution|تطور عبر الزمن|Évolution dans le temps
+Flow map|خريطة التدفقات|Carte de flux
+Globe reveal|من الكرة إلى المكان|Du globe au lieu
+Regional overhead|جهة من الأعلى|Région vue d’en haut
+Static atlas|أطلس ثابت|Atlas immobile
+Lateral pan|حركة جانبية|Panoramique latéral
+Terrain flyover|تحليق فوق التضاريس|Survol du relief
+Orbit a place|دوران حول مكان|Tour d’un lieu
+Reverse expansion|اتساع عكسي|Expansion inverse
+Altitude reveal|كشف بالارتفاع|Montée en altitude
+Horizon reveal|كشف الأفق|Révélation de l’horizon
+Geographic match cut|قطع متطابق بين مكانين|Raccord géographique
+Zoom by scales|تقريب حسب المقاييس|Zoom par échelles
+Isometric terrain|تضاريس متساوية القياس|Relief isométrique
+Two places compared|مقارنة مكانين|Deux lieux comparés
+Zoom out into context|ابتعاد نحو السياق|Recul vers le contexte
+Coastal parallax|عمق على طول الساحل|Parallaxe côtière
+Real road trip|رحلة على طرق حقيقية|Vrai trajet routier
+Rail route|طريق سكة حديد|Trajet en train
+Flight arc|قوس طيران|Arc de vol
+Maritime path|مسار بحري|Trajet en mer
+Bicycle itinerary|رحلة بالدراجة|Itinéraire à vélo
+Walking route|طريق مشيا|Trajet à pied
+Multi-stop itinerary|رحلة متعددة المحطات|Trajet à étapes
+Segment reveal|جزء بعد جزء|Segment par segment
+Route with a timeline|طريق مع خط زمني|Trajet avec chronologie
+Journey comparison|مقارنة رحلتين|Comparaison de trajets
+Route tracing|رسم الطريق بالقلم|Tracé du chemin
+Landmark stops|محطات بصور|Étapes en images
+Cumulative distance|مسافة متراكمة|Distance cumulée
+Done and still to go|ما قُطع وما بقي|Fait et à faire
+Many ways to travel|وسائل سفر متعددة|Plusieurs moyens de voyager
+Which country or region?|أي بلد أو جهة؟|Quel pays ou quelle région ?
+Which country?|أي بلد؟|Quel pays ?
+Which land?|أي أرض؟|Quelle terre ?
+Which place?|أي مكان؟|Quel lieu ?
+Which city?|أي مدينة؟|Quelle ville ?
+Which town?|أي بلدة؟|Quelle ville ?
+Which site?|أي موقع؟|Quel site ?
+Which village?|أي قرية؟|Quel village ?
+Which island?|أي جزيرة؟|Quelle île ?
+Which mountain?|أي جبل؟|Quelle montagne ?
+Which region?|أي جهة؟|Quelle région ?
+Which landscape?|أي منظر؟|Quel paysage ?
+Which public place?|أي مكان عام؟|Quel lieu public ?
+Where?|أين؟|Où ?
+Where to?|إلى أين؟|Vers où ?
+Above where?|فوق أي مكان؟|Au-dessus d’où ?
+Around what?|حول ماذا؟|Autour de quoi ?
+Starting where?|من أين؟|En partant d’où ?
+Taken where?|أين التقطت؟|Prise où ?
+Filmed where?|أين صُوِّر؟|Filmé où ?
+News from where?|أخبار من أين؟|Des nouvelles d’où ?
+Heartland|القلب|Cœur du territoire
+First centre|المركز الأول|Premier centre
+Second centre|المركز الثاني|Second centre
+To|إلى|Vers
+And to|وإلى|Et vers
+Through|عبر|Par
+Then|ثم|Puis
+Along|على طول|Le long de
+Towards|نحو|Vers
+Ends at|ينتهي عند|Finit à
+The power|القوة|La puissance
+First coast|الساحل الأول|Première côte
+Second coast|الساحل الثاني|Seconde côte
+First|الأول|Premier
+Second|الثاني|Second
+This country|هذا البلد|Ce pays
+Laid over|فوق|Posé sur
+Its region|جهته|Sa région
+Its country|بلده|Son pays
+One shore|ضفة|Une rive
+The other shore|الضفة الأخرى|L’autre rive
+Place on one side|مكان في جانب|Lieu d’un côté
+Place on the other|مكان في الجانب الآخر|Lieu de l’autre
+Point on one coast|نقطة على ساحل|Point sur une côte
+Point on the other|نقطة على الساحل الآخر|Point sur l’autre
+Centre of the old land|مركز الأرض القديمة|Centre de l’ancien territoire
+Schematic states, not historical evidence|دول تخطيطية، وليست دليلا تاريخيا|États schématiques, sans valeur de preuve historique
+A broad picture of a past event, not a record of troop positions.|صورة عامة لحدث ماض، وليست سجلا لمواقع الجيوش.|Une image générale d’un événement passé, pas un relevé de positions.
+Today's regions stand in as example steps. Schematic states, not historical evidence|جهات اليوم مجرد أمثلة للخطوات. دول تخطيطية، وليست دليلا تاريخيا|Les régions d’aujourd’hui servent d’exemple. États schématiques, sans valeur de preuve
+Lines join the places you choose. They are not surveyed roads.|الخطوط تصل الأماكن التي تختارها، وليست طرقا ممسوحة.|Les lignes relient vos lieux. Ce ne sont pas des routes relevées.
+The lines join the nearest towns. They are not roads.|الخطوط تصل أقرب المدن، وليست طرقا.|Les lignes relient les villes proches. Ce ne sont pas des routes.
+Broad directions, not exact ways.|اتجاهات عامة، وليست مسارات دقيقة.|Directions générales, pas des chemins exacts.
+The years are examples. Set your own in Story.|السنوات أمثلة. ضع سنواتك في «القصة».|Les années sont des exemples. Mettez les vôtres dans Récit.
+The sea way is schematic. Drag its points to follow a documented one.|الطريق البحري تخطيطي. اسحب نقاطه ليتبع طريقا موثقا.|La route maritime est schématique. Déplacez ses points selon vos sources.
+The way is illustrative.|الطريق توضيحي.|Le chemin est illustratif.
+A schematic plan of a past event.|مخطط تقريبي لحدث ماض.|Plan schématique d’un événement passé.
+An illustrative movement. Drag its points to follow what your sources describe.|حركة توضيحية. اسحب نقاطها لتتبع ما تصفه مصادرك.|Mouvement illustratif. Déplacez ses points selon vos sources.
+The way and the diary are examples until you write your own.|الطريق واليوميات أمثلة حتى تكتب ما عندك.|Le chemin et le carnet sont des exemples en attendant les vôtres.
+Dates and outlines are examples. Draw the ones your sources give.|التواريخ والحدود أمثلة. ارسم ما تذكره مصادرك.|Dates et contours sont des exemples. Tracez ceux de vos sources.
+Example words and areas. Nothing here is a linguistic survey.|كلمات ومناطق للمثال، وليست مسحا لغويا.|Mots et zones d’exemple. Rien ici n’est une enquête linguistique.
+Portraits, years and events are empty until you add them.|الصور والسنوات والأحداث فارغة حتى تضيفها.|Portraits, années et événements sont vides tant que vous ne les ajoutez pas.
+The old map is a drawing in an old style, not a historical source.|الخريطة القديمة رسم بأسلوب قديم، وليست مصدرا تاريخيا.|La vieille carte est un dessin à l’ancienne, pas une source historique.
+The rings are examples. Set their size and centre.|الدوائر أمثلة. حدد حجمها ومركزها.|Les cercles sont des exemples. Réglez taille et centre.
+The page carries your own words. Do not present it as a real newspaper.|الصفحة تحمل كلماتك أنت. لا تقدمها كجريدة حقيقية.|La page porte vos mots. Ne la présentez pas comme un vrai journal.
+Use only pictures and links you can stand behind.|استعمل فقط صورا وروابط يمكنك إثباتها.|N’utilisez que des images et liens que vous pouvez défendre.
+The imagery is from 2016 and is not live.|الصور من سنة 2016 وليست مباشرة.|L’imagerie date de 2016, elle n’est pas en direct.
+Illustrative. Add your source and date.|توضيحي. أضف مصدرك وتاريخك.|Illustratif. Ajoutez source et date.
+For past events only. Broad directions, no positions or units.|لأحداث الماضي فقط. اتجاهات عامة دون مواقع أو وحدات.|Événements passés seulement. Directions générales, sans positions ni unités.
+A calculated halfway line, not a legal boundary. Import a documented one as GeoJSON.|خط منتصف محسوب، وليس حدا قانونيا. استورد حدا موثقا GeoJSON.|Ligne médiane calculée, pas une limite légale. Importez-en une documentée en GeoJSON.
+Example claims that take no side. Draw or import the documented ones.|مطالب للمثال لا تنحاز لأحد. ارسم أو استورد الموثقة.|Revendications d’exemple, sans parti pris. Tracez ou importez les vraies.
+Today's outlines. Areas are kept exactly.|حدود اليوم. المساحات محفوظة بدقة.|Contours actuels. Les surfaces sont exactes.
+Measured on the sphere between the points on the map.|مقيسة على الكرة بين نقاط الخريطة.|Mesuré sur la sphère entre les points.
+Measured from the middle of the land.|مقيسة من وسط الأرض.|Mesuré depuis le centre du territoire.
+Real estimates for countries, mostly from 2019. Put in newer ones as a CSV table.|تقديرات حقيقية للبلدان، أغلبها من 2019. أدخل الأحدث بجدول CSV.|Vraies estimations, surtout de 2019. Ajoutez les plus récentes en CSV.
+Comes with made-up numbers, marked on screen. Put in your own table.|أرقام للمثال فقط، ومبيّن ذلك على الشاشة. ضع جدولك.|Chiffres inventés, signalés à l’écran. Mettez votre tableau.
+Real figures for the country, estimates mostly from 2019. The area is measured from the outline.|أرقام حقيقية للبلد، أغلبها من 2019. المساحة مقيسة من الحدود.|Vrais chiffres, surtout de 2019. La surface est mesurée sur le contour.
+Needs the round Earth. It does not work on a flat map.|يحتاج الأرض الكروية، ولا يعمل على خريطة مسطحة.|Demande le globe. Ne marche pas sur une carte à plat.
+Uses mapped railways. Needs internet the first time.|يستعمل سككا موثقة. يحتاج الإنترنت أول مرة.|Utilise les voies cartographiées. Internet nécessaire la première fois.
+The sea line is schematic until you move its points.|الخط البحري تخطيطي حتى تحرك نقاطه.|La ligne en mer est schématique tant que vous ne la modifiez pas.
+The ship line is schematic until you move its points.|خط السفينة تخطيطي حتى تحرك نقاطه.|La ligne du bateau est schématique tant que vous ne la modifiez pas.
+The two run at the pace you set, not at real travel times.|يسيران بالسرعة التي تحددها، لا بالوقت الحقيقي.|Les deux vont au rythme choisi, pas aux temps réels.
+Starts close to the ground, rides along the border as it is drawn, then pulls back to the whole land|تبدأ قرب الأرض وترافق الحدود وهي تُرسم، ثم تبتعد لترى البلد كله|Part près du sol, suit la frontière qui se trace, puis recule
+Ink soaks into bare paper, a pen draws the border by hand, old type is written last|الحبر يتشربه الورق، وريشة ترسم الحدود باليد، ثم يُكتب الاسم|L’encre imbibe le papier, une plume trace la frontière, le nom vient en dernier
+A slow orbit, a sudden dive, clouds that part, and only then a thin border|مدار بطيء ثم غوص مفاجئ وغيوم تنفرج، ثم حدود رفيعة|Orbite lente, plongée soudaine, nuages qui s’ouvrent, puis une fine frontière
+The land steps out of a clean page, moves aside, and the type takes the free half|يخرج البلد من صفحة نظيفة ويتنحى ليأخذ النص النصف الآخر|Le pays sort d’une page nette et laisse la moitié au texte
+A blank sheet lies on the land and is pulled off by its corner, the photograph shows below|ورقة بيضاء تُسحب من زاويتها فتظهر الصورة تحتها|Une feuille blanche est tirée par le coin, la photo apparaît dessous
+Shards hang in the air until something pulls them together, the hit shakes the frame|شظايا معلقة تنجذب بعضها إلى بعض، والاصطدام يهز الإطار|Des éclats en suspens s’attirent, le choc secoue l’image
+Reference lines, corner points and straight edges first, then the exact border and its measures|خطوط مرجعية ونقاط أولا، ثم الحدود الدقيقة وقياساتها|D’abord repères et points, puis la frontière exacte et ses mesures
+Lines of real height become a stepped model while the camera leans over it|خطوط ارتفاع حقيقية تصير مجسما مدرجا والكاميرا تميل فوقه|De vraies courbes de niveau deviennent une maquette en gradins
+The line grows walls, the walls get a top, and the block turns in the light|الخط يعلو جدرانا ثم سقفا، والمجسم يدور في الضوء|La ligne devient murs, puis un bloc qui tourne dans la lumière
+A folded sheet opens crease by crease on the table, then the camera leans over it|ورقة مطوية تُفتح طية بعد طية، ثم تميل الكاميرا فوقها|Une feuille pliée s’ouvre pli après pli, puis la caméra se penche
+Seen from the sea: the shore first, water lines around it, the land from the coast inwards, island by island|من البحر: الساحل أولا ثم خطوط الماء ثم البر جزيرة بعد جزيرة|Depuis la mer : le rivage, les lignes d’eau, puis la terre, île par île
+From the capital outwards, towns light up and join while the camera backs away|من العاصمة نحو الخارج، تضيء المدن وتتصل والكاميرا تبتعد|Depuis la capitale, les villes s’allument et se relient, la caméra recule
+Before dawn the land is dark. A low sun climbs and long mountain shadows shorten|قبل الفجر الأرض مظلمة، ثم ترتفع الشمس وتقصر ظلال الجبال|Avant l’aube tout est sombre. Le soleil monte, les ombres raccourcissent
+Begins inside the moving cloth and jumps back until the shape of the land appears|يبدأ داخل القماش المتموج ثم يقفز إلى الخلف حتى يظهر شكل البلد|Commence dans l’étoffe et recule par bonds jusqu’à la forme du pays
+A needle sews the land onto the cloth, loop after loop, each pulled tight|إبرة تخيط البلد على القماش غرزة بعد غرزة|Une aiguille coud le pays sur la toile, point après point
+Pigment runs over wet paper, pools at the edges and dries. The camera never moves|اللون يسيل على ورق مبلل ويتجمع عند الحواف ويجف. الكاميرا ثابتة|Le pigment coule sur papier humide et sèche. La caméra ne bouge pas
+The world drains away, the land stays as a photograph with its name standing upright beside it|يختفي العالم ويبقى البلد صورة واسمه قائم بجانبه|Le monde s’efface, le pays reste en photo, son nom debout à côté
+Paper goes through the press: one ink after another, out of place until the last plate|الورق يمر بالمطبعة: لون بعد لون، لا ينطبق حتى اللوح الأخير|Le papier passe sous presse : une encre après l’autre, calées à la dernière
+Snaps in, flickers on, a light keeps racing round. Fast and loud|يومض ويشتعل وضوء يجري حوله. سريع وصاخب|Ça claque, ça clignote, une lumière file autour. Rapide et fort
+A tremor, cracks along the border, then the map around it breaks into drifting plates|هزة ثم شقوق على الحدود، وتتكسر الخريطة حوله صفائح|Une secousse, des fissures, puis la carte se brise en plaques
+Every real region is set down from above, from the capital to the edges, while they are counted|كل جهة حقيقية تنزل من الأعلى، من العاصمة إلى الأطراف، مع العدّ|Chaque vraie région se pose, de la capitale aux bords, en étant comptée
+Sand in the wind finds its place, grain by grain, until the land lies still|رمل في الريح يجد مكانه حبة حبة حتى يسكن البلد|Le sable trouve sa place, grain par grain, jusqu’au repos
+Jigsaw pieces are picked up, turned and pressed into place, the last one in the middle|قطع أحجية تُرفع وتُدار وتوضع، وآخرها في الوسط|Des pièces de puzzle se posent, la dernière au centre
+The land opens like a drawer and shows the real height profile along the cut|ينفتح البلد كدرج ويظهر مقطع الارتفاع الحقيقي|Le pays s’ouvre comme un tiroir et montre son vrai profil
+The picture separates into planes: far map out of focus, land in front, the camera slides past|تنفصل الصورة طبقات: خريطة بعيدة ضبابية وبلد في المقدمة|L’image se sépare en plans : carte floue au loin, pays devant
+A land grows from state to state, each with its date|أرض تكبر من حال إلى حال، ولكل منها تاريخ|Un territoire grandit d’étape en étape, chacune datée
+The realm loses its edges, breaks in two and fades|تفقد الدولة أطرافها ثم تنقسم وتتلاشى|Le royaume perd ses bords, se coupe en deux et s’efface
+Two neighbours, and a border that is different at each date|جاران وحدود تختلف مع كل تاريخ|Deux voisins et une frontière différente à chaque date
+Cities are founded one by one, grow and find each other|مدن تُؤسَّس واحدة بعد أخرى وتكبر وتتصل|Les villes naissent une à une, grandissent et se relient
+A past battle, told broadly: two sides, the ground, the outcome|معركة ماضية بإيجاز: طرفان وأرض ونتيجة|Une bataille passée, à grands traits : deux camps, le terrain, l’issue
+One land after another changes hands, in the order you set|أرض بعد أخرى تنتقل، بالترتيب الذي تحدده|Les terres changent de mains, dans l’ordre choisi
+Several roads of trade at once, each with its goods|عدة طرق تجارية معا، ولكل منها بضاعته|Plusieurs routes de commerce, chacune ses marchandises
+Regions and centres over time, told without judgement|مناطق ومراكز عبر الزمن، دون حكم|Régions et centres au fil du temps, sans jugement
+Broad movements of people, wave after wave|تحركات واسعة للناس، موجة بعد موجة|Grands mouvements de population, vague après vague
+A power abroad takes hold of coasts, then of the land behind|قوة أجنبية تسيطر على السواحل ثم على ما وراءها|Une puissance prend les côtes, puis l’arrière-pays
+One land splits into its heirs, each with its own colour|أرض تنقسم بين ورثتها، ولكل لونه|Un royaume se partage entre héritiers, chacun sa couleur
+The seat of power moves from city to city|مقر الحكم ينتقل من مدينة إلى أخرى|Le siège du pouvoir passe de ville en ville
+Names in ink and walls rise where the old towns stood|أسماء بالحبر وأسوار ترتفع حيث كانت المدن القديمة|Noms à l’encre et murailles là où étaient les cités
+A sailing ship on an old chart, from port to port|سفينة شراعية على خريطة قديمة من ميناء إلى ميناء|Un voilier sur une vieille carte, de port en port
+A flat paper map, ink names and a caravan of camels|خريطة ورقية وأسماء بالحبر وقافلة جمال|Une carte de papier, des noms à l’encre, une caravane
+A land then, and the same frame today|أرض في الماضي، والإطار نفسه اليوم|Un territoire autrefois, le même cadre aujourd’hui
+The dust clears, a site appears, and its archive opens beside it|ينقشع الغبار ويظهر الموقع ويُفتح أرشيفه بجانبه|La poussière tombe, un site apparaît, son archive s’ouvre à côté
+An enclosed town, shown as an old plan with its phases|مدينة محاصرة على مخطط قديم بمراحله|Une ville encerclée, sur un vieux plan, phase par phase
+One long line of people divides, takes two ways, and joins up further on|صف طويل من الناس يفترق في طريقين ثم يلتقي|Une longue file se divise, prend deux chemins et se rejoint
+A small party walks into the unknown, and the diary fills as it goes|جماعة صغيرة تمشي نحو المجهول واليوميات تُكتب معها|Un petit groupe marche vers l’inconnu, le carnet se remplit
+Walls, quarters and roads spread out from an old core, date by date|أسوار وأحياء وطرق تمتد من نواة قديمة، تاريخا بعد تاريخ|Murs, quartiers et routes s’étendent du vieux centre, date par date
+A word travels from mouth to mouth and changes on its way|كلمة تنتقل من فم إلى فم وتتغير في الطريق|Un mot passe de bouche en bouche et change en route
+Portraits step out of the places where things happened|صور تخرج من الأماكن التي وقعت فيها الأحداث|Des portraits sortent des lieux des événements
+An old drawn map gives way to the land as satellites see it now|خريطة مرسومة قديمة تفسح المجال لصورة الأقمار اليوم|Une vieille carte cède la place à la vue satellite actuelle
+A place without a name. The clues gather, then it is told|مكان بلا اسم. تتجمع الدلائل ثم يُكشف|Un lieu sans nom. Les indices s’ajoutent, puis on le dit
+A wide circle narrows down, step by step|دائرة واسعة تضيق خطوة بخطوة|Un grand cercle se resserre pas à pas
+Your photograph rises out of the map where it was taken|صورتك ترتفع من الخريطة حيث التُقطت|Votre photo surgit de la carte, là où elle fut prise
+The map becomes the old picture|الخريطة تصير الصورة القديمة|La carte devient l’image ancienne
+Empty land all around, and one small light in it|أرض خالية وضوء صغير واحد فيها|Du vide tout autour, et une petite lumière
+The sea goes quiet and one island is left|يهدأ البحر وتبقى جزيرة واحدة|La mer se tait, il reste une île
+Height bands climb to the summit and its name lands on top|طبقات الارتفاع تصعد إلى القمة ويحط اسمها فوقها|Les bandes d’altitude montent au sommet, son nom s’y pose
+A line from the exact place to a panel of facts|خط من المكان الدقيق إلى لوحة معلومات|Une ligne du lieu exact vers une fiche
+A front page with your headline and the map as its picture|صفحة أولى بعنوانك والخريطة صورتها|Une une avec votre titre et la carte en image
+Your pictures pinned to their places, joined with red thread|صورك مثبتة في أماكنها ويربطها خيط أحمر|Vos images épinglées à leur place, reliées de fil rouge
+Frame by frame closer, like reading an image from orbit|اقتراب إطارا بعد إطار كقراءة صورة من المدار|De plus près image par image, comme depuis l’orbite
+The camera dives and lands inside your own video|الكاميرا تغوص وتحط داخل الفيديو الخاص بك|La caméra plonge et entre dans votre vidéo
+Affected regions as calm hatching over years, never live|مناطق متأثرة بتظليل هادئ عبر السنوات، غير مباشر|Zones touchées en hachures calmes, au fil des ans, jamais en direct
+Broad arrows of a past campaign, with its phases|أسهم عريضة لحملة ماضية بمراحلها|Larges flèches d’une campagne passée, par phases
+Why a place matters: rings, neighbours and what lies near|لماذا المكان مهم: دوائر وجيران وما حوله|Pourquoi un lieu compte : cercles, voisins, alentours
+The line halfway between two coasts, calculated from points you set|خط المنتصف بين ساحلين، محسوب من نقاطك|La ligne à mi-chemin de deux côtes, calculée depuis vos points
+Members light up together and are tied to each other|الأعضاء يضيئون معا ويرتبطون|Les membres s’allument ensemble et se relient
+Two spheres that overlap, with soft edges on purpose|دائرتا نفوذ تتداخلان بحواف ناعمة عمدا|Deux sphères qui se recouvrent, aux bords flous exprès
+Each claim in its own hatching, the area in question in neutral grey|لكل مطلب تظليله، والمنطقة المتنازع عليها بالرمادي|Chaque revendication hachurée, la zone en question en gris neutre
+A narrow passage, its width, and the trade that goes through|ممر ضيق وعرضه والتجارة التي تعبره|Un passage étroit, sa largeur et le commerce qui y passe
+One hub and everything tied to it|مركز وكل ما يرتبط به|Un centre et tout ce qui s’y relie
+One country laid over another without changing its size|بلد فوق آخر دون تغيير حجمه|Un pays posé sur un autre, sans changer de taille
+Measured lines from one place to several, nearest first|خطوط مقيسة من مكان إلى عدة، الأقرب أولا|Lignes mesurées d’un lieu vers plusieurs, le plus proche d’abord
+One land alone, with the distance to its nearest neighbours|أرض وحدها مع المسافة إلى أقرب جيرانها|Une terre seule, et la distance à ses voisins
+Darker means more people, with the total counting up|الأغمق يعني سكانا أكثر، والمجموع يعدّ|Plus foncé, plus d’habitants, et le total qui défile
+Warmth gathers where the points are close together|الحرارة تتجمع حيث تتقارب النقاط|La chaleur s’accumule où les points sont serrés
+Economies by colour, with room for very large differences|الاقتصادات بالألوان مع مجال لفروق كبيرة|Les économies en couleurs, même très différentes
+Bars overtake each other as the years pass, the map follows|أشرطة تتجاوز بعضها مع السنوات والخريطة تتبع|Les barres se dépassent au fil des ans, la carte suit
+Columns stand up on the map itself, seen from the side|أعمدة ترتفع على الخريطة نفسها|Des colonnes se dressent sur la carte
+Circles by city, their area equal to the number|دوائر حسب المدينة ومساحتها بقدر العدد|Un cercle par ville, sa surface égale au nombre
+Each land fills up like a glass to its share|كل بلد يمتلئ ككأس بقدر حصته|Chaque pays se remplit comme un verre
+Big numbers beside the map, counting up one after another|أرقام كبيرة بجانب الخريطة تعدّ واحدا بعد آخر|De grands nombres à côté de la carte, l’un après l’autre
+The same map through the years, colour by colour|الخريطة نفسها عبر السنوات لونا بعد لون|La même carte au fil des ans, couleur par couleur
+Amounts travel between places, thicker where more flows|كميات تنتقل بين الأماكن، أسمك حيث تزيد|Des quantités voyagent, plus épais là où ça circule plus
+From space to one place, its land lit up on the way|من الفضاء إلى مكان واحد، وبلده يضيء في الطريق|De l’espace à un lieu, son pays éclairé au passage
+Straight down, gliding over a region with its towns|من الأعلى مباشرة، انزلاق فوق جهة ومدنها|À la verticale, en glissant sur une région et ses villes
+A still page of an atlas. Only the ink moves|صفحة أطلس ساكنة. الحبر وحده يتحرك|Une page d’atlas immobile. Seule l’encre bouge
+The camera slides sideways past a row of places|الكاميرا تنزلق جانبا أمام صف من الأماكن|La caméra glisse le long d’une rangée de lieux
+Glide low over mountains|تحليق منخفض فوق الجبال|Vol bas au-dessus des montagnes
+Half a circle around it, close to the ground|نصف دائرة حوله قرب الأرض|Un demi-cercle autour, près du sol
+Begins inside one land, then the whole world grows around it|يبدأ داخل بلد ثم يتسع العالم حوله|Commence dans un pays, puis le monde grandit autour
+Rises straight up while a counter shows how high you are|صعود مستقيم وعداد يظهر الارتفاع|Monte tout droit, un compteur donne l’altitude
+Looks down first, then up until the curve of the Earth and the sky appear|تنظر إلى الأسفل ثم إلى الأعلى حتى يظهر انحناء الأرض|Regarde en bas, puis monte jusqu’à la courbure de la Terre
+Two places in exactly the same frame, joined by one hard cut|مكانان في الإطار نفسه تماما يربطهما قطع حاد|Deux lieux dans le même cadre, joints par une coupe franche
+Stops at each scale: continent, country, region, town|توقف عند كل مقياس: قارة وبلد وجهة ومدينة|S’arrête à chaque échelle : continent, pays, région, ville
+A model on a table: long lens, strong relief, slow turn|مجسم على طاولة: عدسة طويلة وتضاريس قوية ودوران بطيء|Une maquette sur table : longue focale, relief fort, lente rotation
+Both in one frame, with their positions and the distance|كلاهما في إطار واحد مع الموقع والمسافة|Les deux dans une image, avec positions et distance
+A town, then its region, then its country, each drawn as the camera leaves|مدينة ثم جهتها ثم بلدها، تُرسم والكاميرا تبتعد|Une ville, sa région, son pays, tracés pendant que la caméra part
+Low along the shore, the near and the far moving apart|تحليق منخفض على الساحل، القريب والبعيد يتباعدان|Bas le long du rivage, le proche et le lointain se séparent
+Drive between cities on the real roads|قيادة بين المدن على الطرق الحقيقية|Rouler entre des villes sur les vraies routes
+A train on the real tracks, sleepers under the line|قطار على السكة الحقيقية|Un train sur les vraies voies, traverses sous la ligne
+Leave one city, follow the plane, land in the next|غادر مدينة واتبع الطائرة وحط في التالية|Quitter une ville, suivre l’avion, atterrir dans l’autre
+A ship on a nautical chart, with a wake and depth of blue|سفينة على خريطة بحرية تترك أثرا في الأزرق|Un bateau sur carte marine, avec son sillage
+Day by day on two wheels, on cycle-friendly roads|يوما بعد يوم على دراجة وطرق مناسبة|Jour après jour à vélo, sur des routes adaptées
+Walk or drive through a city, street by street|امش أو قد داخل مدينة شارعا بعد شارع|À pied ou en voiture dans une ville, rue par rue
+Fly from country to country|طر من بلد إلى بلد|Voler de pays en pays
+Each part of the way in its own colour, one after the other|كل جزء من الطريق بلونه، واحدا بعد آخر|Chaque partie du chemin dans sa couleur, l’une après l’autre
+A bar of dates or days runs along with the journey|شريط تواريخ أو أيام يرافق الرحلة|Une barre de dates ou de jours accompagne le trajet
+The same trip twice, by road and by air, racing on one map|الرحلة نفسها مرتين، برا وجوا، تتسابق على خريطة|Le même trajet deux fois, par route et par air
+A pen follows the way on paper, no vehicle|قلم يتبع الطريق على الورق دون مركبة|Une plume suit le chemin sur le papier, sans véhicule
+At every stop a card with your own photo rises|عند كل محطة ترتفع بطاقة بصورتك|À chaque étape, une fiche avec votre photo
+A counter adds up the kilometres on the way|عداد يجمع الكيلومترات في الطريق|Un compteur additionne les kilomètres
+The way ahead waits in grey while the travelled part fills|الطريق المتبقي رمادي والمقطوع يمتلئ|Le reste attend en gris, la partie faite se remplit
+A car, a plane and a ship in one journey|سيارة وطائرة وسفينة في رحلة واحدة|Voiture, avion et bateau dans un même voyage
+Deep zoom|تقريب عميق|Zoom profond
+Earth reveal|من الفضاء إلى الأرض|Révélation de la Terre
+Orbit|مدار|Orbite
+Fly over|تحليق|Survol
+Push in|اقتراب|Avancer
+Pull back|ابتعاد|Reculer
+Tilt reveal|كشف بالإمالة|Révélation en bascule
+Follow the traveller|اتبع المسافر|Suivre le voyageur
+Fly to|طر إلى|Voler vers
+Cinematic pan|حركة أفقية سينمائية|Panoramique cinéma
+Globe rotation|دوران الكرة|Rotation du globe
+Crane up|رافعة إلى الأعلى|Grue vers le haut
+Spiral down|نزول حلزوني|Descente en spirale
+Snap zoom|تقريب خاطف|Zoom éclair
+Slow drift|انجراف بطيء|Lente dérive
+Look to the horizon|نظر إلى الأفق|Vers l’horizon
+Dolly zoom|تقريب مع تراجع|Travelling compensé
+Banked turn|انعطاف مائل|Virage incliné
+Chase the traveller|طارد المسافر|Poursuivre le voyageur
+Above the traveller|فوق المسافر|Au-dessus du voyageur
+Handheld|كاميرا محمولة|Caméra à l’épaule
+Parallax arc|قوس بعمق|Arc en parallaxe
+Look back|نظرة إلى الخلف|Regard en arrière
+Whip look|التفاتة سريعة|Regard fouetté
+Drawn path|مسار مرسوم|Chemin tracé
+Locked shot|لقطة ثابتة|Plan fixe
+Orbital dive|غوص من المدار|Plongée orbitale
+Border tracking|تتبع الحدود|Suivi de frontière
+Multi-stage zoom|تقريب على مراحل|Zoom par étapes
+Reverse discovery|اكتشاف عكسي|Découverte inverse
+Satellite orbit|مدار قمر صناعي|Orbite de satellite
+Low altitude tracking|تتبع منخفض|Suivi à basse altitude
+Continental crossing|عبور القارة|Traversée du continent
+Documentary push|اقتراب وثائقي|Avancée documentaire
+Overhead to perspective|من الأعلى إلى المنظور|De la verticale à la perspective
+City to country|من المدينة إلى البلد|De la ville au pays
+Old map parallax|عمق خريطة قديمة|Parallaxe de vieille carte
+Cloud break|انفراج الغيوم|Trouée de nuages
+Topographic emergence|ظهور التضاريس|Émergence du relief
+Map unfolding|فتح الخريطة|Dépliage de la carte
+Historical engraving|نقش تاريخي|Gravure historique
+Administrative assembly|تجميع الجهات|Assemblage des régions
+Contour transformation|تحول خطوط الارتفاع|Transformation des courbes
+Border stitching|خياطة الحدود|Couture de la frontière
+Classic flight|طيران كلاسيكي|Vol classique
+Cinematic arc|قوس سينمائي|Arc cinéma
+Takeoff and landing|إقلاع وهبوط|Décollage et atterrissage
+Cinematic speed ramp|تسارع سينمائي|Rampe de vitesse
+Glowing trail|أثر متوهج|Traînée lumineuse
+Fading trail|أثر يتلاشى|Traînée qui s’efface
+Animated dashes|شرطات متحركة|Tirets animés
+Double line|خط مزدوج|Double ligne
+Travelling pulse|نبضة مسافرة|Pulsation en route
+Paper plane|طائرة ورقية|Avion en papier
+Elastic departure|انطلاق مرن|Départ élastique
+Comet trail|أثر مذنب|Traînée de comète
+Progressive draw|رسم تدريجي|Tracé progressif
+Radar departure and arrival|رادار عند الانطلاق والوصول|Radar au départ et à l’arrivée
+Minimal documentary|وثائقي بسيط|Documentaire minimal
+Vapour trails|خطوط التكاثف|Traînées de vapeur
+Altitude profile|مقطع الارتفاع|Profil d’altitude
+Gates of light|بوابات ضوء|Portes de lumière
+Loop|تكرار|Boucle
+Formation|تشكيل|Formation
+One to many|من واحد إلى عدة|D’un vers plusieurs
+Distance scale|مقياس المسافة|Échelle de distance
+Final approach|الاقتراب الأخير|Approche finale
+Road building|بناء الطريق|Construction de route
+Railway|سكة حديد|Voie ferrée
+Footprints|آثار أقدام|Traces de pas
+Milestones|علامات الطريق|Bornes
+Brush stroke|ضربة فرشاة|Coup de pinceau
+Moving arrows|أسهم متحركة|Flèches mobiles
+Stitched|مخيط|Cousu
+Straight to real road|من المستقيم إلى الطريق الحقيقي|De la droite à la vraie route
+Bow waves|أمواج السفينة|Vagues d’étrave
+Convoy|موكب مركبات|Convoi
+Dust trail|أثر غبار|Traînée de poussière
+Caravan|قافلة|Caravane
+Riders|فرسان|Cavaliers
+People on foot|ناس يمشون|Gens à pied
+Wagons|عربات|Chariots
+Sea voyage|رحلة بحرية|Voyage en mer
+Advancing arrow|سهم يتقدم|Flèche qui avance
+Inscription|نقش|Inscription
+Year counter|عداد السنوات|Compteur d’années
+Fortress|قصبة|Forteresse
+Minaret|صومعة|Minaret
+Wax seal|ختم شمعي|Sceau de cire
+Compass rose|وردة الرياح|Rose des vents
+Old realm|مملكة قديمة|Ancien royaume
+Ink dot|نقطة حبر|Point d’encre
+Border draw|رسم الحدود|Tracé de la frontière
+Two directions|اتجاهان|Deux directions
+From many points|من نقاط كثيرة|De plusieurs points
+Travelling light|ضوء مسافر|Lumière en route
+Ink pen|قلم حبر|Plume
+Marching dashes|شرطات تسير|Tirets en marche
+Spreading contours|خطوط تنتشر|Contours qui s’étendent
+Pieces fly together|القطع تتجمع|Morceaux qui s’assemblent
+Dotted line|خط منقط|Ligne pointillée
+Opposite lines|خطان متقابلان|Lignes opposées
+Atlas band|شريط أطلس|Bande d’atlas
+Circle to border|من الدائرة إلى الحدود|Du cercle à la frontière
+Scanner|ماسح|Scanner
+Rough to exact|من التقريب إلى الدقة|Du brouillon à l’exact
+Electric|كهربائي|Électrique
+Glowing border|حدود متوهجة|Frontière lumineuse
+Flag|علم|Drapeau
+Radial reveal|كشف شعاعي|Révélation radiale
+Pulse wave|موجة نبض|Onde
+Scanner fill|تعبئة بالماسح|Remplissage au scanner
+Satellite reveal|كشف بالقمر الصناعي|Révélation satellite
+Grid reveal|كشف بالشبكة|Révélation en grille
+Contour reveal|كشف بخطوط الارتفاع|Révélation par courbes
+Fade in|ظهور تدريجي|Apparition
+Progressive fill|تعبئة تدريجية|Remplissage progressif
+Centre expansion|اتساع من الوسط|Depuis le centre
+Directional wipe|مسح باتجاه|Balayage orienté
+Radar reveal|كشف بالرادار|Révélation radar
+3D extrusion|بروز ثلاثي الأبعاد|Extrusion 3D
+Gradient sweep|تدرج لوني|Balayage en dégradé
+Light sweep|مسحة ضوء|Balayage de lumière
+Mask reveal|كشف بالقناع|Révélation par masque
+Elastic pop up|بروز مرن|Apparition élastique
+Spread from a city|انتشار من مدينة|Depuis une ville
+Ink diffusion|انتشار الحبر|Diffusion d’encre
+Edge to centre|من الحافة إلى الوسط|Du bord au centre
+Mosaic|فسيفساء|Mosaïque
+Spiral|حلزون|Spirale
+Rising over the land|صعود فوق الأرض|Montée sur le relief
+Halftone|نقاط طباعة|Trame
+Brush strokes|ضربات فرشاة|Coups de pinceau
+Pencil hatching|تظليل بالقلم|Hachures au crayon
+Interlocking strips|أشرطة متشابكة|Bandes croisées
+Spotlight|بقعة ضوء|Projecteur
+Colour only here|اللون هنا فقط|Couleur ici seulement
+One colour around it|لون واحد حوله|Une seule couleur autour
+Shallow focus|تركيز ضحل|Faible profondeur
+Breaks into squares|يتكسر مربعات|Se brise en carrés
+Paper cut-out|ورق مقصوص|Papier découpé
+Layered paper|ورق طبقات|Papier en couches
+Negative space|فراغ|Espace négatif
+Closing circle|دائرة تنغلق|Cercle qui se ferme
+Lifted piece|قطعة مرفوعة|Pièce soulevée
+Magnifying glass|عدسة مكبرة|Loupe
+Target frame|إطار هدف|Cadre de visée
+Documentary focus|تركيز وثائقي|Accent documentaire
+Slide up|انزلاق إلى الأعلى|Glisse vers le haut
+Slide down|انزلاق إلى الأسفل|Glisse vers le bas
+Slide left|انزلاق إلى اليسار|Glisse à gauche
+Slide right|انزلاق إلى اليمين|Glisse à droite
+Typewriter|آلة كاتبة|Machine à écrire
+Character reveal|حرف بعد حرف|Lettre par lettre
+Word reveal|كلمة بعد كلمة|Mot par mot
+Tracking expansion|اتساع الحروف|Lettres qui s’écartent
+Scale reveal|ظهور بالحجم|Apparition en taille
+Blur reveal|ظهور من الضباب|Sortie du flou
+Elastic pop|قفزة مرنة|Saut élastique
+Documentary lower third|عنوان سفلي وثائقي|Bandeau documentaire
+Geographic callout|إشارة إلى المكان|Repère géographique
+Line by line|سطرا بسطر|Ligne par ligne
+Standing letters|حروف قائمة|Lettres debout
+Ink outline|إطار حبر|Contour à l’encre
+Two halves|نصفان|Deux moitiés
+Shutters|مصاريع|Volets
+Decoding|فك التشفير|Décodage
+Marker pen|قلم تظليل|Surligneur
+Counting number|رقم يعدّ|Nombre qui compte
+Curved title|عنوان منحن|Titre courbe
+Engraving|نقش|Gravure
+Number wheels|عجلات أرقام|Rouleaux de chiffres
+Coordinates|إحداثيات|Coordonnées
+Editorial title|عنوان تحريري|Titre éditorial
+Built from blocks|مبني من كتل|Construit en blocs
+Unfolding letters|حروف تُفتح|Lettres dépliées
+Kinetic words|كلمات حركية|Mots cinétiques
+Closing outlines|إطارات تنغلق|Contours qui se referment
+Along a river|على طول نهر|Le long d’un fleuve
+Rises from a line|يصعد من خط|Sort d’une ligne
+Rubber stamp|ختم مطاطي|Tampon
+Opens from the middle|يُفتح من الوسط|S’ouvre du milieu
+Glitch|تشويش|Glitch
+Fills like water|يمتلئ كالماء|Se remplit comme l’eau
+Rolling letters|حروف متدحرجة|Lettres qui roulent
+Letters fly together|الحروف تتجمع|Lettres qui s’assemblent
+Words slam in|كلمات تصطدم|Mots percutants
+Waving letters|حروف متموجة|Lettres ondulantes
+Light over the letters|ضوء على الحروف|Lumière sur les lettres
+Printed on the ground|مطبوع على الأرض|Imprimé au sol
+Drop pin|دبوس يسقط|Épingle qui tombe
+Bounce|ارتداد|Rebond
+Scale pop|قفزة حجم|Saut de taille
+Radar pulse|نبضة رادار|Pulsation radar
+Breathing marker|علامة تتنفس|Repère qui respire
+Expanding rings|حلقات تتسع|Anneaux qui s’élargissent
+Glow pulse|نبضة توهج|Lueur battante
+Elastic arrival|وصول مرن|Arrivée élastique
+Line callout|خط إشارة|Ligne de rappel
+Floating marker|علامة عائمة|Repère flottant
+Ripple|تموج|Ondulation
+Directional reveal|كشف باتجاه|Révélation orientée
+Minimal fade|تلاش بسيط|Fondu minimal
+Sequential pins|دبابيس متتابعة|Épingles en suite
+Target lock|تثبيت الهدف|Verrouillage de cible
+Cross dissolve|تلاش متبادل|Fondu enchaîné
+Cinematic zoom|تقريب سينمائي|Zoom cinéma
+Match camera|تطابق الكاميرا|Raccord de caméra
+Directional pan|انزلاق باتجاه|Panoramique orienté
+Orbit transition|انتقال مداري|Transition en orbite
+Whip pan|حركة خاطفة|Panoramique filé
+Blur transition|انتقال ضبابي|Transition floue
+Fade through black|عبر الأسود|Fondu au noir
+Fade through white|عبر الأبيض|Fondu au blanc
+Earth pullback|ابتعاد عن الأرض|Recul vers la Terre
+Fly through|اختراق|Traversée
+Smooth camera morph|انتقال كاميرا ناعم|Passage fluide de caméra
+Documentary cut|قطع وثائقي|Coupe documentaire
+Ink spread|انتشار الحبر|Tache d’encre
+Page turn|قلب الصفحة|Page tournée
+Plane passes|مرور طائرة|Passage d’avion
+Terrain flythrough|عبور التضاريس|Traversée du relief
+Cloud passage|مرور الغيوم|Passage de nuages
+Paper tear|تمزق الورق|Papier déchiré
+Compass rotation|دوران البوصلة|Rotation de boussole
+Historical time shift|انتقال زمني|Saut dans le temps
+Topographic morph|تحول طبوغرافي|Métamorphose du relief
+Cartographic print|طباعة خرائطية|Impression de carte
+Border match|تطابق الحدود|Raccord de frontières
+Geographic shape|شكل جغرافي|Forme géographique
+Depth push|دفع في العمق|Poussée en profondeur
+Route continuation|تتمة الطريق|Suite du trajet
+Atmospheric dissolve|تلاش جوي|Fondu atmosphérique
+Material transformation|تحول المادة|Changement de matière
+Lower third|عنوان سفلي|Bandeau bas
+Letter by letter|حرفا بحرف|Lettre par lettre
+Word by word|كلمة بكلمة|Mot par mot
+Spring|نابض|Ressort
+Drop|سقوط|Chute
+Breathing|تنفس|Respiration
+Floating|طفو|Flottement
+Takeoff|إقلاع|Décollage
+Landing|هبوط|Atterrissage
+Sway|تمايل|Balancement
+Banking|ميل في المنعطف|Inclinaison
+Dust|غبار|Poussière
+Company on the way|رفقة في الطريق|Compagnons de route
+Gradient|تدرج|Dégradé
+Ink border|حدود حبر|Frontière à l’encre
+Dotted border|حدود منقطة|Frontière pointillée
+Glowing outline|إطار متوهج|Contour lumineux
+Satellite imagery|صور فضائية|Imagerie satellite
+Height bands|طبقات ارتفاع|Bandes d’altitude
+Instead of the date|بدل التاريخ|À la place de la date
+Turn into a journey with real roads|حوّلها إلى رحلة بطرق حقيقية|Transformer en trajet sur vraies routes
+Roads are worked out in this browser from OpenStreetMap, free and without an account. If you run your own OSRM server you can use it instead. Turn limits such as no-left-turn signs are only known to a server.|تُحسب الطرق في هذا المتصفح من OpenStreetMap مجانا ودون حساب. يمكنك استعمال خادم OSRM خاص بك. قيود الانعطاف لا يعرفها إلا الخادم.|Les routes sont calculées dans ce navigateur depuis OpenStreetMap, sans compte. Vous pouvez utiliser votre serveur OSRM. Seul un serveur connaît les interdictions de tourner.
+OSRM server address|عنوان خادم OSRM|Adresse du serveur OSRM
+Only one name|اسم واحد فقط|Un seul nom
+The same name on a point or stop steps back|الاسم المكرر على نقطة أو محطة يختفي|Le même nom sur un point ou une étape s’efface
+Editing keyframes|تعديل المفاتيح|Images clés
+Add paper|أضف الورق|Ajouter le papier
+Until|حتى|Jusqu’à
+Uncertainty|هامش الخطأ|Marge d’incertitude
+This outline is|هذه الحدود|Ce contour est
+Write the source, or choose another class.|اكتب المصدر، أو اختر صنفا آخر.|Indiquez la source, ou choisissez une autre classe.
+On screen this date reads as:|يظهر هذا التاريخ على الشاشة هكذا:|À l’écran, cette date indique :

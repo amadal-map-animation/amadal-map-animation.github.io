@@ -19,12 +19,12 @@ import { addEffect, addLayer, addLook, addPlace, addShape, aspect, curCam, curSc
 
 const ICON: Record<PlaceType, any> = { country: Globe2, region: Layers, land: Mountain, range: Mountain, sea: Waves, peak: Mountain, city: MapPin, continent: Globe2, province: Layers, river: Waves, lake: Waves };
 export function PlaceSearch({ onPick, types, value, placeholder = 'Search a country, city or mountain', auto, id, big }: { onPick: (p: Place) => void; types?: PlaceType[]; value?: string; placeholder?: string; auto?: boolean; id: string; big?: boolean }) {
-  const [q, setQ] = useState(value ?? ''), [open, setOpen] = useState(false), [i, setI] = useState(0), ref = useRef<HTMLInputElement>(null), ready = useStore(s => s.ready);
+  const [q, setQ] = useState(value ?? ''), [open, setOpen] = useState(false), [i, setI] = useState(0), ref = useRef<HTMLInputElement>(null), ready = useStore(s => s.ready), now = useRef(value); now.current = value;
   const res = useMemo(() => { if (!open) return []; const c = coords(q); return c ? [c] : search(q, types); }, [q, open, ready]);
   useEffect(() => { if (value !== undefined) setQ(value); }, [value]); useEffect(() => { if (auto) ref.current?.focus(); }, []);
   const shut = useRef(0), choose = (p: Place) => { onPick(p); setOpen(false); setQ(value === undefined ? '' : p.name); ref.current?.blur(); };
   return <div className={'search' + (big ? ' big' : '')}><Search size={15} /><input ref={ref} id={id} value={q} placeholder={placeholder} autoComplete="off" spellCheck={false} dir="auto" role="combobox" aria-expanded={open && !!res.length} aria-controls={id + '-list'} aria-activedescendant={res[i] ? `${id}-${i}` : undefined}
-    onChange={e => { clearTimeout(shut.current); setQ(e.target.value); setOpen(true); setI(0); }} onFocus={e => { clearTimeout(shut.current); e.target.select(); if (value === undefined) setOpen(true); }} onBlur={() => shut.current = window.setTimeout(() => { setOpen(false); if (value !== undefined) setQ(value); }, 120)}
+    onChange={e => { clearTimeout(shut.current); setQ(e.target.value); setOpen(true); setI(0); }} onFocus={e => { clearTimeout(shut.current); e.target.select(); if (value === undefined) setOpen(true); }} onBlur={() => shut.current = window.setTimeout(() => { setOpen(false); if (now.current !== undefined) setQ(now.current); }, 120)}
     onKeyDown={e => { e.stopPropagation(); if (e.key === 'ArrowDown') { e.preventDefault(); setI(Math.min(res.length - 1, i + 1)); } if (e.key === 'ArrowUp') { e.preventDefault(); setI(Math.max(0, i - 1)); } if (e.key === 'Enter' && res[i]) choose(res[i]); if (e.key === 'Escape') ref.current?.blur(); }} />
     {!!q && value === undefined && <button className="clear" aria-label="Clear" onMouseDown={e => { e.preventDefault(); setQ(''); }}><X size={13} /></button>}
     {open && !!q.trim() && <ul id={id + '-list'} role="listbox">{res.map((p, n) => { const I = ICON[p.type]; return <li key={p.id} id={`${id}-${n}`} role="option" aria-selected={n === i} className={n === i ? 'on' : ''} onMouseEnter={() => setI(n)} onMouseDown={e => { e.preventDefault(); choose(p); }}><I size={15} /><b>{p.name}</b><small>{p.type === 'country' ? 'Country' : p.type === 'peak' || p.type === 'province' || p.type === 'lake' || p.id === '' ? p.parent : p.type === 'city' || p.type === 'region' ? `${PLACE_KIND[p.type]}, ${p.parent}` : PLACE_KIND[p.type]}</small></li>; })}{!res.length && <li className="none">{ready ? 'No place with that name. Try another spelling.' : 'Still loading places'}</li>}</ul>}
@@ -37,7 +37,7 @@ export function Sidebar() {
   const tab = useStore(s => s.tab);
   return <aside className="panel side" aria-label="Library">
     <PlaceSearch id="find" onPick={p => addPlace(p)} />
-    <nav role="tablist">{TABS.map(([id, n, I]) => <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'on' : ''} onClick={() => set({ tab: id })}><I size={17} strokeWidth={1.7} /><span>{n}</span></button>)}</nav>
+    <nav role="tablist">{TABS.map(([id, n, I]) => <button key={id} role="tab" aria-selected={tab === id} title={n} className={tab === id ? 'on' : ''} onClick={() => set({ tab: id })}><I size={17} strokeWidth={1.7} /><span>{n}</span></button>)}</nav>
     <div className="scroll">{tab === 'places' ? <Places /> : tab === 'journey' ? <JourneyTab /> : tab === 'moves' ? <Library /> : tab === 'compose' ? <Compose /> : tab === 'story' ? <StoryTab /> : tab === 'elements' ? <Elements /> : <Styles />}</div>
   </aside>;
 }

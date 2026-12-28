@@ -75,7 +75,7 @@ interface LayerBase {
   anim?: Record<string, Track>;
 }
 export interface GeoShape { type: 'Polygon' | 'MultiPolygon' | 'LineString' | 'MultiLineString'; coordinates: any }
-export interface HighlightLayer extends LayerBase { type: 'highlight'; place: string; fill: number; line: number; glow: number; dim: number;
+export interface HighlightLayer extends LayerBase { type: 'highlight'; place: string; /** Where an outline of one's own comes from. An outline without this is the maker's own drawing. */ sure?: Sure; source?: string; fill: number; line: number; glow: number; dim: number;
   /** Shape brought in from a file, or drawn by hand. */ geo?: GeoShape;
   /** A picture used as its flag, instead of the country's own. */ flag?: string;
   progress?: number; extrude?: number; dash?: 'solid' | 'dashed'; shadow?: number; /** Border colour, when it differs from the fill. */ lineColor?: string }
@@ -104,10 +104,10 @@ export interface RouteLayer extends LayerBase {
 export interface ImageLayer extends LayerBase { type: 'image'; lng: number; lat: number; src: string; ratio: number; size: number; caption: string; /** Laid on the ground between these edges: west, south, east, north. */ bounds?: [number, number, number, number];
   /** Moving footage instead of a still. The file is kept in this browser like a sound. */ clip?: { file: string; len: number; src: number; name: string }; /** 0 a card on the map, 1 the whole picture. */ full?: number; frame?: 'card' | 'polaroid' | 'archive' | 'plain'; /** Says what is missing while no picture is chosen. */ wants?: string }
 // ---------- telling a story: dates, panels, links and data
-/** How sure a date is. It is always shown to the maker, and on screen when the date panel says so. */
-export type Sure = 'sourced' | 'approx' | 'example';
+/** How far a date or a border can be trusted: verified against a source, reconstructed, drawn by the maker, or made up to explain. Always shown to the maker, and on screen with the date. */
+export type Sure = 'sourced' | 'approx' | 'user' | 'example';
 /** One moment of history on a scene's date track. `at` is when it begins on screen, so the tempo is free of the calendar. */
-export interface Era { id: string; label: string; at: number; /** The number a running year counts through. */ year?: number; /** How the map gets here from the date before. */ blend: 'cut' | 'cross' | 'wipe' | 'ink'; bdur: number; title?: string; note?: string; source?: string; sure?: Sure }
+export interface Era { id: string; label: string; at: number; /** The number a running year counts through. */ year?: number; /** How the map gets here from the date before. */ blend: 'cut' | 'cross' | 'wipe' | 'ink'; bdur: number; title?: string; note?: string; source?: string; sure?: Sure; /** The last year this state lasts. */ until?: string; /** How far off it may be, in the maker's words. */ unsure?: string }
 export interface PanelItem { color: string; label: string; mark: 'fill' | 'hatch' | 'line' | 'dash' | 'dot'; when?: string[] }
 /** Something set in the frame instead of on the map: a date, a legend, a card, a front page. */
 export interface PanelLayer extends LayerBase { type: 'panel'; kind: 'date' | 'legend' | 'card' | 'news' | 'steps' | 'rank' | 'counter' | 'scale'; /** Place in the frame, from -1 to 1 each way. */ x: number; y: number; w: number; title: string; text: string; foot: string; items?: PanelItem[]; /** The place a line leads to. */ to?: LngLat; /** Data it shows. */ data?: string; tone: 'auto' | 'dark' | 'light' | 'paper' | 'clear'; font: FontId; size: number }

@@ -1,5 +1,5 @@
 /* The date track: which date a moment belongs to, and how one date gives way to the next. Regions of two dates are never bent into each other, because the shapes in between would be borders nobody recorded. */
-import type { Era, Fx, Layer, Scene } from './types';
+import type { Era, Fx, Layer, Scene, Sure } from './types';
 import { clamp } from './types';
 /** The date of the moment being drawn. */
 export const era: { year: number | null; list: Era[]; now: number; u: number } = { year: null, list: [], now: -1, u: 1 };
@@ -21,3 +21,9 @@ export function eraMix(when: string[] | undefined): { a: number; mask?: { u: num
 }
 /** The reveal a date change puts on an area, on top of its own animations. */
 export function eraFx(l: Layer): { f: Fx; u: number } | null { const m = eraMix(l.when).mask; return m ? { f: { id: 'era-' + l.id + (m.out ? 'o' : ''), k: m.how === 'ink' ? 'ink' : 'wipe', name: 'Date', side: 'in', at: 0, dur: 1, power: 1, dir: m.out ? 180 : 0, v: (l as any).from ? { lng: (l as any).from[0], lat: (l as any).from[1] } : undefined }, u: m.u } : null; }
+
+export const SURE: Record<Sure, string> = { sourced: 'Verified historical data', approx: 'Approximate historical reconstruction', user: 'User-created geography', example: 'Illustrative example' }, ORDER: Sure[] = ['sourced', 'approx', 'user', 'example'];
+/** What a date may claim: never more than its weakest part. A border drawn by hand holds a sourced date back, and "verified" needs a source. */
+export function trust(e: Era, layers: Layer[]): Sure { let n = ORDER.indexOf(e.sure ?? 'example'); if (!n && !e.source?.trim()) n = 1; for (const l of layers) if (l.type === 'highlight' && l.geo && (!l.when?.length || l.when.includes(e.id))) n = Math.max(n, ORDER.indexOf(l.sure === 'sourced' && !l.source?.trim() ? 'approx' : l.sure ?? 'user')); return ORDER[n]; }
+/** The small line under a date: its class, its range, how far off it may be, and its source. */
+export const footing = (e: Era, layers: Layer[]) => [SURE[trust(e, layers)], [e.until && `${e.label} to ${e.until}`, e.unsure].filter(Boolean).join(', '), e.source].filter(Boolean).join('. ');
