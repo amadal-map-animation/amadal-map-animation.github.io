@@ -12,7 +12,7 @@ import type { Sink } from './zip';
 import type { Layer } from './types';
 import { RATE, mix as mixSound, playing, samples } from './sound';
 
-export interface ExportOptions { height: number; fps: number; quality: 'good' | 'high' | 'max'; format: Format; scenes: number[]; /** Only this part of the one scene, in seconds. */ area?: [number, number]; credit: string; /** Named in the notes that come with separate layers. */ sources?: string }
+export interface ExportOptions { height: number; fps: number; quality: 'good' | 'high' | 'max'; format: Format; scenes: number[]; /** Only this part of the one scene, in seconds. */ area?: [number, number]; credit: string; /** Written into the file's own details, and into the notes that come with separate layers. */ sources?: string }
 /** `alpha` is a WebM film with a clear background, `png` a sequence of clear pictures, `layers` the base film and every kind of element apart. */
 export type Format = 'mp4' | 'webm' | 'alpha' | 'png' | 'layers';
 export interface Progress { frame: number; total: number; left: number; late: number; preview: HTMLCanvasElement }
@@ -90,7 +90,7 @@ export async function exportFilm(p: Project, o: ExportOptions, on: (x: Progress)
     /** Mixes the sound up to a moment of the finished film, a second or so at a time. */
     const hear = async (to: number) => { if (!snd) return; const end = Math.round(to * RATE); while (heard < end) { const n = Math.min(RATE, end - heard), [l, r] = mixSound(cs, f => bank.get(f), Math.round(zero * RATE) + heard, n), b = new AudioBuffer({ length: n, numberOfChannels: 2, sampleRate: RATE }); b.copyToChannel(l as Float32Array<ArrayBuffer>, 0); b.copyToChannel(r as Float32Array<ArrayBuffer>, 1); await snd.add(b); heard += n; } };
     const marks = new Map<number, Uint8Array>();
-    if (out && src) { out.addVideoTrack(src, { frameRate: o.fps }); if (snd) out.addAudioTrack(snd); await out.start(); }
+    if (out && src) { out.addVideoTrack(src, { frameRate: o.fps }); if (snd) out.addAudioTrack(snd); if (o.sources) out.setMetadataTags({ comment: `Map data: ${o.sources}` }); await out.start(); }
     /** Waits for a whole picture. Map pictures that failed are asked for again before giving up. */
     const whole = async (x: Stage, s: Scene, t: number) => { for (let go = 0; ; go++) { const ok = await x.settle(20000); if (ok && !x.lost.size) return; if (signal.aborted) return; if (go > 2) throw new MissingMap(s.name, t, x.lostHost); await tick(600 * 2 ** go); x.askAgain(); } };
     const jobs = o.scenes.map(i => { const s = p.scenes[i], [a, b] = o.area ?? [0, s.dur], from = Math.round(a * o.fps); return { i, s, from, n: Math.max(1, Math.round(b * o.fps) - from) }; }), total = jobs.reduce((a, j) => a + j.n, 0), late = 0; let k = 0;

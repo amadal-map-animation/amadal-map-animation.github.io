@@ -216,3 +216,4 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.5}
 [dir=rtl] body,[dir=rtl] button,[dir=rtl] select,[dir=rtl] input{font-family:"Archivo Variable",Archivo,"Noto Kufi Arabic Variable","Noto Kufi Arabic",system-ui,sans-serif}[dir=rtl] input[type=range],[dir=rtl] .num,[dir=rtl] .time,[dir=rtl] .tmeta i,[dir=rtl] .viewport,[dir=rtl] .graph{direction:ltr}
 .fault{padding:18px;display:grid;gap:8px;align-content:start}.fault p{margin:0;color:var(--mut,#9fb2c4)}
 .total{unicode-bidi:plaintext}
+.cite{display:grid;gap:6px;text-align:start;width:100%}.cite small{font-size:12.5px}

@@ -1385,5 +1385,15 @@
 "Your project is safe. Undo, select something else, or open the panel again.": "مشروعك محفوظ. تراجع، أو اختر شيئا آخر، أو افتح اللوحة من جديد.",
 "Open it again": "افتحها من جديد",
 "Whole flag on the land": "العلم كاملا على البلد",
-"Move up, so that it is drawn earlier": "انقل إلى الأعلى ليُرسم قبل غيره"
+"Move up, so that it is drawn earlier": "انقل إلى الأعلى ليُرسم قبل غيره",
+"Off keeps the picture clean. The map sources still ask to be named, so paste the credits into the description of your video.": "الإيقاف يترك الصورة نظيفة. مصادر الخرائط تطلب ذكر اسمها، فألصق النص في وصف الفيديو.",
+"Paste this into the description of your video. The maps are free, and their makers ask to be named.": "ألصق هذا النص في وصف الفيديو. الخرائط مجانية، وأصحابها يطلبون ذكر اسمهم.",
+"This film shows OpenStreetMap streets or names. For films where that map is the main subject, OpenStreetMap also asks for its name in a corner.": "يعرض هذا الفيلم شوارع أو أسماء من OpenStreetMap. إذا كانت الخريطة هي الموضوع الرئيسي، تطلب OpenStreetMap أيضا ذكر اسمها في زاوية الصورة.",
+"Back up all projects": "حفظ جميع المشاريع في ملف",
+"All {} projects are in one file.": "كل المشاريع ({}) في ملف واحد.",
+"A sound or video is missing in: {}. The rest of the file is complete.": "ينقص صوت أو فيديو في: {}. باقي الملف كامل.",
+"{} projects added. Nothing here was replaced.": "أضيفت {} مشاريع. لم يُستبدل أي شيء هنا.",
+"All of these projects are already here.": "كل هذه المشاريع موجودة هنا.",
+"These projects could not be added: {}": "تعذرت إضافة هذه المشاريع: {}",
+"That file is damaged, so nothing was opened.": "هذا الملف تالف، فلم يُفتح شيء."
 }

@@ -131,7 +131,7 @@ export const BORDER_COLOR: Record<StyleId, string> = { satellite: '#ffffff', ter
 export function credits(looks: Look[], hd: boolean, extra: { regions: boolean; roads?: boolean }) {
   const has = (s: StyleId) => looks.some(l => l.style === s), out: string[] = [];
   if (has('satellite')) out.push('NASA Blue Marble');
-  if (has('satellite') && !hd) out.push('Contains modified Copernicus Sentinel data 2021 to 2023'); if (has('satellite') && hd) out.push('Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016)');
+  if (has('satellite') && !hd) out.push('Contains modified Copernicus Sentinel data 2021 to 2023'); if (has('satellite') && hd) out.push('Sentinel-2 cloudless (s2maps.eu) by EOX IT Services GmbH, CC BY 4.0 (contains modified Copernicus Sentinel data 2016)');
   if (looks.some(l => l.style !== 'street')) out.push('Natural Earth');
   if (looks.some(l => l.relief > 0 || l.style !== 'street')) out.push('Terrain Tiles (Mapzen, SRTM, GMTED2010, ETOPO1)');
   const live = looks.some(l => l.style === 'street' || l.buildings || l.labels || l.roads);
