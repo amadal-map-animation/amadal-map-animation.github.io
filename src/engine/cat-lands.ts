@@ -109,7 +109,7 @@ export const COUNTRY: Template[] = [
 
   K('c-negative', 'Standing title', 'The world drains away, the land stays as a photograph with its name standing upright beside it', 'isolate silhouette vertical poster فراغ ملصق', 'Chile', 6, 'satellite', o => {
     const { p, a, b, c, s, d, tall } = o, z = fit(b, a, .86) - crowd(b, a, .86, .28), x = tall ? .2 : .28; shots(s, a, [[0, seen(c, a, z + .5, x, 0), B(.2, 0, .1, 1)], [2.2, seen(c, a, z, x, 0), E.lin], [d, seen(c, a, z - .05, x + .02, 0)]]); const h = when(area(p, 0, d, { inAnim: 'none', outAnim: 'none', fill: 0, line: 0, glow: 0 }, 'o-negative'), 'negative', 0, 1.7) as HighlightLayer; h.fx![0].color = '#e8dfd0'; leave(h, 'negative', .8, { color: '#e8dfd0' });
-    s.layers = [say(o, p.name, 1.8, tall ? -.62 : -.34, 0, wide(sized(p.name, 190, 7), { caps: true }), 't-mask', .8, { rot: -90, color: '#1b2430', outAnim: 'fade', outDur: .4 }), h]; }),
+    s.layers = [say(o, p.name, 1.8, tall ? -.62 : -.34, 0, wide(sized(p.name, 190, 5.6), { caps: true }), 't-mask', .8, { rot: -90, color: '#1b2430', outAnim: 'fade', outDur: .4 }), h]; }),
 
   K('c-print', 'Cartographic printing', 'Paper goes through the press: one ink after another, out of place until the last plate', 'press ink registration cmyk طباعة', 'Spain', 7.5, 'atlas', o => {
     const { p, a, b, c, s, d } = o, z = fit(b, a, .66); shots(s, a, [[0, cam(c, z - .04), E.hold], [5, cam(c, z - .04), B(.5, 0, .3, 1)], [d, cam(c, z + .2, 0, -3)]]); const h = when(area(p, 0, d, { inAnim: 'none', color: '#b23a2a', fill: .55, line: 3, glow: 0 }, 'x-print'), 'print', .1, 4.9, { miss: 18 }) as HighlightLayer;
