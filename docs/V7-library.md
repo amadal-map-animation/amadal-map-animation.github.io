@@ -20,7 +20,7 @@
 | **Country formation** (was: Magnetic assembly) | The land is put together from its pieces: magnetic, particles or puzzle | Particle formation (visual effect), Geographic puzzle (visual effect) |
 | **Land in relief** (was: Contour model) | Real heights become a model: contours, walls, a cross section, raking light | Border to solid (visual effect), Terrain light (visual effect), Terrain cross section (kind of data) |
 | **Towns of a country** (was: Urban network) | From the capital outwards, towns light up and join | Regional overhead (camera) |
-| **Region by region** (was: Region by region) | Every real region is set down, from the capital to the edges, while they are counted | none, it stands alone |
+| **Region by region** | Every real region is set down, from the capital to the edges, while they are counted | none, it stands alone |
 | **From space to a place** (was: Globe reveal) | From the globe to one place, its land lit up on the way | Reverse expansion (camera), Altitude reveal (camera), Horizon reveal (camera) |
 | **Landscape flight** (was: Terrain flyover) | Low over mountains, along a coast or around a summit | Mountain reveal (visual effect), Lateral pan (camera), Orbit a place (camera), Isometric terrain (camera), Coastal parallax (camera) |
 | **Zoom by scales** | Stops at each scale: continent, country, region, town | Zoom out into context (camera) |
@@ -30,7 +30,7 @@
 
 | Core template | What it tells | Variations and why they are not core |
 |---|---|---|
-| **Empire expansion** (was: Empire expansion) | A land grows from state to state, each with its date | Empire collapse (another telling), Spread of a religion (kind of data), Colonial expansion (another telling), Kingdom division (another telling), Spread of a language (kind of data) |
+| **Empire expansion** | A land grows from state to state, each with its date | Empire collapse (another telling), Spread of a religion (kind of data), Colonial expansion (another telling), Kingdom division (another telling), Spread of a language (kind of data) |
 | **Changing borders** | Two neighbours, and a border that is different at each date | none, it stands alone |
 | **Cities through time** (was: Rise of a civilization) | Cities are founded one by one, grow and find each other | Historical capitals (another telling), Ancient cities (map style), A city grows (another telling) |
 | **Battle and campaign** (was: Battle map) | Two sides, the ground, the movements and the outcome, told broadly | Siege of a town (another telling), Historical movement (another telling) |
@@ -57,7 +57,7 @@
 
 | Core template | What it tells | Variations and why they are not core |
 |---|---|---|
-| **Mystery location** (was: Mystery location) | A place without a name. The clues gather, then it is told | Search area (another telling), Remote village (another telling) |
+| **Mystery location** | A place without a name. The clues gather, then it is told | Search area (another telling), Remote village (another telling) |
 | **Picture from a place** (was: Photo pin) | Your photograph, archive or footage comes out of the map where it was taken | Historical discovery (another telling), Archive reveal (map style), Map to footage (kind of data) |
 | **Facts about a place** (was: Location callout) | A line from the exact place to a panel of facts | Satellite investigation (camera) |
 | **Newspaper map** | A front page with your headline and the map as its picture | none, it stands alone |
