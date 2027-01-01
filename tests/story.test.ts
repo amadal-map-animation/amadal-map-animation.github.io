@@ -5,13 +5,14 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import '../src/engine/overlay';
 import { angle } from '../src/engine/camera';
 import { existsSync } from 'node:fs';
-import { CATALOG, COLLECTIONS, FREE, MOVED, byDefault, find, template } from '../src/engine/catalog';
+import { CATALOG, COLLECTIONS, MOVED, byDefault, find, template } from '../src/engine/catalog';
 import { guess, num, read, table, wide } from '../src/engine/csv';
 import * as D from '../src/engine/defaults';
 import { addCorner, corners, cut, dropCorner, join, moveCorner, multi, toGeo } from '../src/engine/draw';
 import { eraAt, eraMix, setEra, yearAt } from '../src/engine/era';
 import { PRESETS } from '../src/engine/fx';
 import { carryTo, heart } from '../src/engine/mine';
+import { COUNTRY } from '../src/engine/cat-lands';
 import { loadPlaces, search } from '../src/engine/places';
 import { PRESETS as STYLES, withPreset } from '../src/engine/style';
 import { momentOf, valueOf } from '../src/engine/story';
@@ -21,12 +22,12 @@ beforeAll(async () => { vi.stubGlobal('fetch', async (u: string) => { const f = 
 const square = (x: number, y: number, w: number) => ({ type: 'Polygon' as const, coordinates: [[[x, y], [x + w, y], [x + w, y + w], [x, y + w], [x, y]]] });
 
 describe('catalogue', () => {
-  it('has 113 templates in seven collections, with a free one that is not counted', () => { const n = Object.fromEntries(COLLECTIONS.map(c => [c.id, CATALOG.filter(t => t.col === c.id).length])); expect(n).toEqual({ earth: 15, travel: 15, country: 25, history: 24, docu: 12, data: 10, geo: 12, free: 1 }); expect(CATALOG.length - 1).toBe(113); expect(CATALOG).toContain(FREE); });
+  it('has 114 templates on six shelves, with a free one that is not counted', () => { const n = Object.fromEntries(COLLECTIONS.map(c => [c.id, CATALOG.filter(t => t.col === c.id).length])); expect(n).toEqual({ country: 43, history: 24, geo: 11, docu: 11, travel: 15, data: 10, free: 1 }); expect(CATALOG.length - 1).toBe(114); expect(CATALOG.at(-1)!.id).toBe('free'); });
   it('gives every template its own id, name and note, and starts it with places that exist', () => { for (const k of ['id', 'name', 'note'] as const) expect(new Set(CATALOG.map(t => t[k])).size, k).toBe(CATALOG.length); for (const t of CATALOG) { if (t.many) for (const n of t.many) expect(byDefault(n, t.types ?? ['city']), `${t.id} ${n}`).toBeTruthy(); for (const a of t.ask) expect(a.at ?? byDefault(a.def, a.types), `${t.id} ${a.def}`).toBeTruthy(); } });
   it('keeps the ids of earlier versions', () => { for (const id of ['earth', 'terrain', 'road', 'route', 'street', 'multi', 'country', 'docu', 'history', 'free', ...Object.keys(MOVED)]) expect(template(id), id).toBeTruthy(); });
   it('finds templates by name, by another word and in Arabic', () => { expect(find('border').some(t => t.id === 'h-borders')).toBe(true); expect(find('osint')[0].id).toBe('d-satellite'); expect(find('قافلة')[0].id).toBe('history'); expect(find('zzzz')).toEqual([]); });
   it('has a preview film and a picture for every template', () => { for (const t of CATALOG) for (const x of ['mp4', 'webp']) expect(existsSync(`public/previews/${t.id}.${x}`), `${t.id}.${x}`).toBe(true); });
-  it('gives no two country templates the same effects, camera and length', async () => { const sets = CATALOG.filter(t => t.col === 'country'), mar = search('Morocco', ['country'])[0], sig = await Promise.all(sets.map(async t => { const s = await t.make([mar], 16 / 9); return JSON.stringify([s.layers.flatMap(l => (l.fx ?? []).map(f => f.k)), s.cam.zoom.keys.map(k => Math.round(k.v * 2)), s.cam.pitch.keys.map(k => Math.round(k.v / 5))]); })); expect(sets.length).toBe(25); expect(new Set(sig).size).toBe(25); });
+  it('gives no two country templates the same effects, camera and length', async () => { const sets = CATALOG.filter(t => COUNTRY.some(c => c.id === t.id)), mar = search('Morocco', ['country'])[0], sig = await Promise.all(sets.map(async t => { const s = await t.make([mar], 16 / 9); return JSON.stringify([s.layers.flatMap(l => (l.fx ?? []).map(f => f.k)), s.cam.zoom.keys.map(k => Math.round(k.v * 2)), s.cam.pitch.keys.map(k => Math.round(k.v / 5))]); })); expect(sets.length).toBe(26); expect(new Set(sig).size).toBe(26); });
   it('says so when something in it is not a fact', () => { for (const t of CATALOG.filter(t => ['history', 'geo', 'data'].includes(t.col) && !['h-cities', 'h-discovery'].includes(t.id))) expect(t.honest, t.id).toBeTruthy(); });
 });
 describe('styles', () => {

@@ -3,6 +3,7 @@ import { COUNTRY } from './cat-lands';
 import { EARTH, TRAVEL } from './cat-places';
 import { DATA, DOCU, GEO, HISTORY } from './cat-story';
 import { CORE, coreOf, isCore } from './family';
+export { coreOf, kindOf } from './family';
 import { finish } from './finish';
 import { TEMPLATES as OLD } from './templates';
 import type { Collection, Template } from './kit';
