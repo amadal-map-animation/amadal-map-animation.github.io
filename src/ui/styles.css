@@ -217,3 +217,4 @@ fieldset{border:0;margin:0;padding:0;min-width:0}fieldset:disabled{opacity:.5}
 .fault{padding:18px;display:grid;gap:8px;align-content:start}.fault p{margin:0;color:var(--mut,#9fb2c4)}
 .total{unicode-bidi:plaintext}
 .cite{display:grid;gap:6px;text-align:start;width:100%}.cite small{font-size:12.5px}
+.again{position:absolute;inset-inline-end:10px;bottom:10px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:rgba(8,15,25,.78);color:#fff;border:1px solid rgba(255,255,255,.22);cursor:pointer;z-index:3}.again:hover,.again:focus-visible{background:var(--gold,#f5c542);color:#101b2a}

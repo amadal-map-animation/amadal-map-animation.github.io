@@ -10,6 +10,7 @@ import { NOW, PICTURE, mixFrames } from './mix';
 import { NEEDS_OUTLINE, outlineOf } from './mix-more';
 import type { Sink } from './zip';
 import type { Layer } from './types';
+import { frameCount, frameTime } from './frames';
 import { RATE, mix as mixSound, playing, samples } from './sound';
 
 export interface ExportOptions { height: number; fps: number; quality: 'good' | 'high' | 'max'; format: Format; scenes: number[]; /** Only this part of the one scene, in seconds. */ area?: [number, number]; credit: string; /** Written into the file's own details, and into the notes that come with separate layers. */ sources?: string }
@@ -93,7 +94,7 @@ export async function exportFilm(p: Project, o: ExportOptions, on: (x: Progress)
     if (out && src) { out.addVideoTrack(src, { frameRate: o.fps }); if (snd) out.addAudioTrack(snd); if (o.sources) out.setMetadataTags({ comment: `Map data: ${o.sources}` }); await out.start(); }
     /** Waits for a whole picture. Map pictures that failed are asked for again before giving up. */
     const whole = async (x: Stage, s: Scene, t: number) => { for (let go = 0; ; go++) { const ok = await x.settle(20000); if (ok && !x.lost.size) return; if (signal.aborted) return; if (go > 2) throw new MissingMap(s.name, t, x.lostHost); await tick(600 * 2 ** go); x.askAgain(); } };
-    const jobs = o.scenes.map(i => { const s = p.scenes[i], [a, b] = o.area ?? [0, s.dur], from = Math.round(a * o.fps); return { i, s, from, n: Math.max(1, Math.round(b * o.fps) - from) }; }), total = jobs.reduce((a, j) => a + j.n, 0), late = 0; let k = 0;
+    const jobs = o.scenes.map(i => { const s = p.scenes[i], [a, b] = o.area ?? [0, s.dur], from = Math.round(a * o.fps); return { i, s, from, n: Math.max(1, frameCount(b, o.fps) - from) }; }), total = jobs.reduce((a, j) => a + j.n, 0), late = 0; let k = 0;
     for (const j of jobs) {
       await Promise.all(stages.map(s => s.prepare(j.s))); const prev = o.scenes.includes(j.i - 1) ? p.scenes[j.i - 1] : undefined, tr = j.s.trans; if (NEEDS_OUTLINE.has(tr.kind)) await Promise.all([outlineOf(prev), outlineOf(j.s)]); const fades = PICTURE.has(tr.kind);
       for (let f = 0; f < j.n; f++, k++) {
@@ -135,7 +136,7 @@ export async function preflight(p: Project, scenes: number[], online: boolean): 
     if (l.start >= s.dur) out.push(`${l.name} starts after the end of ${s.name}.`); }
     const k = s.look; if (!online && (k.style === 'street' || k.buildings || k.roads || (k.labels && (k.labels.country || k.labels.city || k.labels.road)))) out.push(`${s.name} uses roads, names or buildings from the internet, and that service does not answer now.`); } return out;
 }
-export async function exportStill(p: Project, i: number, t: number, short: number, credit: string): Promise<Blob> {
+export async function exportStill(p: Project, i: number, t: number, short: number, credit: string): Promise<Blob> { t = frameTime(t, p.scenes[i].dur, p.fps);
   const { w, h } = outSize(p, short), host = document.createElement('div'); host.className = 'render-host'; document.body.append(host); const st = new Stage(host);
   try { await fontsReady(); await st.init(w, h); await st.prepare(p.scenes[i]); st.show(p, p.scenes[i], p.scenes[i - 1], t); await st.settle(20000); const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d')!; st.compose(g); creditLine(g, w, h, credit); return await new Promise(r => c.toBlob(b => r(b!), 'image/png')); } finally { st.destroy(); host.remove(); }
 }

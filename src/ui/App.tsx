@@ -3,6 +3,7 @@ import { Clapperboard, FilePlus2, FolderOpen, HardDriveDownload, HelpCircle, Pan
 import { fitZoom } from '../engine/camera';
 import { place, search } from '../engine/places';
 import * as D from '../engine/defaults';
+import { advance } from '../engine/frames';
 import type { Project } from '../engine/types';
 import { Mark, Num, Wordmark, drag } from './bits';
 
@@ -14,7 +15,7 @@ import { Conflict, Open, SaveAs, backup } from './Files';
 import { COMMANDS, changed, comboOf, everywhere, keyFor, label, meant, rebind, resetKeys } from './keys';
 import { Timeline, zoomTo } from './Timeline';
 import { Viewport, live } from './Viewport';
-import { addKey, addMark, chosen, copyAny, curCam, curLayer, curMove, curScene, delGroup, delKeys, duplicate, easyEase, edit, filmDur, flyView, get, goScene, groupLayers, newProject, pasteAny, pickAll, play, PROP_KEYS, redo, remove, reveal, saveCommand, seek, seekFilm, set, settleView, splitHere, startOf, stepKey, toast, undo, useStore } from './store';
+import { addKey, addMark, chosen, copyAny, curCam, curLayer, curMove, curScene, delGroup, delKeys, duplicate, easyEase, edit, filmDur, flyView, get, goScene, groupLayers, newProject, pasteAny, pickAll, play, PROP_KEYS, redo, remove, replay, reveal, saveCommand, seek, seekFilm, set, settleView, splitHere, startOf, stepKey, toast, undo, useStore } from './store';
 import { TEMPLATES } from '../engine/templates';
 import { PRESETS, withPreset } from '../engine/style';
 import { zipSink } from '../engine/zip';
@@ -23,7 +24,7 @@ import { follow, hush } from '../engine/sound';
 import { asked, findRoute, signature } from '../engine/routing';
 import { journeyCamera, legPoints } from '../engine/journey';
 import type { Scene } from '../engine/types';
-import { channels } from '../engine/types';
+import { channels, clamp } from '../engine/types';
 
 const ExportDialog = lazy(() => import('./Export').then(m => ({ default: m.ExportDialog })));
 /** Moves the playhead in real time, and on to the next scene when the whole film plays. */
@@ -32,11 +33,11 @@ function usePlayback() {
   useEffect(() => {
     if (!playing) return; let id = 0, heard = 0, last = performance.now(), slow = 0, n = 0;
     const f = (now: number) => {
-      const s = get(), sc = curScene(s), dt = Math.min(.1, (now - last) / 1000); last = now;
+      const s = get(), sc = curScene(s), dt = clamp((now - last) / 1000, 0, .1); last = now;   // the first picture can carry a time from before the start
       // on a slow computer the preview draws a smaller picture while it plays, and goes back when it stops
       if (s.quality === 'auto') { slow = slow * .9 + dt * .1; if (++n > 20 && slow > .042 && s.load > .35) { set({ load: s.load > .8 ? .6 : .35 }); n = 0; slow = .03; } }
-      let t = s.t + dt; if (s.range && s.loop && t >= s.range[1]) t = s.range[0];
-      if (t >= sc.dur) { const ss = s.project.scenes, i = ss.indexOf(sc), next = s.playFilm ? ss[i + 1] ?? (s.loop ? ss[0] : undefined) : undefined; if (next) { set({ sceneId: next.id, t: t - sc.dur, view: null, keys: [] }); } else if (s.loop) set({ t: 0 }); else { set({ t: sc.dur, playing: false }); return; } } else set({ t });
+      const ss = s.project.scenes, i = ss.indexOf(sc), h = advance({ i, t: s.t, playing: true }, dt, { durs: ss.map(x => x.dur), film: s.playFilm, loop: s.loop, range: s.range });
+      if (h.i !== i) set({ sceneId: ss[h.i].id, t: h.t, view: null, keys: [] }); else if (!h.playing) { set({ t: h.t, playing: false }); return; } else set({ t: h.t });
       const z = get(); if (z.project.sounds?.length || heard) { heard = z.project.sounds?.length ?? 0; follow(z.project, startOf(z.project, z.sceneId) + z.t); }
       id = requestAnimationFrame(f);
     };
@@ -60,13 +61,13 @@ function useShortcuts() {
       }
       if (e.altKey) return; const f = 1 / s.project.fps, range = (el as HTMLInputElement).type === 'range', tool = (t: 'zoom' | 'rotate' | 'tilt', rows: string) => run(() => s.mapFocus || s.quick ? set({ tool: s.tool === t ? 'move' : t }) : reveal(PROP_KEYS[rows]));
       switch (key) {
-        case ' ': if (el.tagName === 'BUTTON') el.blur(); return run(() => play()); case 'k': return run(() => addKey()); case '[': return run(() => stepKey(-1)); case ']': return run(() => stepKey(1)); case 'home': return run(() => go(0)); case 'end': return run(() => go(film ? filmDur(s.project) : curScene().dur));
+        case ' ': if (el.tagName === 'BUTTON') el.blur(); return run(() => shift ? replay() : play()); case 'k': return run(() => addKey()); case '[': return run(() => stepKey(-1)); case ']': return run(() => stepKey(1)); case 'home': return run(() => go(0)); case 'end': return run(() => go(film ? filmDur(s.project) : curScene().dur));
         case 'arrowleft': if (range) return; return run(() => go(here - f * (shift ? 10 : 1))); case 'arrowright': if (range) return; return run(() => go(here + f * (shift ? 10 : 1)));
         case 'c': return run(() => set({ blade: !s.quick, quick: false })); case 'v': return run(() => set({ blade: false, tool: 'move' })); case 'h': return run(() => set({ tool: 'move', blade: false })); case 'z': return run(() => set({ tool: s.tool === 'zoom' ? 'move' : 'zoom' }));
         case 'r': return tool('rotate', 'r'); case 't': return tool('tilt', 't'); case 'u': if (s.quick) return; return run(() => reveal('anim')); case 'p': if (s.quick) return; return run(() => reveal(PROP_KEYS.p)); case 's': if (s.quick) return; return run(() => reveal(PROP_KEYS.s));
         case 'a': return run(() => { set({ auto: !s.auto }); toast(s.auto ? 'Auto keyframe is off.' : 'Auto keyframe is on.'); }); case 'n': return run(() => set(s.nav ? { nav: false, view: null } : { nav: true }));
         case 'g': if (s.quick) return; return run(() => set({ graph: s.graph === 'off' ? 'value' : 'off' })); case 'f9': return run(easyEase); case 'm': return run(addMark); case '\\': return run(() => zoomTo.current()); case '=': case '+': return run(() => set({ tlZoom: Math.min(400, s.tlZoom * 1.5) })); case '-': return run(() => set({ tlZoom: Math.max(1, s.tlZoom / 1.5) })); case '`': return run(() => set({ panels: { ...s.panels, big: !s.panels.big } }));
-        case 'i': return run(() => { const d = curScene().dur; set({ range: [Math.min(s.t, d - .1), Math.max(s.t + .1, s.range && s.range[1] > s.t ? s.range[1] : d)], loop: true }); }); case 'o': return run(() => set({ range: [Math.min(s.range?.[0] ?? 0, Math.max(0, s.t - .1)), Math.max(.1, s.t)], loop: true })); case 'x': return run(() => set({ range: null })); case '/': return run(() => document.getElementById('find')?.focus()); case '?': return set({ dialog: 'help' });
+        case 'i': return run(() => { const d = curScene().dur; set({ range: [Math.min(s.t, d - .1), Math.max(s.t + .1, s.range && s.range[1] > s.t ? s.range[1] : d)] }); }); case 'o': return run(() => set({ range: [Math.min(s.range?.[0] ?? 0, Math.max(0, s.t - .1)), Math.max(.1, s.t)] })); case 'x': return run(() => set({ range: null })); case '/': return run(() => document.getElementById('find')?.focus()); case '?': return set({ dialog: 'help' });
         case 'escape': if (s.picking) return set({ picking: null }); if (s.view) return set({ view: null, nav: false }); if (s.blade || s.nav) return set({ blade: false, nav: false }); return set({ sel: { kind: 'camera' }, picked: [], keys: [] });
         case 'delete': if (s.keys.length) return run(delKeys); if (chosen(s).length) return run(() => remove(shift));
       }

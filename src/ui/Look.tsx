@@ -6,7 +6,8 @@ import { byDefault, type Template } from '../engine/catalog';
 import type { Place } from '../engine/places';
 import { PRESETS as MAPS } from '../engine/style';
 import * as D from '../engine/defaults';
-import { useAsset } from './bits';
+import { Once, ReplayButton, useAsset } from './bits';
+import { lastTime } from '../engine/frames';
 import { PlaceSearch } from './Sidebar';
 
 const word = (k: string, v: string) => FILTERS.find(f => f[0] === k)?.[2].find(o => o[0] === v)?.[1] ?? v;
@@ -15,15 +16,15 @@ function Facts({ t }: { t: Template }) { const a = about(t.id); return !a ? null
 function Dialog({ label, close, children, wide }: { label: string; close: () => void; children: React.ReactNode; wide?: boolean }) { const r = useRef<HTMLDialogElement>(null); useEffect(() => { r.current?.showModal(); }, []); return <dialog ref={r} className={'dlg look' + (wide ? ' wide' : '')} aria-label={label} onClose={close} onKeyDown={e => e.stopPropagation()} onClick={e => { if (e.target === r.current) close(); }}>{children}</dialog>; }
 /** Plays the template itself on the places given, in a small picture. */
 function Live({ t, at, fail }: { t: Template; at: Place[]; fail: () => void }) {
-  const box = useRef<HTMLCanvasElement>(null), [wait, setWait] = useState(true), key = t.id + at.map(p => `${p.name}${p.lng}`).join();
+  const box = useRef<HTMLCanvasElement>(null), [wait, setWait] = useState(true), [done, setDone] = useState(false), again = useRef(() => {}), key = t.id + at.map(p => `${p.name}${p.lng}`).join();
   useEffect(() => {
-    let off = false, raf = 0; setWait(true); const host = document.createElement('div'); host.className = 'render-host'; document.body.append(host); let st: any;
-    (async () => { const { Stage } = await import('../engine/stage'), s = await t.make(at, 16 / 9); if (off) return; st = new Stage(host); await st.init(640, 360); if (off) return; await st.prepare(s); const pr = D.project('Preview', [s]), g = box.current!.getContext('2d')!; st.show(pr, s, undefined, 0); await st.settle(400, 2500); if (off) return; setWait(false); const still = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now(); const go = () => { if (off) return; const x = still ? s.dur * .6 : ((performance.now() - t0) / 1000) % (s.dur + .6); st.show(pr, s, undefined, Math.min(x, s.dur - .02)); st.compose(g); raf = requestAnimationFrame(go); }; go(); })().catch(e => { console.error(e); if (!off) fail(); });
+    let off = false, raf = 0; setWait(true); setDone(false); const host = document.createElement('div'); host.className = 'render-host'; document.body.append(host); let st: any;
+    (async () => { const { Stage } = await import('../engine/stage'), s = await t.make(at, 16 / 9); if (off) return; st = new Stage(host); await st.init(640, 360); if (off) return; await st.prepare(s); const pr = D.project('Preview', [s]), g = box.current!.getContext('2d')!; st.show(pr, s, undefined, 0); await st.settle(400, 2500); if (off) return; setWait(false); const still = matchMedia('(prefers-reduced-motion: reduce)').matches, end = lastTime(s.dur, pr.fps); let t0 = performance.now(); const draw = (x: number) => { st.show(pr, s, undefined, x); st.compose(g); }; /* once through, and then the last picture stays */ const go = () => { if (off) return; const x = Math.min(still ? end : (performance.now() - t0) / 1000, end); draw(x); if (x < end) { raf = requestAnimationFrame(go); return; } setDone(true); void st.settle(400, 2500).then(() => { if (!off) draw(end); }); }; again.current = () => { cancelAnimationFrame(raf); setDone(false); t0 = performance.now(); go(); }; go(); })().catch(e => { console.error(e); if (!off) fail(); });
     return () => { off = true; cancelAnimationFrame(raf); st?.destroy(); host.remove(); };
   }, [key]);
-  return <><canvas ref={box} width={640} height={360} />{wait && <span className="busy">Drawing it on this place</span>}</>;
+  return <><canvas ref={box} width={640} height={360} />{wait && <span className="busy">Drawing it on this place</span>}{done && <ReplayButton on={() => again.current()} />}</>;
 }
-function Clip({ t }: { t: Template }) { const src = useAsset(`previews/${t.id}.mp4`); return src ? <video src={src} autoPlay muted loop playsInline /> : null; }
+function Clip({ t }: { t: Template }) { const src = useAsset(`previews/${t.id}.mp4`); return src ? <Once key={src} src={src} /> : null; }
 export function Large({ t, close, use, fav, star, near, open, busy }: { t: Template; close: () => void; use: (p?: Place[]) => void; fav: boolean; star: () => void; near: Template[]; open: (t: Template) => void; busy: boolean }) {
   const start = () => (t.many ? t.many.map(n => byDefault(n, t.types ?? ['city'])) : t.ask.map(a => a.at ?? byDefault(a.def, a.types))).filter((p): p is Place => !!p), [at, setAt] = useState<Place[]>(start), [own, setOwn] = useState(false), [bad, setBad] = useState(false); useEffect(() => { setAt(start()); setOwn(false); setBad(false); }, [t.id]);
   return <Dialog label={t.name} close={close}><header><div><h2>{t.name}</h2><p>{t.note}</p></div><button className="ico" aria-label="Close" onClick={close}><X size={16} /></button></header>

@@ -5,6 +5,7 @@ import { curveAt } from '../engine/motion';
 import { NEEDS_OUTLINE, outlineOf } from '../engine/mix-more';
 import { NOW, OLD, PICTURE, mixFrames } from '../engine/mix';
 import { extent } from '../engine/overlay';
+import { frameTime, lastTime } from '../engine/frames';
 import { legPoints } from '../engine/journey';
 import { groundAt, net } from '../engine/pack';
 import { prop, resolve } from '../engine/props';
@@ -60,11 +61,11 @@ export function Viewport() {
   const [box, size] = useSize<HTMLDivElement>(), host = useRef<HTMLDivElement>(null), veil = useRef<HTMLCanvasElement>(null), glow = useRef<HTMLCanvasElement>(null), asp = useStore(s => aspect(s));
   const w = Math.floor(Math.min(size.w, size.h * asp)), h = Math.floor(w / asp), quality = useStore(s => s.quality), load = useStore(s => s.load), px = Math.min(devicePixelRatio || 1, 1.5) * (quality === 'full' ? 1 : quality === 'half' ? .5 : quality === 'quarter' ? .25 : load);
   useEffect(() => {
-    const st = live.stage = new Stage(host.current!); let dead = false, lastGlow = 0, thumbT = 0; const last = document.createElement('canvas'), now = document.createElement('canvas'); let lastOf: Scene | null = null, rough = false, tries = 0, again = 0, grabbing = false;
+    const st = live.stage = new Stage(host.current!); let dead = false, lastGlow = 0, thumbT = 0; const last = document.createElement('canvas'), now = document.createElement('canvas'); let lastOf: Scene | null = null, rough = false, tries = 0, again = 0, grabbing = false, /* drawing for the small picture, which must not ask for another one */ taking = false;
     /** The frame the scene before ends on. While playing it is kept as it goes by, otherwise it is drawn once and remembered. */
     const keep = (sc: Scene) => { last.width = st.w; last.height = st.h; const g = last.getContext('2d')!; st.drawMap(g, st.w, st.h); g.drawImage(st.overlay, 0, 0); lastOf = sc; };
     const crossing = () => { const s = get(), sc = curScene(s), pv = prevScene(s); return !s.view && pv && sc.trans.dur > 0 && s.t < sc.trans.dur && PICTURE.has(sc.trans.kind) ? { s, sc, pv } : null; };
-    const show = () => { const s = get(); if (!s.ready) return; const c = crossing(); if (c && NEEDS_OUTLINE.has(c.sc.trans.kind)) { void outlineOf(c.pv); void outlineOf(c.sc); } if (c && OLD.has(c.sc.trans.kind) && !s.playing && (lastOf !== c.pv || last.height !== st.h) && !grabbing) { const i = s.project.scenes.indexOf(c.pv); grabbing = true; st.show(s.project, c.pv, s.project.scenes[i - 1], c.pv.dur, null); st.map.redraw(); keep(c.pv); rough = !st.map.areTilesLoaded(); grabbing = false; if (rough && tries < 4) { tries++; clearTimeout(again); again = window.setTimeout(() => { if (!dead && !get().playing && crossing()) { lastOf = null; show(); } }, 1500); } else if (!rough) tries = 0; } st.show(s.project, curScene(s), prevScene(s), s.t, s.view); if (!c) hide(); };
+    const show = () => { const s = get(); if (!s.ready) return; const c = crossing(); if (c && NEEDS_OUTLINE.has(c.sc.trans.kind)) { void outlineOf(c.pv); void outlineOf(c.sc); } if (c && OLD.has(c.sc.trans.kind) && !s.playing && (lastOf !== c.pv || last.height !== st.h) && !grabbing) { const i = s.project.scenes.indexOf(c.pv); grabbing = true; st.show(s.project, c.pv, s.project.scenes[i - 1], lastTime(c.pv.dur, s.project.fps), null); st.map.redraw(); keep(c.pv); rough = !st.map.areTilesLoaded(); grabbing = false; if (rough && tries < 4) { tries++; clearTimeout(again); again = window.setTimeout(() => { if (!dead && !get().playing && crossing()) { lastOf = null; show(); } }, 1500); } else if (!rough) tries = 0; } st.show(s.project, curScene(s), prevScene(s), frameTime(s.t, curScene(s).dur, s.project.fps), s.view); if (!c) hide(); };
     const hide = () => { const v = veil.current; if (v?.dataset.on) { v.dataset.on = ''; v.style.opacity = '0'; } };
     const mix = () => { const c = crossing(), v = veil.current; if (!v || grabbing) return; if (!c) { hide(); return; } if (v.width !== st.w || v.height !== st.h) { v.width = st.w; v.height = st.h; } const g = v.getContext('2d')!, k = c.sc.trans.kind; let n: HTMLCanvasElement | null = null; if (NOW.has(k)) { now.width = st.w; now.height = st.h; const q = now.getContext('2d')!; st.drawMap(q, st.w, st.h); q.drawImage(st.overlay, 0, 0); n = now; } v.dataset.on = '1'; v.style.opacity = '1'; g.clearRect(0, 0, v.width, v.height); mixFrames(g, c.sc.trans, c.s.t / c.sc.trans.dur, lastOf?.id === c.pv.id && last.width ? last : null, n, v.width, v.height, { from: c.pv, to: c.sc }); };
     const thumb = (q: ReturnType<typeof get>) => {
@@ -76,7 +77,7 @@ export function Viewport() {
       if (s.playing && s.t > sc.dur - .12) keep(sc); 
       if (now - lastGlow > (s.playing ? 180 : 60) && glow.current) { lastGlow = now; const g = glow.current.getContext('2d')!; st.drawMap(g, 48, 27); }
       // a scene gets its picture when the map comes to rest, or midway through its first playback
-      clearTimeout(thumbT); if (!s.playing && !s.view) thumbT = window.setTimeout(() => { const q = get(); if (dead || q.playing || q.view || q.screen !== 'studio') return; st.map.redraw(); thumb(q); }, 900); else if (s.playing && !sc.thumb && s.t > sc.dur * .5) thumb(s);
+      if (taking) return; clearTimeout(thumbT); if (!s.playing && !s.view) thumbT = window.setTimeout(() => { const q = get(); if (dead || q.playing || q.view || q.screen !== 'studio') return; taking = true; st.map.redraw(); taking = false; thumb(q); }, 900); else if (s.playing && !sc.thumb && s.t > sc.dur * .5) thumb(s);
     };
     fontsReady().then(() => st.init(960, 540)).then(() => { if (dead) return; set({ ready: true }); show(); });
     const un = useStore.subscribe((s, p) => { if (s.t !== p.t || s.view !== p.view || s.project !== p.project || s.sceneId !== p.sceneId || s.ready !== p.ready) show(); });

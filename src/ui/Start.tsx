@@ -8,7 +8,7 @@ import { carryTo, heart } from '../engine/mine';
 import type { Place } from '../engine/places';
 import { deletePreset, deleteProject, download, listCopies, listPresets, listProjects, parseProject, savePreset, slug, type Copy, type Preset } from '../engine/storage';
 import { uid, type Project, type Scene } from '../engine/types';
-import { Mark, Pic, Wordmark, useAsset } from './bits';
+import { Mark, Once, Pic, Wordmark, useAsset } from './bits';
 import { PlaceSearch } from './Sidebar';
 import { takeFile } from './Files';
 import { addScene, aspect, cloneScene, get, openProject, set, toast, useStore } from './store';
@@ -20,7 +20,7 @@ const KEY = 'amadal.templates', FIRST = 'country', load = (): { fav: string[]; r
 const own = (p: Preset): Template & { mine: Preset } => ({ id: 'mine:' + p.id, name: p.name, note: `Yours, built around ${p.data.from.name}`, col: 'free', words: '', ask: [{ label: 'Where this time?', def: p.data.from.name, at: p.data.from }], mine: p, make: ([to]) => { const s = cloneScene(p.data.scene); return to === p.data.from ? s : carryTo(s, p.data.from, to); } });
 /** Keeps the scene as a template of your own. */
 export async function saveTemplate(sc: Scene) { const scene = structuredClone(sc); await savePreset({ id: uid() + uid(), name: sc.name, kind: 'scene', data: { scene, from: heart(sc) } }); toast(`${sc.name} saved as a template. It is under Yours when you add a scene.`); }
-function Film({ path }: { path: string }) { const src = useAsset(path); return src ? <video src={src} autoPlay={!still()} controls={still()} muted loop playsInline onError={e => { (e.target as HTMLElement).style.display = 'none'; }} /> : null; }
+function Film({ path }: { path: string }) { const src = useAsset(path); const [bad, setBad] = useState(false); return src && !bad ? <Once src={src} controls={still()} onError={() => setBad(true)} /> : null; }
 /** One card. Its film loads only when you rest on it, and only one plays at a time. */
 function Card({ t, on, play, setPlay, fav, star, choose, drop, look, side, put }: { t: Template & { mine?: Preset }; on: boolean; play: boolean; setPlay: (id: string) => void; fav: boolean; star: () => void; choose: () => void; drop?: () => void; look: () => void; side: boolean; put: () => void }) {
   const x = about(t.id);

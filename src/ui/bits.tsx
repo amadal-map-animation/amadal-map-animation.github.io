@@ -1,3 +1,4 @@
+import { RotateCcw } from 'lucide-react';
 import { asset, assetNow } from '../engine/asset';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { bezier } from '../engine/camera';
@@ -76,3 +77,10 @@ export const clock = (t: number, fps: number) => { const f = Math.round(t * fps)
 /** A picture that ships with the app. It keeps its place empty when it is missing. */
 export function Pic({ path, ...o }: { path: string } & React.ImgHTMLAttributes<HTMLImageElement>) { const src = useAsset(path); return <img src={src} alt="" loading="lazy" decoding="async" onError={e => { (e.target as HTMLElement).style.visibility = 'hidden'; }} {...o} />; }
 export function useAsset(path: string) { const [src, set] = useState(assetNow(path)); useEffect(() => { let on = true; if (!assetNow(path)) asset(path).then(u => on && set(u), () => {}); else set(assetNow(path)); return () => { on = false; }; }, [path]); return src; }
+
+/** A film that plays once and rests on its last picture. Play again is a button, never a surprise. */
+export function Once({ src, controls, onError }: { src: string; controls?: boolean; onError?: () => void }) {
+  const v = useRef<HTMLVideoElement>(null), [done, setDone] = useState(false);
+  return <><video ref={v} src={src} autoPlay={!controls} controls={controls} muted playsInline onPlay={() => setDone(false)} onEnded={() => setDone(true)} onError={onError} />{done && !controls && <ReplayButton on={() => { v.current!.currentTime = 0; void v.current!.play(); }} />}</>;
+}
+export const ReplayButton = ({ on }: { on: () => void }) => <span role="button" tabIndex={0} className="again" aria-label="Replay" title="Play again" onClick={e => { e.preventDefault(); e.stopPropagation(); on(); }} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); on(); } }}><RotateCcw size={15} /></span>;

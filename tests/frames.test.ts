@@ -1,0 +1,13 @@
+/* The last picture, and a playhead that stops. */
+import { expect, test } from 'vitest';
+import { advance, frameCount, frameTime, lastTime, type Run } from '../src/engine/frames';
+import { phase } from '../src/engine/overlay';
+import * as D from '../src/engine/defaults';
+const run = (r: Run, dt: number, from = { i: 0, t: 0, playing: true }, max = 5000) => { let h = from, n = 0; const seen = [h.i]; while (h.playing && n++ < max) { h = advance(h, dt, r); if (seen.at(-1) !== h.i) seen.push(h.i); } return { h, n, seen }; };
+test('an 8 second scene at 30 has frames 0 to 239', () => { expect(frameCount(8, 30)).toBe(240); expect(Math.round(lastTime(8, 30) * 30)).toBe(239); expect(frameTime(8, 8, 30)).toBe(239 / 30); expect(frameTime(3.2, 8, 30)).toBe(3.2); });
+test.each([24, 25, 30, 50, 60])('elements that last to the end are on the last frame at %i fps', fps => { for (const dur of [.5, 1.01, 4, 7.5, 8, 12.399999999999999, 12.6, 13.02, 33.333]) { const l = D.marker(0, 0, 'A', 1e-3, dur - 1e-3), t = frameTime(dur, dur, fps); expect(phase(l, t).on).toBe(true); expect(phase(l, dur).on).toBe(false); expect(t).toBeCloseTo((frameCount(dur, fps) - 1) / fps, 9); } });
+test.each([1 / 24, 1 / 25, 1 / 30, 1 / 60, .1, .0137])('plays once and stays at the end, steps of %f', dt => { const r = { durs: [8], film: false, loop: false }, a = run(r, dt); expect(a.h).toEqual({ i: 0, t: 8, playing: false }); expect(a.n).toBeLessThanOrEqual(Math.ceil(8 / dt) + 1); });
+test('a film goes through its scenes once, in order', () => { const a = run({ durs: [2, 1, .05, 3], film: true, loop: false }, .04); expect(a.seen).toEqual([0, 1, 2, 3]); expect(a.h).toEqual({ i: 3, t: 3, playing: false }); });
+test('a scene alone never runs into the next one', () => { expect(run({ durs: [2, 1], film: false, loop: false }, .04).h).toEqual({ i: 0, t: 2, playing: false }); });
+test('loop repeats only when it is switched on', () => { const one = run({ durs: [1], film: false, loop: true }, .03, undefined, 200); expect(one.h.playing).toBe(true); const film = run({ durs: [1, 1], film: true, loop: true }, .03, undefined, 200); expect(film.seen.slice(0, 4)).toEqual([0, 1, 0, 1]); });
+test('a work area stops at its end, and repeats only with loop', () => { const r = { durs: [8], film: false, range: [2, 3] as [number, number] }; expect(run({ ...r, loop: false }, .03, { i: 0, t: 2, playing: true }).h).toEqual({ i: 0, t: 3, playing: false }); const l = run({ ...r, loop: true }, .03, { i: 0, t: 2, playing: true }, 200).h; expect(l.playing).toBe(true); expect(l.t).toBeGreaterThanOrEqual(2); expect(l.t).toBeLessThan(3); });
