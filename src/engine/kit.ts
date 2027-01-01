@@ -12,7 +12,7 @@ import { clamp } from './types';
 export type Collection = 'earth' | 'travel' | 'country' | 'history' | 'docu' | 'data' | 'geo' | 'free';
 export interface Ask { label: string; def: string; types?: PlaceType[]; at?: Place }
 /** A scene template. It only puts ordinary, editable elements together. */
-export interface Template { id: string; name: string; note: string; col: Collection; /** Other words people look for it with. */ words: string; ask: Ask[]; /** Takes a list instead of fixed questions. */ many?: string[]; types?: PlaceType[]; /** What the template cannot know and says so. */ honest?: string; make: (p: Place[], aspect: number) => Scene | Promise<Scene> }
+export interface Template { id: string; name: string; note: string; /** What its own look is called, when its name says what it is for. */ look?: string; col: Collection; /** Other words people look for it with. */ words: string; ask: Ask[]; /** Takes a list instead of fixed questions. */ many?: string[]; types?: PlaceType[]; /** What the template cannot know and says so. */ honest?: string; make: (p: Place[], aspect: number) => Scene | Promise<Scene> }
 export const AREA: PlaceType[] = ['country', 'region', 'province', 'continent', 'land'], LAND: PlaceType[] = ['country', 'region', 'province'], CITY: PlaceType[] = ['city', 'peak'], ANY: PlaceType[] = ['city', 'peak', 'country', 'region', 'province', 'land', 'range'];
 export const mv = (id: string) => MOVES.find(m => m.id === id)!;
 export const cam = (p: { lng: number; lat: number }, zoom: number, pitch = 0, bearing = 0, x: Partial<Cam> = {}): Cam => ({ lng: p.lng, lat: p.lat, zoom, pitch, bearing, roll: 0, fov: DEFAULT_FOV, ...x });

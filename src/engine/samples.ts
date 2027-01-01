@@ -5,6 +5,8 @@ import { template } from './catalog';
 import { drawnLand, empty, grow, legend, mark, on, pen } from './cat-story';
 import { guess, read, table } from './csv';
 import { cut, join } from './draw';
+import { CONTINUE, relink } from './carry';
+import { makeFx } from './fx';
 import { E, S, area, cam, card, eras, fit, ll, name, onLand, blob, realm, run, serif, shots, spot, type } from './kit';
 import { key, shape, wrap } from './cat-places';
 import { search } from './places';
@@ -33,6 +35,25 @@ function almohads(a: number): Scene {
     say('Atlantic Ocean', -12.6, 34.4, .8, 23), say('Mediterranean Sea', 5.6, 38.7, 1.3, 23), say('High Atlas', -5.6, 31.35, 4.4, 13.6, { color: '#6a4a2a' }), say('Sahara', 1.5, 28.9, 1.6, 23, { color: '#8a6a3c' }), say('al-Andalus', -3.1, 38.9, 17.4, 23, { color: '#6a4a2a' }), say('Ifriqiya', 9.2, 33.6, 16, 23, { color: '#6a4a2a' }),
     land('First land, schematic', first, [2], ll(tin)), land('After Marrakesh, schematic', second, [3], ll(mar)), land('To the east, schematic', east, [4], ll(mar)), land('With al-Andalus, schematic', north, [5], ll(sev))]; return s;
 }
+/** The same story as one continuous sequence of five scenes: each one begins on the exact last picture of the one before, and everything that was drawn stays on the map. */
+function expansion(a: number): Scene[] {
+  const tin = spot('Tinmel', 30.9848, -8.2284), mar = city('Marrakech'), fes = city('Fes'), sev = city('Seville'), tun = city('Tunis'), bej = spot('Béjaïa', 36.7509, 5.0567), wide = [-16, 25.5, 15.5, 42.5], z = fit(wide, a, .96), full = cam({ lng: -2.6, lat: 34 }, z);
+  const P = (n: string, la: number, lo: number, km: number, k: number, lean = 0, long = 1) => realm([lo, la], km, k, lean, long), iberia = { type: 'Polygon', coordinates: [[[-10, 35.98], [-1, 36.3], [.6, 38.4], [4, 40], [4, 46], [-10, 46], [-10, 35.98]]] } as any;
+  // the land of each step is only what came new, so the steps lie side by side and stay readable
+  const one = P('a', 31.35, -7.9, 150, 4, 50, 1.3) as any, two = cut(cut(P('b', 32.6, -6.6, 370, 6, 40, 1.25) as any, one) as any, iberia) as any, past = join(one, two), three = cut(cut(join(P('c', 34.6, -1, 330, 9, 90, 1.3), P('d', 35.2, 4.4, 290, 5, 90, 1.3), P('e', 35.2, 9.4, 215, 7)), past) as any, iberia) as any, four = cut(cut(join(P('f', 37.7, -5.2, 235, 8, 80, 1.25), P('g', 38.3, -1.4, 130, 3)), past) as any, three) as any;
+  const tint = ['#6f1f12', '#8c2f1b', '#a8552a', '#b9783e'], names = ['Marrakesh and the High Atlas', 'Across Morocco', 'To the east', 'al-Andalus'];
+  const land = (i: number, g: any, at: number, dur: number, d: number, from: LngLat) => { const h = highlight('', `${names[i]}, schematic`, at, d - at, { geo: onLand(g) as any, color: tint[i], fill: .5, line: 3, glow: 0, dim: 0, inAnim: 'none', fx: [makeFx('spread', { at: 0, dur, v: { lng: from[0], lat: from[1] } }), makeFx('trace', { at: dur * .35, dur: dur * .8 })] }); h.sure = 'approx'; return h; };
+  const said = (title: string, text: string, d: number, last = false) => panel('card', .4, d - (last ? .4 : .7), { name: 'Caption', x: -.93, y: -.84, w: 560, size: 40, font: 'caslon', tone: 'paper', title, text, foot: 'Schematic extent. Source: Wikipedia, Almohad Caliphate', inDur: .8, ...(last ? {} : { outAnim: 'fade' as const, outDur: .5 }) });
+  const scene = (n: string, d: number, shot: Parameters<typeof shots>[2], ...l: any[]) => { const s = S(n, d, 'historical', { look: { flat: true } }); shots(s, a, shot); s.layers = l; return s; };
+  const c1 = cam({ lng: -7.6, lat: 31.6 }, z + 2.1), c2 = cam({ lng: -6.2, lat: 32.5 }, z + 1.25), c3 = cam({ lng: .4, lat: 33.9 }, z + .42), c4 = cam({ lng: -3.6, lat: 36.3 }, z + .85);
+  const l = [
+    scene('1. Marrakesh', 8, [[0, cam({ lng: -5, lat: 32.6 }, z + .5), E.cine], [5.4, c1, E.io], [8, c1]], said('1147', 'From a base in the High Atlas, Marrakesh is taken', 8), pen(tin, 2.6, 7.8, 46, { dy: 62, outAnim: 'fade', outDur: .7 }), mark(tin, 2.2, 8, 'ink', 52), pen(mar, 4.4, 8, 66, { dy: 78 }), mark(mar, 3.8, 8, 'minaret', 104, '#b9783e'), say('High Atlas', -5.1, 31.05, 1.6, 7.8, { color: '#6a4a2a', outAnim: 'fade', outDur: .7 }), land(0, one, 4.2, 2.2, 8, ll(mar))),
+    scene('2. Across Morocco', 7, [[0, c1, E.cine], [4.2, c2, E.io], [7, c2]], said('After 1147', 'The land between the Atlas and the strait', 7), pen(fes, 3.6, 7, 40, { dy: -44 }), mark(fes, 3.3, 7, 'ink', 42), land(1, two, .8, 3.8, 7, ll(mar))),
+    scene('3. Toward Algeria and Tunis', 8, [[0, c2, E.cine], [4.8, c3, E.io], [8, c3]], said('By 1160', 'East, as far as Tunis and Mahdia', 8), links([{ a: ll(mar), b: ll(tun), bend: .13 }], 'Toward the east', .9, 7.1, { form: 'arrow', color: '#8c2f1b', width: 12, inDur: 3.2, outAnim: 'none' }), pen(bej, 3.2, 8, 40, { dy: -44 }), mark(bej, 2.9, 8, 'ink', 40), pen(tun, 4.4, 8, 46, { dy: -46 }), mark(tun, 4.1, 8, 'ink', 48), say('Ifriqiya', 9.2, 33.6, 5, 8, { color: '#6a4a2a' }), land(2, three, 1, 4.4, 8, [-3.4, 34.3])),
+    scene('4. Toward al-Andalus', 7.5, [[0, c3, E.cine], [4.2, c4, E.io], [7.5, c4]], said('1172', 'Al-Andalus is under Almohad rule', 7.5), links([{ a: ll(mar), b: ll(sev), bend: -.16 }], 'Toward al-Andalus', .8, 6.7, { form: 'arrow', color: '#8c2f1b', width: 12, inDur: 2.4, outAnim: 'none' }), pen(sev, 3.6, 7.5, 44, { dy: 44, dx: -62 }), mark(sev, 3.3, 7.5, 'minaret', 62, '#b9783e'), say('al-Andalus', -3.1, 38.95, 4, 7.5, { color: '#6a4a2a' }), land(3, four, 2, 3, 7.5, ll(sev))),
+    scene('5. The whole empire', 8, [[0, c4, E.cine], [4.2, full, E.io], [8, full]], say('Atlantic Ocean', -12.8, 32.2, 3.2, 8), say('Mediterranean Sea', 6.2, 39.3, 3.6, 8), panel('card', 3.6, 4.4, { name: 'Title', x: -.93, y: -.84, w: 540, size: 56, font: 'caslon', tone: 'paper', title: 'The Almohads', text: 'الموحدون', foot: 'From about 1124 to 1269', inDur: 1 }), legend(names.map((n, i) => ({ color: tint[i], label: n, mark: 'fill' as const })), 8, { start: 4.4, dur: 3.6, foot: 'Extents are drawn by hand to explain, not surveyed borders', w: 560, size: 30, outAnim: 'none' })),
+  ]; l.forEach((s, i) => { if (i) { s.trans = { kind: 'cut', dur: 1 }; s.link = { ...CONTINUE }; } }); return l;
+}
 /** Fourteen seconds: the country, a search area in the south, one village, and the maker's own picture. */
 function vietnam(a: number): Scene {
   const D = 14, vn = search('Vietnam', ['country'])[0]!, p = spot('Châu Phong', 10.7403, 105.1658), s = S('Châu Phong, Vietnam', D, 'satellite', { look: { relief: 1.4, borders: .25, grade: { brightness: .96, contrast: 1.06, saturation: .86, sepia: .06 } } }), z = fit(vn.bbox!, a, .58), delta = { lng: 105.75, lat: 10.15 };
@@ -53,6 +74,7 @@ function fromTable(a: number): Scene {
   shots(s, a, [[0, cam(m, z - .12), E.io], [D, cam(m, z + .05)]]); s.layers = [panel('date', 0, D, { x: -.94, y: -.86, w: 400, size: 58, font: 'wide', foot: 'none', tone: 'light', title: '{date}' }), panel('rank', .2, D - .2, { x: a > 1 ? -.94 : 0, y: a > 1 ? .12 : .86, w: 640, size: 36, data: d.id }), panel('legend', .5, D - .5, { x: .94, y: .88, w: 420, size: 27, data: d.id }), d]; return s;
 }
 export const SAMPLES: Sample[] = [
+  { id: 'expansion', name: 'The Almohads, step by step', note: 'Five scenes, one continuous shot, 38 seconds', make: async a => relink(film('The Almohads, step by step', ...expansion(a))) },
   { id: 'almohads', name: 'The Almohads', note: 'History on paper, 26 seconds', make: async a => film('The Almohads', almohads(a)) },
   { id: 'vietnam', name: 'Châu Phong, Vietnam', note: 'Search and reveal, 14 seconds', make: async a => film('Châu Phong, Vietnam', vietnam(a)) },
   { id: 'gibraltar', name: 'The Strait of Gibraltar', note: 'A width and its trade, 10 seconds', make: async a => film('The Strait of Gibraltar', await gibraltar(a)) },

@@ -2,12 +2,13 @@
 import { COUNTRY } from './cat-lands';
 import { EARTH, TRAVEL } from './cat-places';
 import { DATA, DOCU, GEO, HISTORY } from './cat-story';
+import { CORE, coreOf, isCore } from './family';
 import { finish } from './finish';
 import { TEMPLATES as OLD } from './templates';
 import type { Collection, Template } from './kit';
 export type { Collection, Template } from './kit';
 export const COLLECTIONS: { id: Collection; name: string; note: string }[] = [
-  { id: 'country', name: 'Countries and regions', note: 'Twenty-five directed scenes for one land' }, { id: 'history', name: 'History and empires', note: 'Dates, borders and realms on flat paper maps' }, { id: 'docu', name: 'Documentary', note: 'Mystery, archive, evidence, footage' }, { id: 'geo', name: 'Geopolitics', note: 'Neutral maps for explaining' }, { id: 'data', name: 'Data', note: 'Your table on the map' }, { id: 'earth', name: 'Earth and camera', note: 'Reveals, scales and shots' }, { id: 'travel', name: 'Travel and routes', note: 'Roads, rails, flights and seas' }, { id: 'free', name: 'Free composition', note: 'Start from nothing' }];
+  { id: 'country', name: 'Countries and Geography', note: 'One land, a landscape, from space to a place' }, { id: 'history', name: 'History and Empires', note: 'Dates, borders and realms on flat paper maps' }, { id: 'geo', name: 'Geopolitics', note: 'Neutral maps for explaining' }, { id: 'docu', name: 'Documentary', note: 'Mystery, archive, evidence, footage' }, { id: 'travel', name: 'Travel and Routes', note: 'Real roads, flights, sea routes' }, { id: 'data', name: 'Data Visualization', note: 'Your table on the map' }, { id: 'free', name: 'Free Composition', note: 'An open map and your own idea' }];
 export const FREE: Template = { ...OLD.find(t => t.id === 'free')!, name: 'Free composition', note: 'An open map and your own idea', col: 'free', words: 'blank empty custom own فارغ' };
 /** The places a template starts with, and that its preview shows. They lie all over the world, so that no two cards show the same land from the same side. */
 const PLACES: Record<string, string[]> = {
@@ -17,8 +18,13 @@ const PLACES: Record<string, string[]> = {
   'n-heat': ['Tokyo', 'Osaka', 'Nagoya', 'Sapporo', 'Fukuoka', 'Hiroshima', 'Sendai', 'Seoul', 'Busan', 'Niigata', 'Kyoto', 'Kagoshima'], 'n-gdp': ['Germany', 'France', 'Italy', 'Spain', 'Poland', 'Netherlands', 'Belgium', 'Switzerland', 'Austria', 'Portugal', 'Greece', 'Romania'], 'n-ranking': ['Brazil', 'Argentina', 'Colombia', 'Peru', 'Chile', 'Venezuela', 'Ecuador', 'Bolivia', 'Paraguay'], 'n-columns': ['Mumbai', 'Delhi', 'Kolkata', 'Chennai', 'Bengaluru', 'Hyderabad', 'Ahmedabad', 'Pune', 'Jaipur', 'Dhaka', 'Karachi'], 'n-bubbles': ['Los Angeles', 'Chicago', 'Houston', 'Phoenix', 'Denver', 'Seattle', 'Miami', 'Atlanta', 'Boston', 'New York', 'Dallas', 'San Francisco'], 'n-percent': ['Kenya', 'Ethiopia', 'Uganda', 'Rwanda', 'Somalia'], 'n-evolution': ['Vietnam', 'Thailand', 'Laos', 'Cambodia', 'Malaysia', 'Indonesia', 'Philippines', 'Myanmar'], 'n-flow': ['Rotterdam', 'New York', 'Dakar', 'Santos', 'Cape Town', 'Istanbul'], 'n-counters': ['Mexico'],
   earth: ['Rio de Janeiro'], 'e-overhead': ['Norway'], 'e-atlas': ['Thailand'], 'e-pan': ['Lisbon', 'Istanbul'], 'e-orbit': ['Mount Fuji'], 'e-reverse': ['Australia'], 'e-altitude': ['Kathmandu'], 'e-horizon': ['Andes'], 'e-match': ['Paris', 'Kyoto'], 'e-iso': ['Mont Blanc'], 'e-dual': ['Agadir', 'Hanoi'], 'e-coast': ['Split', 'Dubrovnik'], route: ['London', 'New York'], 't-sea': ['Athens', 'Heraklion'], 't-timeline': ['Casablanca', 'Istanbul', 'Delhi', 'Bangkok'],
 };
+const RAW = [...COUNTRY, ...HISTORY, ...DOCU, ...GEO, ...DATA, ...EARTH, ...TRAVEL, FREE], CATALOG_COL = (id: string): Collection => { const c = RAW.find(t => t.id === id)!.col; return c === 'earth' ? 'country' : c; };
 const placed = (t: Template): Template => { const l = PLACES[t.id]; return !l ? t : t.many ? { ...t, many: l } : { ...t, ask: t.ask.map((q, i) => l[i] ? { ...q, def: l[i], at: undefined } : q) }; };
-export const CATALOG: Template[] = [...COUNTRY, ...HISTORY, ...DOCU, ...GEO, ...DATA, ...EARTH, ...TRAVEL, FREE].map(placed).map(t => t.id === 'free' ? t : { ...t, make: async (p, a) => finish(t.id, await t.make(p, a)) });
+/** A core template gets the name that says what it is for, and stays on the shelf of its story with its variations. The old name is still found. */
+const shelf = (t: Template): Partial<Template> => { const c = CORE[t.id], col = CATALOG_COL(coreOf(t.id)); return { col, ...(c ? { name: c.name, note: c.note, look: t.name, words: `${t.words} ${t.name} ${t.note}` } : {}) }; };
+export const CATALOG: Template[] = RAW.map(placed).map(t => t.id === 'free' ? t : { ...t, ...shelf(t), make: async (p, a) => finish(t.id, await t.make(p, a)) });
+/** The stories themselves, without their variations and the free one. */
+export const CORES = CATALOG.filter(t => t.id !== 'free' && isCore(t.id));
 /** Templates of earlier versions that now live inside another one. Saved favourites keep working through this list. */
 export const MOVED: Record<string, string> = { region: 'e-scales', compare: 'g-size', follow: 'road', 'c-dual': 'country', 'c-radial': 'c-coast', 'c-wipe': 'c-peel', 'c-lift': 'c-solid', 'c-paper': 'c-depth', 'c-pulse': 'c-net', 'c-scan': 'c-sun', 'c-glow': 'c-neon', 'c-glass': 'c-depth', 'c-hand': 'c-sew' };
 export const template = (id: string) => CATALOG.find(t => t.id === (MOVED[id] ?? id));

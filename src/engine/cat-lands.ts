@@ -35,7 +35,11 @@ async function walk(p: Place): Promise<((f: number) => LngLat) | null> {
 const eased = (f: (u: number) => LngLat, u: number, w = .05): P2 => { let x = 0, y = 0; for (let i = -3; i <= 3; i++) { const p = f(u + i / 3 * w); x += p[0] / 7; y += p[1] / 7; } return { lng: x, lat: y }; };
 
 export const COUNTRY: Template[] = [
-  K('country', 'Cinematic border discovery', 'Starts close to the ground, rides along the border as it is drawn, then pulls back to the whole land', 'border outline trace follow حدود رسم', 'Morocco', 8, 'cinema', async o => {
+  K('country', 'Border, colour, name', 'A wide map, a calm approach, the border from one corner, then its colour and its name. The last second and a half is still', 'border outline reveal highlight حدود إبراز', 'Morocco', 8, 'cinema', o => {
+    const { p, a, b, c, s, d } = o, z = fit(b, a, .66); shots(s, a, [[0, cam({ lng: c.lng - 4, lat: c.lat - 2 }, Math.max(1.9, z - 2.3)), B(.8, 0, .22, 1)], [3.5, cam(c, z - .07), E.io], [6.5, cam(c, z)]]);
+    const h = when(area(p, 0, d, { inAnim: 'none', fill: 0, line: 5, glow: .5, color: '#F5C542' }, 'b-trace'), 'trace', 3, 2, undefined, { ease: B(.45, .05, .35, 1) }) as HighlightLayer; h.anim = { fill: { base: 0, keys: [{ id: 'a', t: 4.5, v: 0, e: E.io }, { id: 'b', t: 5.5, v: .2, e: E.io }] } } as any;
+    s.layers = [when(say(o, p.name, 5.5, o.tall ? 0 : .5, o.tall ? .8 : .62, wide(sized(p.name, 84), { caps: true }), 't-track', 1), 'track', 0, 1, { from: .6 }) as LabelLayer, h]; }),
+  K('c-ride', 'Cinematic border discovery', 'Starts close to the ground, rides along the border as it is drawn, then pulls back to the whole land', 'border outline trace follow حدود رسم', 'Morocco', 8, 'cinema', async o => {
     const { p, a, b, c, s, d } = o, z = fit(b, a, .66), ride = B(.45, .05, .5, 1), T0 = 1, TD = 4.2, f = await walk(p), near = z + 2.1, at = (t: number) => bezier(ride.k === 'bezier' ? ride.p : [0, 0, 1, 1], clamp((t - T0) / TD, 0, 1));
     const go = f ? [1.3, 2, 2.7, 3.3, 3.8].map((t, i): [number, Cam, Ease] => [t, cam(eased(f, at(t)), near - i * .12, 48 - i * 3, -18 + i * 7), i === 4 ? B(.45, 0, .2, 1) : E.thru]) : [];
     shots(s, a, f ? [[0, cam(eased(f, 0), near + .8, 58, -30), E.out], ...go, [5.4, cam(c, z, 0, 0), E.out], [d, cam(c, z + .05)]] : [[0, cam(c, z + 1.6, 50, -20), E.cine], [5.4, cam(c, z), E.out], [d, cam(c, z + .05)]]);

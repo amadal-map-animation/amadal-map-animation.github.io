@@ -4,7 +4,7 @@ export interface About { dur: number; map: string; cam: string[]; d3: boolean; g
 const ALL = ABOUT as unknown as Record<string, About>;
 export const about = (id: string): About | undefined => ALL[id];
 export interface Filter { tag: string; cam: string; map: string; len: string; geo: string; w: string; dim: string; lean: boolean }
-export const BLANK: Filter = { tag: '', cam: '', map: '', len: '', geo: '', w: '', dim: '', lean: false };
+export const BLANK: Filter = { tag: '', cam: '', map: '', len: '', geo: '', w: '', dim: '', lean: true };
 export const WEIGHT = { light: 'Light on the computer', medium: 'Medium load', heavy: 'Heavy, slower to export' };
 export const FILTERS: [Exclude<keyof Filter, 'lean'>, string, [string, string][]][] = [
   ['tag', 'Character', [['cinematic', 'Cinematic'], ['historical', 'Historical'], ['documentary', 'Documentary'], ['minimal', 'Minimal'], ['data', 'Data'], ['travel', 'Travel']]],
@@ -15,6 +15,4 @@ export const FILTERS: [Exclude<keyof Filter, 'lean'>, string, [string, string][]
 ];
 const MAPS: Record<string, string> = Object.fromEntries([['photo', 'satellite cinema relief physical vintage borders investigation mono'], ['paper', 'historical medieval ink explorer ottoman nautical wash atlas manuscript zellige newspaper'], ['plain', 'apple minimal pastel political topographic bw blueprint street brand military'], ['dark', 'dark night glass']].flatMap(([k, l]) => l.split(' ').map(x => [x, k])));
 export const matches = (id: string, f: Filter): boolean => { const a = ALL[id]; if (!a) return !Object.entries(f).some(([k, v]) => v && k !== 'lean'); return (!f.tag || a.tags.includes(f.tag)) && (!f.cam || a.cam.includes(f.cam)) && (!f.geo || a.geo === f.geo) && (!f.map || MAPS[a.map] === f.map) && (!f.w || a.w === f.w) && (!f.dim || a.d3 === (f.dim === '3')) && (!f.len || (f.len === 's' ? a.dur <= 7 : f.len === 'l' ? a.dur > 10 : a.dur > 7 && a.dur <= 10)); };
-/** Leaves out templates that look much like one that is already in the list. */
-export function lean<T extends { id: string }>(l: T[], on: boolean): T[] { if (!on) return l; const seen = new Set<string>(); return l.filter(t => { if (ALL[t.id]?.near?.some(([n]) => seen.has(n))) return false; seen.add(t.id); return true; }); }
 export const clock = (s: number) => `${Math.round(s)} s`;
