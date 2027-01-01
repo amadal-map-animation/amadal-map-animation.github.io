@@ -9,7 +9,8 @@ import { DEG, sceneCam, wrap } from './camera';
 import { deco } from './paper';
 import { area, pose } from './fx';
 import { Patch } from './patch';
-import { draw, imagesReady, phase, vignette, visible, type DrawCtx } from './overlay';
+import { contentTime } from './carry';
+import { draw, imagesReady, phase, rubbed, vignette, visible, type DrawCtx } from './overlay';
 import { resolve } from './props';
 import { setEra } from './era';
 import { footage } from './footage';
@@ -71,7 +72,7 @@ export class Stage {
   areaAt(x: number, y: number): string | null { const f = this.map.queryRenderedFeatures([x + this.w / this.k / 2 + this.bleed, y + 540 + this.bleed]).find(f => /^h-.*-(fill|line)$/.test(f.layer.id)); return f ? f.layer.id.replace(/^h-|-(fill|line)$/g, '') : null; }
   /** Shows one moment of one scene. `cam` overrides the timeline while the user is framing a shot. */
   show(project: Project, scene: Scene, prev: Scene | undefined, t: number, cam?: Cam | null) {
-    if (!this.map?.style) return; this.held = false; followBoundary(project.boundary); setEra(scene, t); wantShapes(scene.layers, project.boundary);
+    if (!this.map?.style) return; t = contentTime(scene, t); this.held = false; followBoundary(project.boundary); setEra(scene, t); wantShapes(scene.layers, project.boundary);
     const c = cam ?? sceneCam(scene, prev, t), look = lookAt(scene, t), soft = blurAt(scene, t), grade = gradeCss(look.grade), css = soft > .05 ? (grade === 'none' ? '' : grade + ' ') + `blur(${soft.toFixed(2)}px)` : grade; this.css = css; const ex = this.style(project, look, c); this.prev = prev;
     this.cur = { project, scene, t, look, css, cam: c, ground: groundAt(c.lng, c.lat) * ex * smooth(6.5, 9, c.zoom) };
     this.highlights(scene.layers, project.boundary, t); this.sheets(scene.layers, t); this.syncAir(); this.pose(); this.map.triggerRepaint();
@@ -145,7 +146,7 @@ export class Stage {
     for (const raw of all) {
       if (raw.type !== 'highlight') continue; want.add(raw.id); const key = raw.geo ?? raw.place + b, have = this.hl.get(raw.id);
       if (!have || have.key !== key) { const e = { key, ready: false }; this.hl.set(raw.id, e); (raw.geo ? Promise.resolve({ type: 'Feature', properties: {}, geometry: raw.geo } as Feature) : shape(raw.place, b)).then(f => { if (this.hl.get(raw.id) !== e) return; e.ready = true; if (f) this.addShape(raw.id, f); else this.missing.add(raw.id); if (this.cur) { this.highlights(this.cur.scene.layers, b, this.cur.t); m.triggerRepaint(); } }, () => { e.ready = true; this.missing.add(raw.id); }); continue; }
-      if (!have.ready || !m.getSource(`h-${raw.id}-l`)) continue; this.fetches(raw); const l = resolve(raw, t), p = phase(l, t); this.paintShape(l, shown.has(l.id) && !this.pass.bare && (!this.pass.only || this.pass.only(raw)) ? p : { ...p, on: false });
+      if (!have.ready || !m.getSource(`h-${raw.id}-l`)) continue; this.fetches(raw); const l = rubbed(resolve(raw, t), t), p = phase(l, t); this.paintShape(l, shown.has(l.id) && !this.pass.bare && (!this.pass.only || this.pass.only(raw)) ? p : { ...p, on: false });
     }
     for (const id of [...this.hl.keys()]) if (!want.has(id)) { this.drop(id); this.hl.delete(id); }
     // the top row of the timeline lies on top here too
@@ -184,7 +185,7 @@ export class Stage {
     const m = this.map, id = (k: string) => `h-${l.id}-${k}`, set = (k: string, a: string, v: any) => m.setPaintProperty(id(k), a as any, v), on = p.on, x = on ? area(l, this.cur?.t ?? 0) : null, use = x ? Patch.needs(x) : { on: false, border: false }, patch = use.on ? this.patch(l) : null, painted = !!patch, up = ((l.extrude ?? 0) + (x?.up ?? 0)) * p.i, dim = Math.max(l.dim, x?.dim ?? 0), shine = l.glow + (x?.glow ?? 0) + (x?.edge ?? 0) * .6;
     const need: Record<string, boolean> = { dim: dim > 0, glow: shine > .003 && !(painted && use.border) && !x?.hide, shadow: (l.shadow ?? 0) > 0, solid: up > .01, fill: up <= .01 && !painted, line: !(painted && use.border) && !x?.hide, paint: painted };
     for (const k of PIECES) if (m.getLayer(id(k))) m.setLayoutProperty(id(k), 'visibility', on && need[k] ? 'visible' : 'none'); if (!on) return;
-    const own = l.progress !== undefined, drawing = l.inAnim === 'draw' && !own, e = Math.min(x?.draw ?? 1, own ? l.progress! : drawing ? 1 - (1 - p.i) ** 2 : 1), op = l.opacity ?? 1, f = (drawing ? smooth(.35, 1, p.i) * op * p.o : p.a), la = (drawing ? p.o * op : p.a) * Math.min(1, x?.line ?? 1), ff = Math.min(1, l.fill * f * (x?.fill ?? 1)), edge = l.lineColor ?? l.color, wide = l.line * (x?.wide ?? 1);
+    const own = l.progress !== undefined, drawing = l.inAnim === 'draw' && !own, e = Math.min(x?.draw ?? 1, own ? l.progress! * p.e : drawing ? 1 - (1 - p.i) ** 2 : 1), op = l.opacity ?? 1, f = (drawing ? smooth(.35, 1, p.i) * op * p.o : p.a), la = (drawing ? p.o * op : p.a) * Math.min(1, x?.line ?? 1), ff = Math.min(1, l.fill * f * (x?.fill ?? 1)), edge = l.lineColor ?? l.color, wide = l.line * (x?.wide ?? 1);
     set('dim', 'fill-opacity', Math.min(.96, l.dim * f + ((x?.dim ?? 0) > 0 ? Math.max(0, x!.dim! - l.dim * f) : 0) * p.a)); set('fill', 'fill-color', l.color); set('fill', 'fill-opacity', ff); if (up > .01) { set('solid', 'fill-extrusion-color', l.color); set('solid', 'fill-extrusion-height', up * 1000); set('solid', 'fill-extrusion-opacity', Math.max(.05, Math.min(1, (.35 + l.fill) * f * (x?.fill ?? 1)))); }
     const ramp = (c: string) => e >= .999 ? ['interpolate', ['linear'], ['line-progress'], 0, c, 1, c] : e <= .0005 ? ['interpolate', ['linear'], ['line-progress'], 0, 'rgba(0,0,0,0)', 1, 'rgba(0,0,0,0)'] : ['step', ['line-progress'], c, e, 'rgba(0,0,0,0)'];
     set('line', 'line-gradient', ramp(edge)); set('line', 'line-width', wide); set('line', 'line-opacity', la); set('line', 'line-dasharray', l.dash === 'dashed' ? [2.2, 2.2] : undefined);

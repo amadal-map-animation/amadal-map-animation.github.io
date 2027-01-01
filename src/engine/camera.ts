@@ -75,7 +75,7 @@ export const CAM_TRANS = new Set(['move', 'match', 'orbit', 'geo', 'earth', 'thr
 export function sceneCam(s: Scene, prev: Scene | undefined, t: number): Cam {
   const b = sampleScene(s, t), k = s.trans.kind;
   if (!CAM_TRANS.has(k) || !prev || t >= s.trans.dur) return b;
-  const a = sampleScene(prev, prev.dur), u = pace(s.trans.ease, t / s.trans.dur), p = s.trans.power ?? 1, mix = (x: number, y: number, g: number) => x + (y - x) * g, out = 1 - (1 - u) ** 3;
+  const a = sampleScene(prev, prev.dur - Math.max(0, prev.freeze ?? 0)), u = pace(s.trans.ease, t / s.trans.dur), p = s.trans.power ?? 1, mix = (x: number, y: number, g: number) => x + (y - x) * g, out = 1 - (1 - u) ** 3;
   if (k === 'doc') return { ...b, zoom: b.zoom - .22 * p * (1 - out) };
   if (k === 'zoom') return { ...b, zoom: b.zoom - 1.3 * p * (1 - out) };
   if (k === 'match') { const g = bezier([.5, 0, .2, 1], u); return { ...b, zoom: mix(a.zoom, b.zoom, g), bearing: a.bearing + wrap(b.bearing - a.bearing) * g, pitch: mix(a.pitch, b.pitch, g), roll: mix(a.roll, b.roll, g), fov: mix(a.fov, b.fov, g) }; }

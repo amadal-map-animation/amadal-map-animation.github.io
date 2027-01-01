@@ -56,16 +56,20 @@ export interface MotionClip {
 }
 export interface Aim { name: string; lng: number; lat: number; bbox?: number[] }
 export type FxSide = 'in' | 'out' | 'loop';
+/** Play once, loop with a rest between rounds, back and forth, a number of rounds, movement without an end, or one round that stops on its last state. */
+export type Mode = 'once' | 'loop' | 'pingpong' | 'times' | 'motion' | 'hold';
+/** How long an element stays once it is there: until the end of its own bar, to the end of the scene, into the next scene, or in every later scene until it is taken away. */
+export type Hold = 'scene' | 'next' | 'always';
 /** One animation on an element. Several can run at once, each with its own time and strength. */
 export interface Fx {
   id: string; k: string; name: string; side: FxSide; /** Seconds from the start of the element, or before its end when it plays on the way out. */ at: number; dur: number;
-  power: number; dir?: number; rev?: boolean; ease?: Ease; off?: boolean; /** Seconds of one round of a repeating animation. */ every?: number; color?: string; color2?: string; /** Anything only this animation has. */ v?: Record<string, number>;
+  power: number; dir?: number; rev?: boolean; ease?: Ease; off?: boolean; /** Seconds of one round of a repeating animation. */ every?: number; color?: string; color2?: string; /** Anything only this animation has. */ v?: Record<string, number>; /** How often it plays. Left out, as in films from before version 7, a repeating animation never rests and an entrance plays once. */ mode?: Mode; /** Rounds, when the mode is `times`. */ times?: number; /** Worked out while drawing, never stored: how much of it is left while it comes to rest. */ fade?: number;
 }
 
 export type AnimIn = 'none' | 'fade' | 'draw' | 'scale' | 'rise';
 interface LayerBase {
   id: string; name: string; start: number; dur: number;
-  inAnim: AnimIn; inDur: number; outAnim: 'none' | 'fade' | 'scale'; outDur: number;
+  inAnim: AnimIn; inDur: number; outAnim: 'none' | 'fade' | 'scale' | 'erase'; outDur: number; hold?: Hold; /** The element of the scene before that this one continues. It follows that element until it is changed here. */ carried?: string;
   color: string; hidden?: boolean; place?: string;
   locked?: boolean; solo?: boolean; group?: string; /** Colour label on the timeline. */ tint?: string; /** Pieces cut from one element share a row. */ row?: string;
   /** Seconds of the element hidden before this piece starts, and after it ends. A cut only changes these, never the animation. */ cutIn?: number; cutOut?: number;
@@ -81,7 +85,7 @@ export interface HighlightLayer extends LayerBase { type: 'highlight'; place: st
   progress?: number; extrude?: number; dash?: 'solid' | 'dashed'; shadow?: number; /** Border colour, when it differs from the fill. */ lineColor?: string }
 export type FontId = 'archivo' | 'wide' | 'caslon' | 'kufi';
 export interface TextStyle { font: FontId; size: number; weight: number; tracking: number; caps: boolean; look: 'plain' | 'tag'; /** A font installed on this computer, by name. */ family?: string; /** Height of a line, 1.12 of the size when not set. */ lead?: number; align?: 'left' | 'center' | 'right'; /** Outline around the letters: share of the size, and its colour. */ edge?: number; edgeColor?: string; /** Strength of the shadow, 1 when not set. */ shade?: number; /** Colour of the background. */ back?: string }
-export interface MarkerLayer extends LayerBase { type: 'marker'; lng: number; lat: number; shape: 'pulse' | 'pin' | 'dot' | 'target' | 'ink' | 'kasbah' | 'minaret' | 'rose' | 'seal'; size: number; text: string; style: TextStyle }
+export interface MarkerLayer extends LayerBase { type: 'marker'; lng: number; lat: number; shape: 'pulse' | 'pin' | 'dot' | 'target' | 'ink' | 'kasbah' | 'minaret' | 'rose' | 'seal'; /** How often a pulsing point sends out rings. Left out, without an end. */ beat?: Mode; beats?: number; size: number; text: string; style: TextStyle }
 export interface LabelLayer extends LayerBase { type: 'label'; lng: number; lat: number; /** Stays at this place in the frame, -1 to 1 across and down, instead of on the ground. */ fix?: [number, number]; text: string; sub: string; /** While it shows, the same name on a point or a stop steps back. */ lead?: boolean; style: TextStyle }
 export type Transport = 'plane' | 'car' | 'bus' | 'moto' | 'bike' | 'walk' | 'train' | 'ship';
 export type Head = 'none' | 'dot' | 'boat' | 'icon' | 'paper' | 'camel' | 'sail' | Transport;
@@ -132,7 +136,10 @@ export interface Scene {
   /** Camera movements stacked on the camera, in any order. */ moves?: MotionClip[];
   /** The named part of the film this scene belongs to. */ comp?: string; /** What the composer chose, so that it can go on from there. */ recipe?: import('./compose').Recipe; /** A year that runs while the scene plays. */ year?: { from: number; to: number; show?: boolean }; /** The date track. */ eras?: Era[];
   thumb?: string; marks?: { t: number; name: string }[]; groups?: { id: string; name: string; shut?: boolean }[];
+  /** What this scene takes over from the one before. */ link?: SceneLink; /** Seconds at the end in which nothing moves any more. */ freeze?: number;
 }
+/** `all` keeps everything that is still there at the end, `drawn` the finished borders, routes, arrows and data, `some` only what is listed in `pick`. */
+export interface SceneLink { /** Starts where the camera stopped. */ cam?: boolean; /** Same map style and air. */ look?: boolean; keep?: 'all' | 'drawn' | 'some'; pick?: string[]; /** Elements that were changed or deleted here, and so are no longer taken over. */ drop?: string[] }
 /** A piece of sound on the film. Times are seconds of the whole film, not of a scene. The sound itself is kept once, under `file`. */
 export interface SoundClip { id: string; name: string; /** Fingerprint of the sound file. */ file: string; /** Length of the whole file. */ len: number; start: number; dur: number; /** Seconds of the file skipped before this piece begins. */ src: number; gain: number; fadeIn: number; fadeOut: number; off?: boolean }
 export type Boundary = 'defacto' | 'mar' | 'un';

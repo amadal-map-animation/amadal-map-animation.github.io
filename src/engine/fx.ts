@@ -198,26 +198,64 @@ const byId = new Map(FX.map(f => [f.id, f]));
 export const fxKind = (k: string) => byId.get(k)!;
 export const fxFor = (t: Layer['type']) => FX.filter(f => f.for.includes(t) && !f.old);
 export const fxV = (f: Fx, id: string) => f.v?.[id] ?? fxKind(f.k).ctl?.find(c => c.id === id)?.def ?? 0;
-export function makeFx(k: string, x: Partial<Fx> = {}): Fx { const q = byId.get(k)!; return { id: uid(), k, name: q.name, side: q.side, at: 0, dur: q.dur, power: 1, ...(q.every ? { every: q.every } : {}), ...(q.ease ? { ease: ease(q.ease) } : {}), ...x }; }
+export function makeFx(k: string, x: Partial<Fx> = {}): Fx { const q = byId.get(k)!; return { id: uid(), k, name: q.name, side: q.side, at: 0, dur: q.dur, power: 1, ...(q.every ? { every: q.every } : {}), ...(q.ease ? { ease: ease(q.ease) } : {}), ...rounds(q), ...x }; }
+/** Keeps moving by itself after it has arrived, although it has no rounds. */
+const ALIVE = new Set(['neon', 'glowup', 'electric', 'glass', 'comet', 'fadetrail', 'dust', 'wake', 'voyage', 'runway', 'straighten', 'assemble', 'cloudbreak', 'swarm', 'network', 'depth']);
+/** New animations play once. Very short rounds play a few times, so that they can be seen at all. */
+function rounds(q: FxKind): Partial<Fx> { return q.every && q.side === 'loop' ? q.every < 2 && !q.for.includes('route') ? { mode: 'times', times: Math.max(2, Math.round(3 / q.every)) } : { mode: 'once' } : ALIVE.has(q.id) ? { mode: 'once' } : {}; }
+/** Whether the way it plays can be chosen. */
+export const playable = (f: Fx) => { const q = fxKind(f.k); return f.side === 'in' || f.side === 'loop' && !!q.every || ALIVE.has(f.k); };
 
 // ---------- time
 const curve = (e: Ease | undefined, u: number) => { if (!e) return u; u = clamp(u, 0, 1); return e.k === 'bezier' ? bezier(e.p, u) : e.k === 'hold' ? (u >= 1 ? 1 : 0) : e.k === 'free' ? segCurve(e, 1, 1, u) : u; };
 /** How far an animation is: 0 hidden or not begun, 1 finished. On the way out it runs back from 1 to 0. `raw` leaves its curve out. */
 export function phaseOf(f: Fx, l: Layer, t: number, raw = false): number {
-  const local = t - lifeStart(l), u = f.side === 'out' ? (lifeDur(l) - f.at - local) / Math.max(.01, f.dur) : (local - f.at) / Math.max(.01, f.dur); return raw ? clamp(u, 0, 1) : curve(f.ease, u);
+  const local = f.side === 'in' && f.mode ? again(f, t - lifeStart(l)) : t - lifeStart(l), u = f.side === 'out' ? (lifeDur(l) - f.at - local) / Math.max(.01, f.dur) : (local - f.at) / Math.max(.01, f.dur); return raw ? clamp(u, 0, 1) : curve(f.ease, u);
 }
 /** Rounds done by a repeating animation, or null while it rests. */
-export function roundOf(f: Fx, l: Layer, t: number): number | null { const x = t - lifeStart(l) - f.at; if (x < 0 || f.dur > 0 && x > f.dur) return null; const n = x / Math.max(.05, f.every ?? 1); return f.rev ? -n : n; }
+export function roundOf(f: Fx, l: Layer, t: number): number | null { const x = t - lifeStart(l) - f.at; if (x < 0 || f.dur > 0 && x > f.dur) return null; const n = turns(f, l, x); return n === null ? null : f.rev ? -n : n; }
+/** Animations of which the look stays when the movement comes to rest. */
+const STAYS = new Set(['march', 'chevrons', 'ants', 'gradient', 'glowtrail', 'sway', 'wave']), REST = .6;
+/** Seconds a playing animation takes until it rests. On a route it lasts as long as the journey. */
+const span1 = (f: Fx, l: Layer, ev: number) => l.type === 'route' && f.mode === 'once' ? Math.max(ev, arrival(l) - lifeStart(l) - f.at) : ev * (f.mode === 'times' ? Math.max(1, f.times ?? 2) : 1);
+function turns(f: Fx, l: Layer, x: number): number | null {
+  const ev = Math.max(.05, f.every ?? 1), m = f.mode; if (!m || m === 'motion') return x / ev;
+  if (m === 'loop') { const c = ev * (1 + REST); return Math.floor(x / c) + Math.min(1, x % c / ev); } if (m === 'pingpong') { const c = x / ev % 2, u = c < 1 ? c : 2 - c; return u * u * (3 - 2 * u); }
+  const T = span1(f, l, ev), stay = m === 'hold' || STAYS.has(f.k); if (!stay) return x >= T ? null : x / ev; const d = Math.min(T * .6, ev), s = clamp(x - (T - d), 0, d); return (Math.min(x, T - d) + s - s * s / (2 * d)) / ev;
+}
+/** An entrance that plays more than once: the time it is at, within its one run. */
+function again(f: Fx, local: number): number {
+  const m = f.mode!, x = local - f.at, d = Math.max(.01, f.dur); if (x <= 0 || m === 'once' || m === 'hold') return local; const rest = m === 'motion' ? 0 : Math.max(.8, d * REST), c = d + rest;
+  if (m === 'pingpong') { const q = x % (2 * c); return f.at + (q < c ? q : q < c + d ? d - (q - c) : 0); } if (m === 'times' && x >= c * (Math.max(1, f.times ?? 2) - 1)) return f.at + x - c * (Math.max(1, f.times ?? 2) - 1); return f.at + x % c;
+}
+/** The running clock of an animation that lives on after it arrived. It slows down and stops, unless it was told never to. */
+export function clockOf(f: Fx, l: Layer, t: number): number {
+  if (!f.mode || f.mode === 'motion' || f.mode === 'loop' || f.mode === 'pingpong' || f.side === 'out') return t; const end = (l.type === 'route' ? arrival(l) : lifeStart(l) + f.at + (f.side === 'in' ? f.dur : 0)) + 1.4 * (f.mode === 'times' ? Math.max(1, f.times ?? 2) : 1), d = 1, s = clamp(t - (end - d), 0, d); return Math.min(t, end - d) + s - s * s / (2 * d);
+}
+/** 0 while a journey is under way, 1 a second after its end. */
+export const settled = (f: Fx, l: RouteLayer, t: number) => { if (!f.mode || f.mode === 'motion' || f.mode === 'loop' || f.mode === 'pingpong') return 0; const u = clamp(t - arrival(l), 0, 1); return u * u * (3 - 2 * u); };
+/** The animations of an element at one moment. One whose rounds are over fades out of the list instead of stopping dead. */
+const WHOLE = new Set(['rings', 'radar', 'halo']);
+export function live(l: Layer, t: number): Fx[] {
+  const all = active(l); if (!all.some(f => f.side === 'loop' && f.every && f.mode && f.mode !== 'motion')) return all;
+  return all.flatMap(f => {
+    if (f.side !== 'loop' || !f.every || !f.mode || f.mode === 'motion' || f.mode === 'hold' || f.mode === 'pingpong' || STAYS.has(f.k)) return [f]; const x = t - lifeStart(l) - f.at, ev = Math.max(.05, f.every), soft = Math.min(.6, ev * .35); if (x < 0) return [f];
+    const c = ev * (1 + REST), y = f.mode === 'loop' ? x % c : x, k = clamp(((f.mode === 'loop' ? ev : span1(f, l, ev)) - y) / soft, 0, 1) * (f.mode === 'loop' && x > c ? clamp(y / (soft * .5), 0, 1) : 1); return k <= 0 ? [] : k >= 1 ? [f] : [{ ...f, fade: k, power: WHOLE.has(f.k) ? f.power : f.power * k }];
+  });
+}
 /** Stretch of scene time an animation covers, for the timeline. */
 export function fxSpan(f: Fx, l: Layer): [number, number] { const a = lifeStart(l), d = lifeDur(l); if (f.k === 'radarB') { const z = arrival(l as RouteLayer) + f.at; return [z, z + f.dur]; } if (f.side === 'out') return [a + d - f.at - f.dur, a + d - f.at]; return [a + f.at, a + (f.dur > 0 ? Math.min(d, f.at + f.dur) : d)]; }
 export const active = (l: Layer) => l.fx?.filter(f => !f.off && fxKind(f.k)) ?? [];
 export const springy = (x: number) => x <= 0 ? 0 : x >= 1 ? 1 : 1 + 2 ** (-9 * x) * Math.sin((x * 9 - .75) * Math.PI * 2 / 3) * 1;
 export const falling = (x: number) => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; };
 
+/** What is left of an element that is being erased. */
+const leftOf = (l: Layer, t: number) => l.outAnim === 'erase' && l.outDur > 0 ? clamp((lifeDur(l) - (t - lifeStart(l))) / l.outDur, 0, 1) : 1;
 /** What the animations of a text, point, picture or shape add up to at one moment. */
 export interface Pose { a: number; dx: number; dy: number; s: number; sx: number; rot: number; blur: number; space: number; masks: { dir: number; f: number; soft: number }[]; letters: { f: number; how: 'type' | 'chars' | 'words'; far: number; soft: number; caret: boolean } | null; ground: number; extra: { f: Fx; u: number; n: number | null; x?: number }[] }
 export function pose(l: Layer, t: number): Pose | null {
-  const fx = active(l); if (!fx.length) return null; const p: Pose = { a: 1, dx: 0, dy: 0, s: 1, sx: 1, rot: 0, blur: 0, space: 0, masks: [], letters: null, ground: 0, extra: [] };
+  const fx = live(l, t), gone = l.type === 'panel' ? 1 : leftOf(l, t); if (!fx.length && gone >= 1) return null; const p: Pose = { a: 1, dx: 0, dy: 0, s: 1, sx: 1, rot: 0, blur: 0, space: 0, masks: [], letters: null, ground: 0, extra: [] };
+  if (gone < 1) p.masks.push({ dir: 0, f: gone, soft: .1 });
   for (const f of fx) {
     const e = f.side === 'loop' ? 1 : phaseOf(f, l, t), x = f.side === 'loop' ? 1 : phaseOf(f, l, t, true), q = 1 - e, k = f.power, n = f.side === 'loop' ? roundOf(f, l, t) : null, d = ((f.dir ?? 90) + (f.rev ? 180 : 0)) * Math.PI / 180, v = (id: string) => fxV(f, id);
     switch (f.k) {
@@ -243,14 +281,14 @@ export function pose(l: Layer, t: number): Pose | null {
 export interface Area { fill: number; line: number; draw: number; glow: number; glowW: number; glowC?: string; dim: number | null; up: number; wide: number; edge: number; paint: { f: Fx; u: number; n: number | null }[]; scale: number; /** Borders drawn over the map. */ own: Run[]; /** Mechanisms, which draw the land themselves. */ form: Run[]; /** What happens to the map around it. */ rest: Run[]; /** The map's own border steps aside. */ hide: boolean }
 export interface Run { f: Fx; u: number; n: number | null; x: number }
 export function area(l: HighlightLayer, t: number): Area | null {
-  const fx = active(l), dated = eraFx(l); if (!fx.length && !dated) return null; const p: Area = { fill: 1, line: 1, draw: 1, glow: 0, glowW: 0, dim: null, up: 0, wide: 1, edge: 0, paint: [], scale: 1, own: [], rest: [], form: [], hide: false };
+  const fx = live(l, t), gone = leftOf(l, t), dated = eraFx(l); if (!fx.length && !dated) return null; const p: Area = { fill: 1, line: 1, draw: 1, glow: 0, glowW: 0, dim: null, up: 0, wide: 1, edge: 0, paint: [], scale: 1, own: [], rest: [], form: [], hide: false };
   for (const f of fx) {
-    const e = f.side === 'loop' ? 1 : phaseOf(f, l, t), x = f.side === 'loop' ? 1 : phaseOf(f, l, t, true), k = f.power, n = f.side === 'loop' ? roundOf(f, l, t) : null, v = (id: string) => fxV(f, id);
+    const left = f.side === 'in' ? gone : 1, e = f.side === 'loop' ? 1 : phaseOf(f, l, t) * left, x = f.side === 'loop' ? 1 : phaseOf(f, l, t, true) * left, k = f.power, n = f.side === 'loop' ? roundOf(f, l, t) : null, v = (id: string) => fxV(f, id);
     switch (f.k) {
       case 'fade': { const a = 1 - (1 - e) * Math.min(1, k); p.fill *= a; p.line *= a; break; }
       case 'draw': p.draw = Math.min(p.draw, f.rev ? e : e); break;
       case 'beat': if (n !== null) { const z = .5 - .5 * Math.cos(n * Math.PI * 2); p.fill *= 1 + (z - .35) * .9 * k; p.wide *= 1 + z * .6 * k; p.glow += z * .5 * k; } break;
-      case 'neon': { const fl = x < 1 && x > 0 ? (x < .12 || (x > .2 && x < .3) || x > .42 ? 1 : .15) : 1; p.glow += e * fl * k * (.82 + .18 * Math.sin((t - lifeStart(l)) * 5)); p.glowW = v('width') * k; p.glowC = f.color; p.wide *= 1 + .3 * k * e; break; }
+      case 'neon': { const fl = x < 1 && x > 0 ? (x < .12 || (x > .2 && x < .3) || x > .42 ? 1 : .15) : 1; p.glow += e * fl * k * (.82 + .18 * Math.sin((clockOf(f, l, t) - lifeStart(l)) * 5)); p.glowW = v('width') * k; p.glowC = f.color; p.wide *= 1 + .3 * k * e; break; }
       case 'raise': p.up += v('km') * k * e; break;
       case 'focus': p.dim = Math.max(p.dim ?? 0, v('dim') * Math.min(1.5, k) * e); p.edge += v('edge') * k * e; break;
       case 'pop': p.scale *= Math.max(0, 1 + (springy(x) - 1) * Math.min(1.5, k)); p.paint.push({ f, u: x, n }); break;

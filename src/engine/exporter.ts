@@ -1,4 +1,5 @@
 /* Renders the film frame by frame on this computer and encodes it with the browser's own video encoder. */
+import { contentTime } from './carry';
 import { ALL_FORMATS, AudioBufferSource, BlobSource, BufferTarget, CanvasSink, CanvasSource, Input, Mp4OutputFormat, Output, StreamTarget, WebMOutputFormat, canEncodeAudio, canEncodeVideo } from 'mediabunny';
 import { Stage, tick } from './stage';
 import { fontsReady } from '../ui/fonts';
@@ -110,7 +111,7 @@ export async function exportFilm(p: Project, o: ExportOptions, on: (x: Progress)
           if (o.credit) creditLine(g, w, h, o.credit);
         }
         if (layers) {
-          const showing = visible(j.s.layers).filter(l => t >= l.start - 1e-6 && t < l.start + l.dur), needMap = over && showing.some(l => l.type === 'highlight'); if (needMap) { over!.show(p, j.s, prev, t); await whole(over!, j.s, t); }
+          const at = contentTime(j.s, t), showing = visible(j.s.layers).filter(l => at >= l.start - 1e-6 && at < l.start + l.dur), needMap = over && showing.some(l => l.type === 'highlight'); if (needMap) { over!.show(p, j.s, prev, t); await whole(over!, j.s, t); }
           for (const q of groups) {
             const any = showing.some(q.has); tg.clearRect(0, 0, w, h);
             if (any) { if (q.map) over!.drawClear(tg, w, h); else st.drawOver(tg, { only: q.has, part: q.part }); }

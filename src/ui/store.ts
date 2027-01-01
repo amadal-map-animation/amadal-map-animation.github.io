@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { produce, setAutoFreeze } from 'immer';
 import { chanValue, copyEase, ease, fitZoom, hasKeys, sampleScene, sceneCam, setKey } from '../engine/camera';
+import { CONTINUE, contentTime, relink } from '../engine/carry';
 import { dropKeys, reverseKeys, scaleKeys } from '../engine/anim';
 import { journey, journeyCamera, legPoints, nameJourney, retime, syncLegs } from '../engine/journey';
 import { plain, prop, setPlain, valueAt, type Prop } from '../engine/props';
@@ -45,7 +46,7 @@ let memo: { a: any; b: any; t: number; c: Cam } | null = null;
 /** The camera on screen. Remembered between calls, so components can select it directly. */
 export function curCam(s = get()): Cam {
   if (s.view) return s.view; const a = curScene(s), b = prevScene(s);
-  if (!memo || memo.a !== a || memo.b !== b || memo.t !== s.t) memo = { a, b, t: s.t, c: sceneCam(a, b, s.t) }; return memo.c;
+  if (!memo || memo.a !== a || memo.b !== b || memo.t !== s.t) memo = { a, b, t: s.t, c: sceneCam(a, b, contentTime(a, s.t)) }; return memo.c;
 }
 export const curLayer = (s = get()): Layer | undefined => s.sel.kind === 'layer' ? curScene(s).layers.find(l => l.id === (s.sel as any).id) : undefined;
 export const curMove = (s = get()): MotionClip | undefined => s.sel.kind === 'move' ? curScene(s).moves?.find(m => m.id === (s.sel as any).id) : undefined;
@@ -61,7 +62,7 @@ const snap = (t: number) => Math.round(t * get().project.fps) / get().project.fp
 let group = '', groupAt = 0, saveTimer = 0, held = false, press = 0, groupPress = 0;
 globalThis.addEventListener?.('pointerdown', () => { held = true; press++; }, true); for (const n of ['pointerup', 'pointercancel']) globalThis.addEventListener?.(n, () => { held = false; }, true);
 export function edit(f: (p: Project) => void, tag = '') {
-  const s = get(), next = produce(s.project, f); if (next === s.project) return;
+  const s = get(), made = produce(s.project, f); if (made === s.project) return; const next = relink(made, s.project);
   const now = performance.now(), merge = tag && tag === group && press === groupPress && (held || now - groupAt < 900); group = tag; groupAt = now; groupPress = press;
   set({ project: next, past: merge ? s.past : [...s.past.slice(-79), s.project], future: [] }); queueSave();
 }
@@ -102,7 +103,7 @@ export const toast = (m: string) => { set({ toast: m }); clearTimeout(toastTimer
 /** Puts what is not saved yet on disk before another project takes its place. False when the user chose to stay. */
 export function leave(): boolean { const s = get(); if (rev === kept) return true; if (s.saved === 'failed' && !globalThis.confirm?.('The last changes could not be saved and will be lost. Leave this project anyway?')) return false; clearTimeout(saveTimer); saveTimer = 0; if (s.saved !== 'failed') void saveProject(s.project); kept = rev; return true; }
 export function newProject() { if (!leave()) return; const p = D.project(); kept = rev; set({ project: p, sceneId: p.scenes[0].id, t: 0, view: null, playing: false, past: [], future: [], sel: { kind: 'camera' }, keys: [], target: null, screen: 'start', saved: 'none', saveErr: null, dialog: null }); }
-export function openProject(p: Project) { if (!leave()) return; forget(p.id); guard(p.id); queueMicrotask(ensureRoutes); p.scenes.forEach(s => s.layers.forEach(l => { l.outDur ??= .6; })); set({ project: p, sceneId: p.scenes[0].id, t: 0, view: null, screen: 'studio', loop: false, past: [], future: [], sel: { kind: 'camera' }, keys: [], playing: false, target: null, range: null, picking: null, saveErr: null, dialog: null }); queueSave(); }
+export function openProject(p: Project) { if (!leave()) return; forget(p.id); guard(p.id); queueMicrotask(ensureRoutes); p.scenes.forEach(s => s.layers.forEach(l => { l.outDur ??= .6; })); p = relink(p); set({ project: p, sceneId: p.scenes[0].id, t: 0, view: null, screen: 'studio', loop: false, past: [], future: [], sel: { kind: 'camera' }, keys: [], playing: false, target: null, range: null, picking: null, saveErr: null, dialog: null }); queueSave(); }
 /** Opens a project that came from a file. When that project is already in this browser, the file opens beside it. */
 export async function openFile(p: Project) { const twin = await isStored(p.id); openProject(twin ? { ...p, id: uid() + uid(), name: `${p.name} (from file)` } : p); if (twin) toast('This project is already here, so the file opened as a separate one.'); }
 export function addScene(s: Scene, fresh = false) {
@@ -110,7 +111,7 @@ export function addScene(s: Scene, fresh = false) {
   queueMicrotask(ensureRoutes); edit(p => { const i = p.scenes.findIndex(x => x.id === get().sceneId); p.scenes.splice(i + 1, 0, s); }); set({ screen: 'studio' }); goScene(s.id);
 }
 export const goScene = (id: string, t = 0) => set({ sceneId: id, t, view: null, keys: [], range: null, picking: null, sel: get().sel.kind === 'layer' || get().sel.kind === 'move' ? { kind: 'camera' } : get().sel });
-export function cloneScene(sc: Scene): Scene { const c = structuredClone(sc), ids = new Map<string, string>(), n = (o: string) => { let v = ids.get(o); if (!v) ids.set(o, v = uid()); return v; }; c.id = uid(); for (const l of c.layers) { l.id = n(l.id); if (l.row) l.row = n(l.row); if (l.group) l.group = n(l.group); } for (const m of c.moves ?? []) { m.id = n(m.id); if (m.row) m.row = n(m.row); if (m.route) m.route = n(m.route); if (m.group) m.group = n(m.group); } for (const g of c.groups ?? []) g.id = n(g.id); for (const l of c.layers) if (l.type === 'panel' && l.data) l.data = n(l.data); if (c.eras) { const e = new Map(c.eras.map(x => [x.id, uid()])); for (const x of c.eras) x.id = e.get(x.id)!; const f = (w?: string[]) => w?.map(i => e.get(i) ?? i); for (const l of c.layers) { if (l.when) l.when = f(l.when); if (l.type === 'links') for (const k of l.links) if (k.when) k.when = f(k.when); if (l.type === 'panel') for (const k of l.items ?? []) if (k.when) k.when = f(k.when); } } if (c.cam.auto) c.cam.auto = n(c.cam.auto); if (c.cam.lock) c.cam.lock.id = n(c.cam.lock.id); return c; }
+export function cloneScene(sc: Scene): Scene { const c = structuredClone(sc); delete c.link; for (const l of c.layers) delete l.carried; const ids = new Map<string, string>(), n = (o: string) => { let v = ids.get(o); if (!v) ids.set(o, v = uid()); return v; }; c.id = uid(); for (const l of c.layers) { l.id = n(l.id); if (l.row) l.row = n(l.row); if (l.group) l.group = n(l.group); } for (const m of c.moves ?? []) { m.id = n(m.id); if (m.row) m.row = n(m.row); if (m.route) m.route = n(m.route); if (m.group) m.group = n(m.group); } for (const g of c.groups ?? []) g.id = n(g.id); for (const l of c.layers) if (l.type === 'panel' && l.data) l.data = n(l.data); if (c.eras) { const e = new Map(c.eras.map(x => [x.id, uid()])); for (const x of c.eras) x.id = e.get(x.id)!; const f = (w?: string[]) => w?.map(i => e.get(i) ?? i); for (const l of c.layers) { if (l.when) l.when = f(l.when); if (l.type === 'links') for (const k of l.links) if (k.when) k.when = f(k.when); if (l.type === 'panel') for (const k of l.items ?? []) if (k.when) k.when = f(k.when); } } if (c.cam.auto) c.cam.auto = n(c.cam.auto); if (c.cam.lock) c.cam.lock.id = n(c.cam.lock.id); return c; }
 export function dupScene(id: string) { const c = cloneScene(get().project.scenes.find(x => x.id === id)!); c.name += ' copy'; edit(p => { p.scenes.splice(p.scenes.findIndex(x => x.id === id) + 1, 0, c); }); goScene(c.id); }
 export function delScene(id: string) { const s = get(); if (s.project.scenes.length < 2) { toast('A film needs at least one scene.'); return; } const i = s.project.scenes.findIndex(x => x.id === id), n = s.project.scenes[i ? i - 1 : 1]; if (id === s.sceneId) goScene(n.id); edit(p => { p.scenes.splice(i, 1); }); toast('Scene deleted. Undo with Ctrl Z.'); }
 export const moveScene = (id: string, to: number) => edit(p => { const i = p.scenes.findIndex(x => x.id === id), [s] = p.scenes.splice(i, 1); p.scenes.splice(clamp(to, 0, p.scenes.length), 0, s); });
@@ -293,14 +294,14 @@ export function addMark() { const t = get().t; editScene(s => { const m = s.mark
 
 // ---------- journeys and roads
 const running = new Map<string, AbortController>();
-const patch = (sid: string, lid: string, f: (l: RouteLayer, s: Scene) => void) => { const put = (p: Project) => produce(p, d => { const s = d.scenes.find(x => x.id === sid), l = s?.layers.find(x => x.id === lid) as RouteLayer | undefined; if (s && l?.legs) f(l, s); }); set(s => ({ project: put(s.project) })); queueSave(); };
+const patch = (sid: string, lid: string, f: (l: RouteLayer, s: Scene) => void) => { const put = (p: Project) => produce(p, d => { const s = d.scenes.find(x => x.id === sid), l = s?.layers.find(x => x.id === lid) as RouteLayer | undefined; if (s && l?.legs) f(l, s); }); set(s => ({ project: relink(put(s.project), s.project) })); queueSave(); };
 /** Looks for the roads that are still missing. It compares each part with what its line was made for, so only changed parts are asked again, and never because of playing, styling or exporting. */
 let holding = false;
 /** While a stop is being dragged the search waits, so only its final place is looked up. */
 export const holdRoutes = (on: boolean) => { holding = on; if (!on) ensureRoutes(); };
 export function ensureRoutes() {
   if (holding) return; const s = get(), alive = new Set<string>();
-  for (const sc of s.project.scenes) for (const l of sc.layers) if (l.type === 'route' && l.legs) l.legs.forEach((g, i) => {
+  for (const sc of s.project.scenes) for (const l of sc.layers) if (l.type === 'route' && l.legs && !l.carried) l.legs.forEach((g, i) => {
     if (g.src !== 'roads') return; const pts = legPoints(l, i), sig = signature(g.by, pts), key = `${l.id}/${i}/${sig}`; alive.add(key); if ((g.path && g.sig === sig) || (g.err && g.sig === sig) || running.has(key)) return;
     const ac = new AbortController(); running.set(key, ac); const tell = (x: LegState | null) => set(z => { const f = { ...z.finding }; if (x) f[`${l.id}/${i}`] = x; else delete f[`${l.id}/${i}`]; return { finding: f }; }); tell({ stage: 'Finding the way', f: 0 });
     findRoute({ by: g.by, points: pts }, ac.signal, (stage, f) => tell({ stage, f })).then(r => patch(sc.id, l.id, (x, xs) => { const q = x.legs![i]; if (!q || q.src !== 'roads' || signature(q.by, legPoints(x, i)) !== sig) return; q.path = r.path; q.meters = r.meters; q.seconds = r.seconds; q.ferry = r.ferry; q.provider = r.provider; q.sig = sig; delete q.err; if (xs.cam.auto === x.id && x.legs!.every(z => z.src !== 'roads' || z.path || z.err)) journeyCamera(xs, x, aspect()); }),
