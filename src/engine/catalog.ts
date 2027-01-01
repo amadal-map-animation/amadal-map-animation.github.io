@@ -2,6 +2,7 @@
 import { COUNTRY } from './cat-lands';
 import { EARTH, TRAVEL } from './cat-places';
 import { DATA, DOCU, GEO, HISTORY } from './cat-story';
+import { finish } from './finish';
 import { TEMPLATES as OLD } from './templates';
 import type { Collection, Template } from './kit';
 export type { Collection, Template } from './kit';
@@ -17,7 +18,7 @@ const PLACES: Record<string, string[]> = {
   earth: ['Rio de Janeiro'], 'e-overhead': ['Norway'], 'e-atlas': ['Thailand'], 'e-pan': ['Lisbon', 'Istanbul'], 'e-orbit': ['Mount Fuji'], 'e-reverse': ['Australia'], 'e-altitude': ['Kathmandu'], 'e-horizon': ['Andes'], 'e-match': ['Paris', 'Kyoto'], 'e-iso': ['Mont Blanc'], 'e-dual': ['Agadir', 'Hanoi'], 'e-coast': ['Split', 'Dubrovnik'], route: ['London', 'New York'], 't-sea': ['Athens', 'Heraklion'], 't-timeline': ['Casablanca', 'Istanbul', 'Delhi', 'Bangkok'],
 };
 const placed = (t: Template): Template => { const l = PLACES[t.id]; return !l ? t : t.many ? { ...t, many: l } : { ...t, ask: t.ask.map((q, i) => l[i] ? { ...q, def: l[i], at: undefined } : q) }; };
-export const CATALOG: Template[] = [...COUNTRY, ...HISTORY, ...DOCU, ...GEO, ...DATA, ...EARTH, ...TRAVEL, FREE].map(placed);
+export const CATALOG: Template[] = [...COUNTRY, ...HISTORY, ...DOCU, ...GEO, ...DATA, ...EARTH, ...TRAVEL, FREE].map(placed).map(t => t.id === 'free' ? t : { ...t, make: async (p, a) => finish(t.id, await t.make(p, a)) });
 /** Templates of earlier versions that now live inside another one. Saved favourites keep working through this list. */
 export const MOVED: Record<string, string> = { region: 'e-scales', compare: 'g-size', follow: 'road', 'c-dual': 'country', 'c-radial': 'c-coast', 'c-wipe': 'c-peel', 'c-lift': 'c-solid', 'c-paper': 'c-depth', 'c-pulse': 'c-net', 'c-scan': 'c-sun', 'c-glow': 'c-neon', 'c-glass': 'c-depth', 'c-hand': 'c-sew' };
 export const template = (id: string) => CATALOG.find(t => t.id === (MOVED[id] ?? id));

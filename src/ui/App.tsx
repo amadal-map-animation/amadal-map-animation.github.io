@@ -119,6 +119,7 @@ Object.assign(window, { amadal: { get, set, live, search, place, fitZoom, flyVie
 // the export code only loads when it is needed
 (window as any).amadal.fx = () => import('../engine/fx');
 (window as any).amadal.catalog = () => import('../engine/catalog');
+(window as any).amadal.camera = () => import('../engine/camera');
 (window as any).amadal.boxes = () => import('../engine/story').then(m => m.boxes);
 (window as any).amadal.samples = () => import('../engine/samples').then(m => m.SAMPLES);
 (window as any).amadal.compose = () => import('../engine/compose'); (window as any).amadal.families = () => import('../engine/families'); (window as any).amadal.thumbs = () => import('./Thumb'); (window as any).amadal.kinds = () => import('../engine/motion').then(m => m.KINDS); (window as any).amadal.trans = () => import('../engine/mix').then(m => m.TRANS);
