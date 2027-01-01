@@ -1,4 +1,5 @@
 /* What tells a story besides the camera: the dates of a scene, panels in the frame, connections, data from a table, footage and hand-drawn outlines. */
+import { rootOf } from '../engine/carry';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, CalendarPlus, Copy, Download, FileSpreadsheet, Film, Flag, List, MapPinned, MoveRight, Newspaper, PanelTop, Pencil, Plus, Ruler, Scissors, Trash2, Trophy, Upload } from 'lucide-react';
 import * as D from '../engine/defaults';
@@ -72,7 +73,7 @@ function DataInfo({ l }: { l: DataLayer }) {
 /** The dates an element belongs to. */
 export function When({ l }: { l: Layer }) { const eras = useStore(s => curScene(s).eras); if (!eras?.length || l.type === 'panel' && (l.kind === 'date' || l.kind === 'steps')) return null; return <section className="group"><div><Toggle label="Only on some dates" v={!!l.when} on={v => editLayer(l.id, x => { if (v) { const t = get().t; x.when = [eras.filter(e => e.at <= t + 1e-6).pop()?.id ?? eras[0].id]; } else delete x.when; })} />{l.when && <DatePick v={l.when} on={w => editLayer(l.id, x => { x.when = w; })} />}{l.type === 'highlight' && <button className="quiet" onClick={() => snapshot(l.id)}><Copy size={14} /> Copy to the next date</button>}</div></section>; }
 function DatePick({ v, on }: { v: string[]; on: (v: string[]) => void }) { const eras = useStore(s => curScene(s).eras) ?? []; return <div className="uses" role="group" aria-label="Dates">{eras.map(e => <button key={e.id} aria-pressed={v.includes(e.id)} className={v.includes(e.id) ? 'on' : ''} onClick={() => on(v.includes(e.id) ? v.length > 1 ? v.filter(x => x !== e.id) : v : [...v, e.id])}>{e.label}</button>)}</div>; }
-function useTrouble(id: string) { const [, f] = useState(0); useEffect(() => { const g = () => f(n => n + 1); trouble.heard.add(g); return () => { trouble.heard.delete(g); }; }, []); return trouble.of.get(id); }
+function useTrouble(id: string) { const [, f] = useState(0); useEffect(() => { const g = () => f(n => n + 1); trouble.heard.add(g); return () => { trouble.heard.delete(g); }; }, []); return trouble.of.get(rootOf(id)); }
 export function Extra({ l }: { l: Layer }) {
   const why = useTrouble(l.id), e = (f: (x: any) => void, tag = '') => editLayer(l.id, f, tag), eras = useStore(s => curScene(s).eras), pic = useRef<HTMLInputElement>(null), all = useStore(s => curScene(s).layers), n = why && <p className="note warn" role="status">{why}</p>;
   if (l.type === 'data') return <>{n}<DataInfo l={l} /></>;

@@ -1,7 +1,7 @@
 import { saveTemplate } from './Start';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
-import { ChevronDown, ChevronFirst, ChevronLast, Clapperboard, Copy, Eye, EyeOff, Film, Flag, Folder, Headphones, Lock, LockOpen, Magnet, Maximize2, Minimize2, MousePointer2, Pause, Play, Plus, Repeat, RotateCcw, Scissors, Spline, StepBack, StepForward, Trash2, Undo, UnfoldHorizontal, Video, ZoomIn, ZoomOut, BookmarkPlus } from 'lucide-react';
+import { ChevronDown, ChevronFirst, ChevronLast, Clapperboard, Copy, Eye, EyeOff, Film, Flag, Folder, Headphones, Lock, LockOpen, Magnet, Maximize2, Minimize2, MousePointer2, Pause, Play, Plus, Repeat, RotateCcw, Scissors, Spline, StepBack, StepForward, Trash2, Undo, UnfoldHorizontal, Video, ZoomIn, ZoomOut, BookmarkPlus, Link2 } from 'lucide-react';
 import { keyTimes, sampleScene } from '../engine/camera';
 import { fxKind, fxSpan, PRESETS } from '../engine/fx';
 import { KINDS } from '../engine/motion';
@@ -15,7 +15,7 @@ import { Graph } from './Graph';
 import { EraFlags } from './Story';
 import { SOUND_H, SoundRows } from './Sounds';
 import { setDur } from './Inspector';
-import { setTrans, addKey, addMark, choose, chosen, cloneScene, copyAny, curScene, cutRange, delGroup, delKeys, delScene, dropLayer, dupScene, duplicate, easyEase, edit, editFx, editMove, editScene, filmDur, flag, get, goScene, groupLayers, moveScene, pickAll, play, remove, replay, reverseSel, runMove, seek, seekFilm, set, shiftLayer, splitHere, splitScene, startOf, stepKey, stretchSel, tint, toKeys, toggleKey, toggleProp, trackOf, useStore, usePreset, type KeySel } from './store';
+import { setTrans, addKey, addMark, choose, chosen, cloneScene, continueScene, copyAny, curScene, cutRange, delGroup, delKeys, delScene, dropLayer, dupScene, duplicate, easyEase, edit, editFx, editMove, editScene, filmDur, flag, get, goScene, groupLayers, moveScene, pickAll, play, remove, replay, reverseSel, runMove, seek, seekFilm, set, shiftLayer, splitHere, splitScene, startOf, stepKey, stretchSel, tint, toKeys, toggleKey, toggleProp, trackOf, useStore, usePreset, type KeySel } from './store';
 
 export const TYPE_COLOR: Record<Layer['type'], string> = { highlight: '#5FC2A8', route: '#F5C542', marker: '#FF8A3D', label: '#8FB8DA', image: '#C79BD8', shape: '#E58A7B', look: '#7FA5E8', effect: '#B9C2CC', panel: '#E8D9A8', links: '#F08C6C', data: '#6CC3D5' };
 const MOVE_COLOR = '#74B4DD', TINTS = ['#E5533D', '#FF8A3D', '#F5C542', '#5FC2A8', '#4389B9', '#8E7BE0', '#C79BD8'];
@@ -182,7 +182,7 @@ function Strip() {
       <button className="cbody" aria-current={s.id === id} onClick={() => { if (s.id !== id) goScene(s.id); set({ sel: { kind: 'scene' }, picked: [], keys: [] }); }}>{s.thumb ? <img src={s.thumb} alt="" draggable={false} /> : <span className="noimg" />}<span><b translate="no">{s.name}</b><small>{s.dur.toFixed(1)} s</small></span></button>
       {s.id === id && sel === 'scene' && <span className="cacts"><button className="ico" aria-label="Duplicate scene" title="Duplicate" onClick={() => dupScene(s.id)}><Copy size={12} /></button><button className="ico" aria-label="Save as a template" title="Save as a template" onClick={() => { void saveTemplate(s); }}><BookmarkPlus size={12} /></button><button className="ico" aria-label="Delete scene" title="Delete" onClick={() => delScene(s.id)}><Trash2 size={12} /></button></span>}
     </div></div>; })}
-    <button className="addsc" onClick={() => set({ screen: 'start' })}><Plus size={15} /> Scene</button></div>
+    <button className="addsc" onClick={() => set({ screen: 'start' })}><Plus size={15} /> Scene</button><button className="addsc" title="New scene that starts where this one stops: same camera, same map, and what was drawn stays" onClick={continueScene}><Link2 size={15} /> Continue</button></div>
     <small className="total">{p.scenes.length} {p.scenes.length === 1 ? 'scene' : 'scenes'}, {filmDur(p).toFixed(1)} s</small></div>;
 }
 const Trans = ({ k }: { k: string }) => <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">{k === 'cut' ? <path d="M9 1v10" /> : ['move', 'match', 'geo', 'orbit', 'earth', 'through'].includes(k) ? <path d="M1.5 10C5 10 5 2 9 2s4 8 7.5 8M13.5 7.5l3 2.5-3 2" /> : k === 'dip' || k === 'white' ? <path d="M1.5 2 9 10 16.5 2" /> : k === 'pan' || k === 'whip' ? <path d="M2 6h13M11 2l4 4-4 4" /> : <path d="M1.5 2 16.5 10M1.5 10 16.5 2" />}</svg>;

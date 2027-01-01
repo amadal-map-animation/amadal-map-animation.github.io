@@ -9,7 +9,7 @@ import { DEG, sceneCam, wrap } from './camera';
 import { deco } from './paper';
 import { area, pose } from './fx';
 import { Patch } from './patch';
-import { contentTime } from './carry';
+import { contentTime, rootOf } from './carry';
 import { draw, imagesReady, phase, rubbed, vignette, visible, type DrawCtx } from './overlay';
 import { resolve } from './props';
 import { setEra } from './era';
@@ -69,7 +69,7 @@ export class Stage {
   /** Place under a point of the frame, given from its centre in 1080-high pixels. */
   unproject(x: number, y: number): LngLat | null { const p = this.map.unproject([x + this.w / this.k / 2 + this.bleed, y + 540 + this.bleed]); return p && isFinite(p.lng) ? [wrap(p.lng), p.lat] : null; }
   /** Highlighted area under a point of the frame. */
-  areaAt(x: number, y: number): string | null { const f = this.map.queryRenderedFeatures([x + this.w / this.k / 2 + this.bleed, y + 540 + this.bleed]).find(f => /^h-.*-(fill|line)$/.test(f.layer.id)); return f ? f.layer.id.replace(/^h-|-(fill|line)$/g, '') : null; }
+  areaAt(x: number, y: number): string | null { const f = this.map.queryRenderedFeatures([x + this.w / this.k / 2 + this.bleed, y + 540 + this.bleed]).find(f => /^h-.*-(fill|line)$/.test(f.layer.id)); if (!f) return null; const id = f.layer.id.replace(/^h-|-(fill|line)$/g, ''); return this.cur?.scene.layers.find(l => rootOf(l.id) === id)?.id ?? id; }
   /** Shows one moment of one scene. `cam` overrides the timeline while the user is framing a shot. */
   show(project: Project, scene: Scene, prev: Scene | undefined, t: number, cam?: Cam | null) {
     if (!this.map?.style) return; t = contentTime(scene, t); this.held = false; followBoundary(project.boundary); setEra(scene, t); wantShapes(scene.layers, project.boundary);
@@ -143,14 +143,14 @@ export class Stage {
   // ---------- highlighted areas live inside the map, so they follow the terrain
   private highlights(all: Layer[], b: Boundary, t: number) {
     const m = this.map, want = new Set<string>(), shown = new Set(visible(all).map(l => l.id));
-    for (const raw of all) {
-      if (raw.type !== 'highlight') continue; want.add(raw.id); const key = raw.geo ?? raw.place + b, have = this.hl.get(raw.id);
+    for (const own of all) {
+      if (own.type !== 'highlight') continue; /* an area that goes on from the scene before stays the same area on the map, so nothing blinks at the cut */ const raw = alias(own); want.add(raw.id); const key = raw.geo ?? raw.place + b, have = this.hl.get(raw.id);
       if (!have || have.key !== key) { const e = { key, ready: false }; this.hl.set(raw.id, e); (raw.geo ? Promise.resolve({ type: 'Feature', properties: {}, geometry: raw.geo } as Feature) : shape(raw.place, b)).then(f => { if (this.hl.get(raw.id) !== e) return; e.ready = true; if (f) this.addShape(raw.id, f); else this.missing.add(raw.id); if (this.cur) { this.highlights(this.cur.scene.layers, b, this.cur.t); m.triggerRepaint(); } }, () => { e.ready = true; this.missing.add(raw.id); }); continue; }
-      if (!have.ready || !m.getSource(`h-${raw.id}-l`)) continue; this.fetches(raw); const l = rubbed(resolve(raw, t), t), p = phase(l, t); this.paintShape(l, shown.has(l.id) && !this.pass.bare && (!this.pass.only || this.pass.only(raw)) ? p : { ...p, on: false });
+      if (!have.ready || !m.getSource(`h-${raw.id}-l`)) continue; this.fetches(raw); const l = rubbed(resolve(raw, t), t), p = phase(l, t); this.paintShape(l, shown.has(own.id) && !this.pass.bare && (!this.pass.only || this.pass.only(own)) ? p : { ...p, on: false });
     }
     for (const id of [...this.hl.keys()]) if (!want.has(id)) { this.drop(id); this.hl.delete(id); }
     // the top row of the timeline lies on top here too
-    const order = all.filter(l => l.type === 'highlight').map(l => l.id).reverse(), ok = order.filter(id => m.getLayer(`h-${id}-line`)), sig = ok.join(); if (sig !== this.order) { this.order = sig; for (const id of ok) for (const k of PIECES) if (m.getLayer(`h-${id}-${k}`)) m.moveLayer(`h-${id}-${k}`, 'g:clouds'); }
+    const order = all.filter(l => l.type === 'highlight').map(l => rootOf(l.id)).reverse(), ok = order.filter(id => m.getLayer(`h-${id}-line`)), sig = ok.join(); if (sig !== this.order) { this.order = sig; for (const id of ok) for (const k of PIECES) if (m.getLayer(`h-${id}-${k}`)) m.moveLayer(`h-${id}-${k}`, 'g:clouds'); }
   }
   /** Heights, inner regions and the like, fetched once before a mechanism that needs them is drawn. */
   private fetches(l: HighlightLayer) { const f = this.shapes.get(l.id); if (!f || !l.fx?.some(x => MECH[x.k])) return; for (const q of mechNeeds(l, f)) { this.waiting++; void q.catch(() => {}).finally(() => { this.waiting--; this.keptFor = ''; this.refresh(); }); } trouble.say(l.id, mechLack(l, f)); }
@@ -197,7 +197,7 @@ export class Stage {
     if (!this.cur) return; const { look } = this.cur, g = this.overlay.getContext('2d')!; g.clearRect(0, 0, this.w, this.h); if (!this.pass.clear) vignette(g, this.w, this.h, look.vignette); if (!this.pass.bare) this.drawOver(g, this.pass);
   }
   /** Draws the elements alone. The export of separate layers calls this once for every layer of the same frame. */
-  drawOver(g: DrawCtx['g'], x: Pick<DrawCtx, 'only' | 'part'> = {}) { if (!this.cur) return; const { scene, look, cam, ground, t } = this.cur; draw({ shape: id => this.shapes.get(id), map: this.pass.clear || x.only ? undefined : p => this.drawMap(p, this.w, this.h), look: this.pass.clear || x.only ? undefined : look, flat: !!look.flat, g, w: this.w, h: this.h, cam, ground, elev: this.elev, t, lightMap: look.ink ? parseInt(look.ink.slice(1, 3), 16) < 140 : look.preset === 'vintage' || ['minimal', 'street', 'topographic', 'political', 'paper'].includes(look.style), only: x.only, part: x.part }, scene.layers); }
+  drawOver(g: DrawCtx['g'], x: Pick<DrawCtx, 'only' | 'part'> = {}) { if (!this.cur) return; const { scene, look, cam, ground, t } = this.cur; draw({ shape: id => this.shapes.get(rootOf(id)), map: this.pass.clear || x.only ? undefined : p => this.drawMap(p, this.w, this.h), look: this.pass.clear || x.only ? undefined : look, flat: !!look.flat, g, w: this.w, h: this.h, cam, ground, elev: this.elev, t, lightMap: look.ink ? parseInt(look.ink.slice(1, 3), 16) < 140 : look.preset === 'vintage' || ['minimal', 'street', 'topographic', 'political', 'paper'].includes(look.style), only: x.only, part: x.part }, scene.layers); }
   /** Called just before MapLibre draws, so the air pass matches the camera. */
   syncAir() { if (!this.cur) return; const { look, cam, ground } = this.cur, S = this.k, w = this.w + this.bleed * 2 * S, h = this.h + this.bleed * 2 * S, k = h / this.h; this.air.state = { cam: { ...cam, zoom: cam.zoom - Math.log2(k), fov: 2 * Math.atan(Math.tan(cam.fov * DEG / 2) * k) / DEG }, ground: ground, w, h, amount: look.atmosphere, stars: look.stars, sun: look.sun, day: look.style !== 'dark', off: !!this.pass.clear || !!look.flat }; }
 
@@ -248,6 +248,7 @@ export class Stage {
 export interface Pass { /** No map, only highlighted areas on a clear background. */ clear?: boolean; /** No elements at all. */ bare?: boolean; only?: (l: Layer) => boolean; part?: DrawCtx['part'] }
 /** Shown as one country, both parts of Morocco carry one colour. */
 const politicalFill = (b: Boundary) => { const c = ['match', ['get', 'c'], 0, '#f2d9a0', 1, '#e8b7a0', 2, '#bcd3a6', 3, '#d6c1dd', 4, '#f0c9b8', 5, '#a9cfc8', '#e6dcc0'] as any, own = b === 'mar' ? world().land?.features.find(f => f.properties?.id === 'MAR')?.properties?.c : undefined; return own === undefined ? c : ['case', ['==', ['get', 'id'], 'SAH'], c[3 + own * 2], c]; };
+const aliases = new WeakMap<Layer, HighlightLayer>(), alias = (l: HighlightLayer): HighlightLayer => { if (!l.id.includes('~')) return l; let a = aliases.get(l); if (!a) aliases.set(l, a = { ...l, id: rootOf(l.id) }); return a; };
 const PIECES = ['dim', 'shadow', 'fill', 'paint', 'solid', 'glow', 'line'];
 type StreetKind = 'land' | 'water' | 'road' | 'building' | '3d' | 'country' | 'city' | 'roadname' | 'poi' | 'edge';
 function streetKind(y: any): StreetKind { const s = y['source-layer']; if (y.type === 'symbol') return s === 'place' ? /country|continent/.test(y.id) ? 'country' : 'city' : s === 'transportation_name' || s === 'transportation' ? 'roadname' : 'poi'; if (s === 'boundary') return 'edge'; if (s === 'transportation') return 'road'; if (s === 'building') return 'building'; if (s === 'water' || s === 'waterway') return 'water'; return 'land'; }
