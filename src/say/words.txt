@@ -1396,3 +1396,144 @@ A sound or video is missing in: {}. The rest of the file is complete.|ينقص �
 All of these projects are already here.|كل هذه المشاريع موجودة هنا.|Tous ces projets sont déjà ici.
 These projects could not be added: {}|تعذرت إضافة هذه المشاريع: {}|Ces projets n’ont pas pu être ajoutés : {}
 That file is damaged, so nothing was opened.|هذا الملف تالف، فلم يُفتح شيء.|Ce fichier est abîmé, rien n’a été ouvert.
+Countries and Geography|البلدان والجغرافيا|Pays et géographie
+History and Empires|التاريخ والإمبراطوريات|Histoire et empires
+Travel and Routes|السفر والمسارات|Voyages et itinéraires
+Data Visualization|تصوير البيانات|Visualisation de données
+Free Composition|تركيب حر|Composition libre
+All variations|كل التنويعات|Toutes les variantes
+{} variations|{} تنويعات|{} variantes
+1 variation|تنويعة واحدة|1 variante
+1 variation is inside its template|تنويعة واحدة موجودة داخل قالبها|1 variante se trouve dans son modèle
+{} variations are inside their templates|{} تنويعة موجودة داخل قوالبها|{} variantes se trouvent dans leur modèle
+With your own choices for map, camera, effects or timing|مع اختياراتك للخريطة أو الكاميرا أو المؤثرات أو التوقيت|Avec vos choix de carte, de caméra, d’effets ou de durée
+Map style|نمط الخريطة|Style de carte
+Visual effect|مؤثر بصري|Effet visuel
+Camera movement|حركة الكاميرا|Mouvement de caméra
+Kind of data|نوع البيانات|Type de données
+Transport|وسيلة النقل|Transport
+Another telling|رواية أخرى|Autre récit
+The same story on another map|القصة نفسها على خريطة أخرى|La même histoire sur une autre carte
+The same story, drawn in another way|القصة نفسها مرسومة بطريقة أخرى|La même histoire, dessinée autrement
+The same story, filmed in another way|القصة نفسها مصوّرة بطريقة أخرى|La même histoire, filmée autrement
+The same picture for other facts|الصورة نفسها لمعطيات أخرى|La même image pour d’autres données
+The same journey by other means|الرحلة نفسها بوسيلة أخرى|Le même voyage par d’autres moyens
+A related story with its own course|قصة قريبة لها مسارها الخاص|Une histoire proche avec son propre déroulé
+The template itself|القالب نفسه|Le modèle lui-même
+Ways to show it|طرق عرضه|Façons de le montrer
+Animation effect|مؤثر الحركة|Effet d’animation
+Timing|التوقيت|Durée
+As in the template|كما في القالب|Comme dans le modèle
+More parts to choose|أجزاء أخرى للاختيار|Autres éléments à choisir
+Country reveal|كشف بلد|Révélation d’un pays
+The map, the approach, the border, the colour, the name, and a still last picture|الخريطة، ثم الاقتراب، ثم الحدود واللون والاسم، وصورة أخيرة ثابتة|La carte, l’approche, la frontière, la couleur, le nom et une dernière image fixe
+Border, colour, name|حدود ولون واسم|Frontière, couleur, nom
+A wide map, a calm approach, the border from one corner, then its colour and its name. The last second and a half is still|خريطة واسعة واقتراب هادئ، ثم الحدود من أحد الأركان، ثم اللون والاسم. آخر ثانية ونصف ثابتة|Une carte large, une approche calme, la frontière depuis un angle, puis sa couleur et son nom. La dernière seconde et demie est fixe
+Country formation|تشكّل بلد|Formation d’un pays
+The land is put together from its pieces: magnetic, particles or puzzle|تتجمع الأرض من قطعها: مغناطيس أو جزيئات أو أحجية|Le territoire s’assemble à partir de ses morceaux : aimants, particules ou puzzle
+Country on paper|بلد على الورق|Pays sur papier
+The land appears on a sheet: ink, watercolour, printing, an unfolding map|تظهر الأرض على ورقة: حبر أو ألوان مائية أو طباعة أو خريطة تُفتح|Le territoire apparaît sur une feuille : encre, aquarelle, impression, carte qui se déplie
+Land in relief|الأرض بالتضاريس|Territoire en relief
+Real heights become a model: contours, walls, a cross section, raking light|الارتفاعات الحقيقية تصير مجسّمًا: خطوط كنتور أو جدران أو مقطع أو ضوء مائل|Les altitudes réelles deviennent une maquette : courbes, parois, coupe, lumière rasante
+Towns of a country|مدن بلد|Villes d’un pays
+From the capital outwards, towns light up and join|من العاصمة نحو الخارج، تضيء المدن وتتصل|Depuis la capitale, les villes s’allument et se relient
+Every real region is set down, from the capital to the edges, while they are counted|توضع كل جهة حقيقية في مكانها من العاصمة إلى الأطراف مع عدّها|Chaque région réelle est posée, de la capitale aux bords, pendant qu’on les compte
+From space to a place|من الفضاء إلى مكان|De l’espace à un lieu
+From the globe to one place, its land lit up on the way|من الكرة الأرضية إلى مكان واحد، وأرضه تضيء في الطريق|Du globe à un lieu, son territoire éclairé en chemin
+Landscape flight|تحليق فوق الطبيعة|Survol d’un paysage
+Low over mountains, along a coast or around a summit|على علو منخفض فوق الجبال أو بمحاذاة ساحل أو حول قمة|Bas au-dessus des montagnes, le long d’une côte ou autour d’un sommet
+Historical journey|رحلة تاريخية|Voyage historique
+A caravan, a sailing ship or an expedition on a flat paper map|قافلة أو سفينة شراعية أو بعثة على خريطة ورقية مسطحة|Une caravane, un voilier ou une expédition sur une carte plate en papier
+Battle and campaign|معركة وحملة|Bataille et campagne
+Two sides, the ground, the movements and the outcome, told broadly|طرفان والميدان والتحركات والنتيجة بخطوط عامة|Deux camps, le terrain, les mouvements et l’issue, à grands traits
+Then and now|بين الأمس واليوم|Hier et aujourd’hui
+A land as it was, and the same frame today|أرض كما كانت، والإطار نفسه اليوم|Un territoire tel qu’il était, et le même cadre aujourd’hui
+Cities through time|مدن عبر الزمن|Villes à travers le temps
+Picture from a place|صورة من مكان|Image d’un lieu
+Your photograph, archive or footage comes out of the map where it was taken|صورتك أو أرشيفك أو لقطتك تخرج من الخريطة حيث التُقطت|Votre photo, archive ou vidéo sort de la carte là où elle a été prise
+Facts about a place|معلومات عن مكان|Informations sur un lieu
+Conflict and influence zones|مناطق النزاع والنفوذ|Zones de conflit et d’influence
+Alliances and connections|تحالفات وروابط|Alliances et liens
+Straits and sea borders|المضايق والحدود البحرية|Détroits et frontières maritimes
+Values by country|قيم حسب البلد|Valeurs par pays
+Darker means more, with the total counting up: population, wealth, shares, your own table|الأغمق يعني أكثر، مع عدّ المجموع: السكان أو الثروة أو النسب أو جدولك|Plus foncé veut dire plus, avec le total qui monte : population, richesse, parts, votre tableau
+Values by city|قيم حسب المدينة|Valeurs par ville
+Ground journey|رحلة برية|Voyage terrestre
+On real roads: car, bicycle, on foot or by train|على طرق حقيقية: سيارة أو دراجة أو مشيًا أو بالقطار|Sur de vraies routes : voiture, vélo, à pied ou en train
+Flight between two cities|رحلة جوية بين مدينتين|Vol entre deux villes
+Multi-stop journey|رحلة بعدة محطات|Voyage à étapes
+From stop to stop, with dates, photos or several vehicles|من محطة إلى أخرى مع تواريخ أو صور أو عدة مركبات|D’étape en étape, avec des dates, des photos ou plusieurs véhicules
+Distance travelled|المسافة المقطوعة|Distance parcourue
+The way grows and one large number counts every kilometre|يمتد الطريق ورقم كبير يعدّ كل كيلومتر|Le chemin avance et un grand nombre compte chaque kilomètre
+The Almohads, step by step|الموحدون خطوة بخطوة|Les Almohades, pas à pas
+Five linked scenes, 38 s|خمسة مشاهد متصلة، 38 ث|Cinq scènes liées, 38 s
+Replay|إعادة العرض|Revoir
+Play again|شغّل من جديد|Rejouer
+Play again from the start|شغّل من البداية من جديد|Rejouer depuis le début
+Play again from the start (Shift Space)|شغّل من البداية من جديد (Shift Space)|Rejouer depuis le début (Maj Espace)
+Loop is on. It repeats until you stop it.|التكرار مفعّل. يتكرر إلى أن توقفه.|La boucle est activée. La lecture se répète jusqu’à ce que vous l’arrêtiez.
+Loop is off. It plays once and keeps the last picture.|التكرار متوقف. يُعرض مرة واحدة وتبقى الصورة الأخيرة.|La boucle est désactivée. Lecture unique, la dernière image reste.
+Continue|متابعة|Continuer
+New scene that starts where this one stops: same camera, same map, and what was drawn stays|مشهد جديد يبدأ حيث يتوقف هذا: الكاميرا نفسها والخريطة نفسها ويبقى ما رُسم|Nouvelle scène qui commence là où celle-ci s’arrête : même caméra, même carte, et ce qui a été dessiné reste
+The new scene starts where the last one stopped.|المشهد الجديد يبدأ حيث توقف السابق.|La nouvelle scène commence là où la précédente s’est arrêtée.
+Entrance|الدخول|Entrée
+Hold|البقاء|Maintien
+Exit|الخروج|Sortie
+Comes in|يدخل|Arrive
+Goes out|يخرج|Part
+Draw|رسم|Dessin
+Reveal|كشف|Révélation
+Scale down|تصغير|Réduction
+Erase|مسح|Effacement
+Custom|مخصص|Personnalisé
+Then it stays|ثم يبقى|Puis il reste
+Keep visible|إبقاؤه ظاهرًا|Garder visible
+Hold until the scene ends|يبقى حتى نهاية المشهد|Garder jusqu’à la fin de la scène
+Hold until it is removed|يبقى إلى أن يُحذف|Garder jusqu’à sa suppression
+Continue into the next scene|يستمر في المشهد التالي|Continuer dans la scène suivante
+A journey draws itself along its way. Its timing is under Journey.|الرحلة ترسم نفسها على طول طريقها. توقيتها ضمن قسم الرحلة.|Un trajet se dessine le long de son chemin. Sa durée se règle sous Trajet.
+. Change it under Animations.|. يمكن تغييره ضمن الحركات.|. À modifier sous Animations.
+It lasts to the end of the scene, also when the scene gets longer.|يبقى حتى نهاية المشهد، حتى لو طال المشهد.|Il dure jusqu’à la fin de la scène, même si elle s’allonge.
+It is finished and still there when the next scene begins.|يكون مكتملًا وما زال ظاهرًا عند بداية المشهد التالي.|Il est terminé et encore là quand la scène suivante commence.
+It stays in every scene that follows, until you delete it in one of them.|يبقى في كل المشاهد التالية إلى أن تحذفه من أحدها.|Il reste dans toutes les scènes suivantes, jusqu’à ce que vous le supprimiez dans l’une d’elles.
+It stays as long as its bar on the timeline.|يبقى بطول شريطه على الخط الزمني.|Il reste aussi longtemps que sa barre sur la timeline.
+It comes from the scene before. When you change it here, it belongs to this scene.|هو آتٍ من المشهد السابق. إذا غيّرته هنا صار تابعًا لهذا المشهد.|Il vient de la scène précédente. Si vous le modifiez ici, il appartient à cette scène.
+It stays complete until its bar ends.|يبقى كاملًا حتى ينتهي شريطه.|Il reste entier jusqu’à la fin de sa barre.
+Choose an animation on the left. It is put on this element.|اختر حركة من اليسار وستوضع على هذا العنصر.|Choisissez une animation à gauche. Elle sera appliquée à cet élément.
+Choose an animation on the left, then set it to Going out under Animations.|اختر حركة من اليسار، ثم اجعلها للخروج ضمن الحركات.|Choisissez une animation à gauche, puis réglez-la sur la sortie sous Animations.
+Play once|عرض مرة واحدة|Jouer une fois
+Back and forth|ذهاب وإياب|Aller et retour
+Repeat a number of times|تكرار عدة مرات|Répéter plusieurs fois
+Continuous motion|حركة مستمرة|Mouvement continu
+Hold the final state|الثبات على الحالة الأخيرة|Garder l’état final
+Plays one time and comes to rest.|تُعرض مرة واحدة ثم تستقر.|Joue une fois puis s’arrête.
+Starts again after a short rest, without end.|تبدأ من جديد بعد توقف قصير بلا نهاية.|Recommence après une courte pause, sans fin.
+Runs forwards, then backwards, without end.|تسير إلى الأمام ثم إلى الخلف بلا نهاية.|Va en avant, puis en arrière, sans fin.
+Plays the rounds you choose and comes to rest.|تُعرض بعدد المرات الذي تختاره ثم تستقر.|Joue le nombre de tours choisi puis s’arrête.
+Never rests.|لا تتوقف أبدًا.|Ne s’arrête jamais.
+Plays one time and stays on its last state.|تُعرض مرة واحدة وتبقى على حالتها الأخيرة.|Joue une fois et reste sur son dernier état.
+Plays|العرض|Lecture
+Times|عدد المرات|Nombre de fois
+Pulses|النبض|Pulsations
+Once|مرة واحدة|Une fois
+A number of times|عدة مرات|Plusieurs fois
+Not at all|أبدًا|Aucune
+Goes on from the scene before|يتابع من المشهد السابق|Suite de la scène précédente
+This is the first scene. The next ones can start where it stops.|هذا أول مشهد. يمكن للتالية أن تبدأ حيث يتوقف.|C’est la première scène. Les suivantes peuvent commencer là où elle s’arrête.
+Continue from the previous scene|المتابعة من المشهد السابق|Continuer depuis la scène précédente
+Same camera, same map, and everything that was drawn stays|الكاميرا نفسها والخريطة نفسها ويبقى كل ما رُسم|Même caméra, même carte, et tout ce qui a été dessiné reste
+Inherit the final camera position|أخذ آخر موضع للكاميرا|Reprendre la position finale de la caméra
+Keep the map appearance|الحفاظ على مظهر الخريطة|Garder l’apparence de la carte
+Keep all of them|إبقاؤها كلها|Tous les garder
+Keep completed drawings|إبقاء الرسوم المكتملة|Garder les dessins terminés
+Keep selected elements|إبقاء عناصر مختارة|Garder des éléments choisis
+Replace all of them|استبدالها كلها|Tous les remplacer
+Switch off what this scene replaces.|أوقف ما يستبدله هذا المشهد.|Désactivez ce que cette scène remplace.
+Nothing is left on the map at the end of the scene before.|لا يبقى شيء على الخريطة في نهاية المشهد السابق.|Il ne reste rien sur la carte à la fin de la scène précédente.
+Take over again what was changed here|استعادة ما تغيّر هنا من المشهد السابق|Reprendre ce qui a été modifié ici
+Reset the scene|إعادة ضبط المشهد|Réinitialiser la scène
+Last picture|الصورة الأخيرة|Dernière image
+Hold the final frame|تثبيت الإطار الأخير|Maintenir la dernière image
+Nothing moves during this time. The scene is longer by as much.|لا يتحرك شيء خلال هذا الوقت، ويطول المشهد بالقدر نفسه.|Rien ne bouge pendant ce temps. La scène s’allonge d’autant.
+The scene always stops on its last picture. Here you can let it stand still for longer.|يتوقف المشهد دائمًا على صورته الأخيرة. هنا يمكنك إبقاؤها ثابتة مدة أطول.|La scène s’arrête toujours sur sa dernière image. Ici, vous pouvez la laisser fixe plus longtemps.
+Keep everything to the end|إبقاء كل شيء حتى النهاية|Tout garder jusqu’à la fin

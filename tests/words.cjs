@@ -8,7 +8,7 @@ const form = k => new RegExp('^' + k.split('{}').map(x => x.replace(/[.*+?^$()|[
   await w(400); await all('.tcats button'); await p.click('.tfirst .quiet'); await w(); await p.click('.tcats button:nth-child(1)');
   for (const n of [2, 3]) { await p.hover(`.tcard:nth-child(${n})`); await p.click(`.tcard:nth-child(${n}) .tacts button:nth-child(3)`); }
   await p.click('.tray .gold'); await w(300); await p.keyboard.press('Escape'); await w(); await p.click('.tray .ico');
-  for (const n of [1, 30, 60, 95]) { await p.focus(`.tcard:nth-child(${n}) .tgo`); await p.keyboard.press('Space'); await w(250); await p.keyboard.press('Escape'); await w(); }
+  await p.click('.tcats button:nth-child(1)'); await w(); for (const n of [1, 15, 30, 41]) { await p.focus(`.tcard:nth-child(${n}) .tgo`); await p.keyboard.press('Space'); await w(250); await p.keyboard.press('Escape'); await w(); }
   await p.click('.tcard:nth-child(1) .tgo'); await w(200);
   await p.evaluate(async () => { const D = amadal.D, a = D.scene('Q1'), c = D.scene('Q2'); a.layers = [D.highlight('mar', 'Q1', 0, 8), D.label(0, 20, 'Q2', 0, 8), D.marker(0, 20, 'Q3', 0, 8), D.route([{ lng: 0, lat: 20, name: 'Q4' }, { lng: 20, lat: 30, name: 'Q5' }], 0, 8), D.panel('legend', 0, 8, {}), D.panel('date', 0, 8, {}), D.imageLayer(0, 20, '', 1, 'Q6', 0, 8), D.links([{ a: [0, 0], b: [9, 9] }], 'Q7', 0, 8, {})]; const pr = D.project('Q8', [a, c]); amadal.set({ project: pr, sceneId: a.id, screen: 'studio', playing: false, past: [], future: [] }); });
   await w(500);
